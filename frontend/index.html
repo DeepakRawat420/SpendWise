@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPENDWISE — Spend It Right</title>
+  <title>SpendWise</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090d14;
-      --panel: #111824;
-      --panel-alt: #161f2e;
-      --border: #253147;
-      --text: #e9eff8;
-      --muted: #94a5be;
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-alt: #182132;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #93a4bd;
       --accent: #4f8cff;
-      --accent-hover: #6aa0ff;
       --ok: #22c55e;
       --warn: #f59e0b;
       --risk: #ef4444;
@@ -25,589 +24,426 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
     header {
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--panel);
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.04em; }
-    .brand .sub { font-size: 0.8rem; color: var(--muted); }
-    .badge {
-      font-size: 0.74rem;
+    header h1 { margin: 0; font-size: 1.05rem; }
+    .pill-note {
+      font-size: 0.75rem;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(79, 140, 255, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(79, 140, 255, 0.35);
-    }
-    main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
-
-    /* Goal-First Front Door */
-    .goal-hero {
-      background: linear-gradient(180deg, rgba(79,140,255,0.08), rgba(17,24,36,0.95));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-    .goal-hero h2 { margin: 0 0 6px; font-size: 1.15rem; }
-    .goal-hero p { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; }
-    .goal-bar { display: flex; gap: 10px; flex-wrap: wrap; }
-    .goal-bar input {
-      flex: 1;
-      min-width: 260px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.98rem;
-    }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
-    button.primary:hover { background: var(--accent-hover); }
-    button.secondary {
-      background: var(--panel-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.84rem;
-    }
-
-    /* Mode & Pushback Bar */
-    .controls-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .mode-toggle {
-      display: inline-flex;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-    .mode-btn {
-      padding: 7px 14px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.84rem;
-    }
-    .mode-btn.active { background: var(--accent); color: #fff; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .chip:hover { border-color: var(--accent); color: var(--accent); }
-
-    .pushback-bar { display: flex; gap: 8px; margin-bottom: 18px; }
-    .pushback-bar input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
-
-    /* Banners & Cards */
-    .honest-banner {
-      background: rgba(79, 140, 255, 0.08);
+      background: rgba(79, 140, 255, 0.12);
+      color: #bfd6ff;
       border: 1px solid rgba(79, 140, 255, 0.3);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.82rem;
-      color: #cfe0ff;
-      margin-bottom: 18px;
     }
-    .card {
+    main { max-width: 1040px; margin: 0 auto; padding: 18px 16px 48px; }
+
+    /* Primary Action Bar */
+    .action-bar {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .card h3 { margin: 0 0 12px; font-size: 0.98rem; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
-    .kpi { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .kpi .label { font-size: 0.74rem; color: var(--muted); }
-    .kpi .value { font-size: 1.2rem; font-weight: 700; margin-top: 3px; }
-    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
-
-    /* Diff Summary */
-    .diff-card {
-      background: rgba(245, 158, 11, 0.07);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 0.85rem;
-    }
-    .diff-card h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--warn); }
-    .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-
-    /* Creator Pick Cards */
-    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
-    .pick-card {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .pick-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .pick-title { font-weight: 700; font-size: 0.96rem; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], input[type="number"], select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+    .goal-input { flex: 1; min-width: 240px; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .mode-group { display: inline-flex; gap: 4px; }
+
+    /* Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi .label { font-size: 0.74rem; color: var(--muted); }
+    .kpi .value { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+    .kpi .sub { font-size: 0.72rem; color: var(--muted); }
+
+    /* Inline Panels (Diff, Time Machine, Wave-2) */
+    .inline-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+    .inline-box.warn { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.06); }
+
+    /* Compact Creator Cards */
+    .cards-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cards-header h2 { margin: 0; font-size: 0.95rem; }
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .pick-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+    }
+    .pick-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pick-metrics { display: flex; justify-content: space-between; color: var(--muted); }
+    .pick-metrics strong { color: var(--text); }
     .pill {
-      display: inline-block;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 600;
-      white-space: nowrap;
     }
     .pill.ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); }
     .pill.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
     .pill.risk { background: rgba(239, 68, 68, 0.15); color: var(--risk); }
-    .pill.muted { background: rgba(148, 165, 190, 0.15); color: var(--muted); }
+    .pill.muted { background: rgba(147, 164, 189, 0.15); color: var(--muted); }
 
-    .pick-metrics { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); }
-    .pick-metrics strong { color: var(--text); }
-
-    /* 80% Visual Range Bar */
-    .range-wrap { font-size: 0.76rem; color: var(--muted); }
     .range-track {
       position: relative;
-      height: 8px;
-      background: #0c121c;
+      height: 6px;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 999px;
-      margin: 5px 0;
       overflow: hidden;
     }
-    .range-fill {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      background: linear-gradient(90deg, rgba(79,140,255,0.45), rgba(79,140,255,0.85));
-      border-radius: 999px;
-    }
-    .range-med {
-      position: absolute;
-      top: -1px;
-      bottom: -1px;
-      width: 3px;
-      background: #fff;
-    }
-    .range-labels { display: flex; justify-content: space-between; }
+    .range-fill { position: absolute; top: 0; bottom: 0; background: var(--accent); opacity: 0.75; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+    .watchout { font-size: 0.75rem; color: var(--muted); }
 
-    .reason-line { font-size: 0.82rem; color: var(--text); }
-    .wrong-line {
-      font-size: 0.76rem;
-      color: var(--muted);
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-
-    /* Drawers & Panels */
+    /* Drawers */
     details.drawer {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
     }
-    details.drawer summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .drawer-body { margin-top: 14px; }
-    .hidden { display: none; }
-    .muted { color: var(--muted); font-size: 0.84rem; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 760px) { .row-2 { grid-template-columns: 1fr; } }
-    select, textarea {
-      background: var(--panel-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-    }
-    textarea { width: 100%; min-height: 140px; font-family: ui-monospace, monospace; }
-    .wave2-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-    .wave2-box input {
-      width: 180px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    details.drawer summary { cursor: pointer; font-weight: 600; }
+    .drawer-body { margin-top: 10px; }
+    textarea { width: 100%; min-height: 120px; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+    pre {
       background: var(--bg);
-      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.75rem;
+      max-height: 320px;
     }
+    .hidden { display: none; }
+    .muted { color: var(--muted); }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <h1>SPENDWISE</h1>
-      <span class="sub">Spend It Right · EnCode × Live2.ai</span>
-    </div>
-    <span class="badge">influencer-intel-v2 · campaign_auditor_v1 · scipy-milp-v1</span>
+    <h1>SpendWise</h1>
+    <span class="pill-note">Simulated prices · Creator names hidden · Jointly simulated totals</span>
   </header>
 
   <main>
-    <!-- 1. GOAL-FIRST AI-NATIVE FRONT DOOR -->
-    <section class="goal-hero">
-      <h2>What is your campaign goal?</h2>
-      <p>Describe your product, audience, and budget. SpendWise pulls the masked creator pool from the server, runs all 3 agents, and optimizes your allocation.</p>
-      <div class="goal-bar">
-        <input id="goal-input" value="Sunscreen for college students, ₹10 lakh." />
-        <button class="primary" onclick="submitGoal()">Plan Campaign</button>
+    <!-- Primary Action Bar -->
+    <section class="action-bar">
+      <div class="row">
+        <input id="goal-input" class="goal-input" type="text" value="Sunscreen for college students, ₹10 lakh." />
+        <button class="primary" onclick="runGoalPlan()">Run Plan</button>
       </div>
-    </section>
-
-    <!-- 2. MODE TOGGLE & QUICK PUSHBACK CHIPS -->
-    <div class="controls-strip">
-      <div class="mode-toggle">
-        <button class="mode-btn active" id="btn-live" onclick="setMode('live')">Live Plan</button>
-        <button class="mode-btn" id="btn-tm" onclick="setMode('timemachine')">Time Machine (Simulation)</button>
-      </div>
-
-      <div class="chips">
-        <span class="muted">Pushback:</span>
-        <button class="chip" onclick="applyChip('Cut to ₹6 lakh')">Cut to ₹6 lakh</button>
-        <button class="chip" onclick="applyChip('Why not Creator C?')">Why not Creator C?</button>
-        <button class="chip" onclick="openWave2()">Wave-2 reallocation</button>
-        <button class="chip" onclick="setMode('timemachine')">Time Machine</button>
-      </div>
-    </div>
-
-    <div class="pushback-bar">
-      <input id="pushback-input" placeholder="Push back or ask a counterfactual (e.g. 'Cut to ₹6 lakh', 'Cap at 30%', 'Why not Creator C?')..." />
-      <button class="secondary" onclick="submitPushback()">Apply Pushback</button>
-    </div>
-
-    <!-- TRANSPARENCY BANNER -->
-    <div class="honest-banner">
-      <strong>Simulation & Privacy Notice:</strong> Campaign totals are <strong>jointly simulated</strong> (not naively summed from individual bounds). Creator prices, follower tiers (where absent from Reels data), and Wave-2 scenarios are <strong>simulated</strong>. All creator names/handles are <strong>hidden</strong> behind neutral IDs (Creator A, Creator B, …).
-    </div>
-
-    <!-- COUNTERFACTUAL DIFF SUMMARY (ON UPDATES) -->
-    <div id="diff-box" class="diff-card hidden"></div>
-
-    <!-- TIME MACHINE PANEL -->
-    <section id="timemachine-panel" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <h3 style="margin:0;">Time Machine (Simulation) — SpendWise vs. Most-Followed Creators</h3>
-        <div>
-          <label class="muted" style="margin-right:6px;">Price Preset:</label>
-          <select id="price-preset" onchange="submitGoal()">
-            <option value="standard">Standard Market Preset (Simulated)</option>
-            <option value="lean">Lean / Micro-First (-25%, Simulated)</option>
-            <option value="premium">Peak Season (+30%, Simulated)</option>
-          </select>
+      <div class="row" style="justify-content: space-between;">
+        <div class="mode-group">
+          <button id="btn-live" class="active" onclick="setMode('live')">Live Plan</button>
+          <button id="btn-tm" onclick="setMode('timemachine')">Time Machine</button>
+        </div>
+        <div class="row">
+          <button onclick="runPushback('Cut to ₹6 lakh')">Cut to ₹6L</button>
+          <button onclick="runPushback('Why not Creator C?')">Why not Creator C?</button>
+          <button onclick="toggleWave2()">Wave-2 Check</button>
         </div>
       </div>
-      <div id="timemachine-body" class="kpi-grid"></div>
     </section>
 
-    <!-- WAVE-2 RESERVE CHECK-IN PANEL -->
-    <section id="wave2-panel" class="card hidden">
-      <h3>Wave-2 Reserve Check-in</h3>
-      <p class="muted" style="margin-top:0;">Compare observed Wave-1 likes against the jointly simulated 80% campaign range:</p>
-      <div class="wave2-box">
-        <input id="wave2-likes" type="number" min="0" placeholder="Observed Wave-1 likes" />
-        <button class="primary" onclick="runWave2Checkin()">Check Wave-2 Action</button>
-        <button class="secondary" onclick="testWave2Preset('low')">Test Below Lower</button>
-        <button class="secondary" onclick="testWave2Preset('mid')">Test Inside Range</button>
-        <button class="secondary" onclick="testWave2Preset('high')">Test Above Upper</button>
+    <!-- Summary Strip (4 plain boxes) -->
+    <section id="summary-strip" class="kpi-grid hidden"></section>
+
+    <!-- Counterfactual Diff (when pushback applied) -->
+    <section id="diff-box" class="inline-box warn hidden"></section>
+
+    <!-- Time Machine Panel -->
+    <section id="tm-box" class="inline-box hidden">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <strong>Time Machine: SpendWise vs. Most-Followed Creators</strong>
+        <select id="price-preset" onchange="runGoalPlan()">
+          <option value="standard">Standard Preset (Simulated)</option>
+          <option value="lean">Lean -25% (Simulated)</option>
+          <option value="premium">Peak +30% (Simulated)</option>
+        </select>
       </div>
-      <div id="wave2-result" style="margin-top:12px; font-size:0.86rem;"></div>
+      <div id="tm-body" class="muted"></div>
     </section>
 
-    <!-- CAMPAIGN SUMMARY KPIs -->
-    <section id="summary-card" class="card hidden">
-      <h3>Jointly Simulated Campaign Summary</h3>
-      <div class="kpi-grid" id="summary-kpis"></div>
+    <!-- Wave-2 Check Panel -->
+    <section id="wave2-box" class="inline-box hidden">
+      <div class="row">
+        <strong>Wave-2 Check:</strong>
+        <input id="wave2-likes" type="number" min="0" placeholder="Observed Wave-1 likes" style="width:170px;" />
+        <button class="primary" onclick="checkWave2()">Check</button>
+        <button onclick="testWave2('low')">Below Lower</button>
+        <button onclick="testWave2('mid')">Inside Range</button>
+        <button onclick="testWave2('high')">Above Upper</button>
+      </div>
+      <div id="wave2-result" style="margin-top:8px;"></div>
     </section>
 
-    <!-- CREATOR PICK CARDS -->
-    <section id="picks-section" class="hidden">
-      <h3 style="margin:0 0 12px;">Recommended Creator Picks</h3>
+    <!-- Compact Creator Cards -->
+    <section id="cards-section" class="hidden">
+      <div class="cards-header">
+        <h2>Selected Creators</h2>
+        <button id="show-all-btn" class="hidden" onclick="toggleShowAll()">Show all</button>
+      </div>
       <div id="picks-grid" class="pick-grid"></div>
     </section>
 
-    <!-- NOT SELECTED / REVIEW-FLAGGED DRAWER -->
-    <details id="rejected-drawer" class="drawer hidden" style="margin-top:18px;">
-      <summary>Excluded &amp; Non-Selected Creators (with Auditor Evidence &amp; Recovery Paths)</summary>
-      <div id="rejected-grid" class="pick-grid drawer-body"></div>
-    </details>
-
-    <!-- TREND SCOUT & LIMITATIONS DRAWER -->
-    <details id="agent-drawer" class="drawer hidden" open>
-      <summary>Agent Notes &amp; Honest Data Limitations (Trend Scout + Auditor)</summary>
-      <div id="agent-notes" class="drawer-body muted"></div>
-    </details>
-
-    <!-- ADVANCED: OVERRIDE SAMPLE POOL (DEBUG ONLY) -->
+    <!-- 3 Collapsible Drawers (all closed by default) -->
     <details class="drawer">
-      <summary>Advanced: Override sample pool (debug only)</summary>
+      <summary>Excluded &amp; Alternatives</summary>
+      <div id="excluded-body" class="drawer-body muted">Run a plan to view excluded creators and recovery paths.</div>
+    </details>
+
+    <details class="drawer">
+      <summary>Agent Notes &amp; Limits</summary>
+      <div id="notes-body" class="drawer-body muted">Run a plan to view Trend Scout and Auditor notes.</div>
+    </details>
+
+    <details class="drawer">
+      <summary>Debug: Override Creators</summary>
       <div class="drawer-body">
-        <p class="muted">Server-side masked pool is loaded automatically from <code>ml/data/processed/reels_clean.csv</code>. Edit JSON below only to override the pool for debugging.</p>
         <textarea id="override-json" placeholder="Leave empty to use automatic server pool..."></textarea>
-        <div style="display:flex; gap:10px; margin-top:8px;">
-          <button class="secondary" onclick="loadServerPoolIntoDebug()">Load Current Server Pool</button>
-          <button class="secondary" onclick="clearDebugOverride()">Clear Override (Use Server Pool)</button>
+        <div class="row" style="margin-top:8px;">
+          <button onclick="loadServerPool()">Load Server Pool</button>
+          <button onclick="clearOverride()">Clear Override</button>
         </div>
       </div>
     </details>
+
+    <!-- Plain Debug Aid: Last API Response -->
+    <div style="margin-top:14px;">
+      <button onclick="toggleRawJson()">Last API Response</button>
+      <pre id="raw-json" class="hidden"></pre>
+    </div>
   </main>
 
   <script>
     let currentPlan = null;
-    let currentMode = "live";
+    let showAllCards = false;
 
     function setMode(mode) {
-      currentMode = mode;
       document.getElementById("btn-live").classList.toggle("active", mode === "live");
       document.getElementById("btn-tm").classList.toggle("active", mode === "timemachine");
-      document.getElementById("timemachine-panel").classList.toggle("hidden", mode !== "timemachine");
+      document.getElementById("tm-box").classList.toggle("hidden", mode !== "timemachine");
     }
 
-    function openWave2() {
-      const el = document.getElementById("wave2-panel");
-      el.classList.remove("hidden");
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    function toggleWave2() {
+      document.getElementById("wave2-box").classList.toggle("hidden");
     }
 
-    function applyChip(text) {
-      document.getElementById("pushback-input").value = text;
-      submitPushback();
+    function toggleShowAll() {
+      showAllCards = !showAllCards;
+      if (currentPlan) renderCards(currentPlan.decision.selected_creators);
     }
 
-    function getOverrideCreators() {
+    function toggleRawJson() {
+      const el = document.getElementById("raw-json");
+      el.classList.toggle("hidden");
+    }
+
+    function getOverrides() {
       const raw = document.getElementById("override-json").value.trim();
       if (!raw) return null;
-      try {
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
-      } catch (e) {
-        alert("Invalid JSON in debug override drawer.");
-        throw e;
-      }
+      return JSON.parse(raw);
     }
 
-    async function fetchGoalPlan(pushback = null, wave2Likes = null) {
+    async function callPlan(pushback = null, wave2Likes = null) {
       const goalText = document.getElementById("goal-input").value.trim();
-      if (!goalText) { alert("Please enter a campaign goal."); return; }
-
+      if (!goalText) return;
       const payload = {
         goal_text: goalText,
         pushback_text: pushback,
         price_preset: document.getElementById("price-preset").value,
         wave2_observed_likes: wave2Likes,
         previous_plan: pushback ? currentPlan : null,
-        override_creators: getOverrideCreators()
+        override_creators: getOverrides()
       };
-
       const res = await fetch("/api/goal-plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (!res.ok) { alert(data.detail || "Error planning campaign"); return; }
-
+      if (!res.ok) { alert(data.detail || "API error"); return; }
       currentPlan = data;
-      renderPlan(data);
+      renderAll(data);
     }
 
-    function submitGoal() {
-      fetchGoalPlan(null, null);
+    function runGoalPlan() { callPlan(null, null); }
+    function runPushback(text) { callPlan(text, null); }
+
+    function checkWave2() {
+      const v = document.getElementById("wave2-likes").value;
+      if (v !== "") callPlan(null, Number(v));
     }
 
-    function submitPushback() {
-      const pb = document.getElementById("pushback-input").value.trim();
-      if (!pb) return;
-      fetchGoalPlan(pb, null);
-    }
-
-    function runWave2Checkin() {
-      const val = document.getElementById("wave2-likes").value;
-      if (val === "") return;
-      fetchGoalPlan(null, Number(val));
-    }
-
-    function testWave2Preset(kind) {
+    function testWave2(kind) {
       if (!currentPlan) return;
       const jr = currentPlan.decision.expected_campaign_performance.joint_uncertainty_range;
       let val = Math.round((jr.likes_lower + jr.likes_upper) / 2);
       if (kind === "low") val = Math.max(0, Math.round(jr.likes_lower * 0.7));
       if (kind === "high") val = Math.round(jr.likes_upper * 1.25);
       document.getElementById("wave2-likes").value = val;
-      fetchGoalPlan(null, val);
+      callPlan(null, val);
     }
 
-    function rangeBarHtml(lo, med, hi) {
-      const maxVal = Math.max(hi * 1.1, 1);
-      const leftPct = Math.min(100, Math.max(0, (lo / maxVal) * 100));
-      const widthPct = Math.max(4, Math.min(100 - leftPct, ((hi - lo) / maxVal) * 100));
-      const medPct = Math.min(98, Math.max(2, (med / maxVal) * 100));
-      return `
-        <div class="range-wrap">
-          <div class="range-labels"><span>80% Range: ${lo.toLocaleString()}</span><span>Est: ${med.toLocaleString()}</span><span>${hi.toLocaleString()}</span></div>
-          <div class="range-track">
-            <div class="range-fill" style="left:${leftPct}%; width:${widthPct}%;"></div>
-            <div class="range-med" style="left:${medPct}%;"></div>
+    function shortBadge(label) {
+      if (label.includes("Hold & Cap")) return "Hold & Cap";
+      if (label.includes("Aligned")) return "Aligned";
+      return "Review";
+    }
+
+    function renderCards(selected) {
+      const grid = document.getElementById("picks-grid");
+      const btn = document.getElementById("show-all-btn");
+      btn.classList.toggle("hidden", selected.length <= 6);
+      btn.textContent = showAllCards ? "Show top 6" : `Show all (${selected.length})`;
+      const visible = showAllCards ? selected : selected.slice(0, 6);
+
+      grid.innerHTML = visible.map(c => {
+        const lo = c.uncertainty.likes_lower;
+        const hi = c.uncertainty.likes_upper;
+        const maxV = Math.max(hi * 1.1, 1);
+        const left = Math.min(100, (lo / maxV) * 100);
+        const width = Math.max(5, Math.min(100 - left, ((hi - lo) / maxV) * 100));
+        return `
+          <div class="pick-card">
+            <div class="pick-top">
+              <strong>${c.creator_id}</strong>
+              <span class="pill ${c.tension_badge.tone}">${shortBadge(c.tension_badge.label)}</span>
+            </div>
+            <div class="pick-metrics">
+              <span>Spend: <strong>₹${c.allocated_budget.toLocaleString()}</strong></span>
+              <span>Est. Likes: <strong>${c.predicted_likes.toLocaleString()}</strong></span>
+            </div>
+            <div class="range-track"><div class="range-fill" style="left:${left}%;width:${width}%;"></div></div>
+            <div class="range-labels"><span>80% CI: ${lo.toLocaleString()}</span><span>${hi.toLocaleString()}</span></div>
+            <div class="watchout"><strong>Risk / Watchout:</strong> ${c.what_could_prove_wrong}</div>
           </div>
-        </div>
-      `;
+        `;
+      }).join("") || `<p class="muted">No creators selected.</p>`;
     }
 
-    function renderPlan(data) {
+    function renderAll(data) {
       const d = data.decision;
       const perf = d.expected_campaign_performance;
       const jr = perf.joint_uncertainty_range;
 
-      // Diff summary
-      const diffBox = document.getElementById("diff-box");
+      // 4 Summary Boxes
+      document.getElementById("summary-strip").classList.remove("hidden");
+      document.getElementById("summary-strip").innerHTML = `
+        <div class="kpi"><div class="label">Budget</div><div class="value">₹${d.total_budget.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Allocated</div><div class="value">₹${d.allocated_budget.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Wave-2 Reserve</div><div class="value">₹${d.remaining_budget.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Expected Likes</div><div class="value">${perf.expected_total_likes.toLocaleString()}</div><div class="sub">80% CI: ${jr.likes_lower.toLocaleString()} – ${jr.likes_upper.toLocaleString()}</div></div>
+      `;
+
+      // Diff Box
+      const diffEl = document.getElementById("diff-box");
       if (data.diff_summary) {
         const ds = data.diff_summary;
-        diffBox.classList.remove("hidden");
-        diffBox.innerHTML = `
-          <h3>Counterfactual Diff</h3>
-          <div class="diff-grid">
-            <div><strong>What changed:</strong> ${ds.what_changed}</div>
-            <div><strong>Dropped / given up:</strong> ${ds.what_dropped}</div>
-            <div><strong>Risk &amp; range shift:</strong> ${ds.risk_shift}</div>
-          </div>
-          ${ds.spotlight_counterfactual ? `<div style="margin-top:8px;"><strong>${ds.spotlight_counterfactual.creator_id} (${ds.spotlight_counterfactual.status}):</strong> ${ds.spotlight_counterfactual.recovery_path}</div>` : ""}
-        `;
+        diffEl.classList.remove("hidden");
+        diffEl.innerHTML = `<strong>Update Diff:</strong> ${ds.what_changed} ${ds.what_dropped}` +
+          (ds.spotlight_counterfactual ? `<br><strong>${ds.spotlight_counterfactual.creator_id}:</strong> ${ds.spotlight_counterfactual.recovery_path}` : "");
       } else {
-        diffBox.classList.add("hidden");
+        diffEl.classList.add("hidden");
       }
 
-      // Summary KPIs
-      document.getElementById("summary-card").classList.remove("hidden");
-      document.getElementById("summary-kpis").innerHTML = `
-        <div class="kpi"><div class="label">Campaign Goal Budget</div><div class="value">₹${d.total_budget.toLocaleString()}</div><div class="sub">${data.campaign.category} · ${data.campaign.target_audience}</div></div>
-        <div class="kpi"><div class="label">Allocated Spend</div><div class="value">₹${d.allocated_budget.toLocaleString()}</div><div class="sub">Remaining: ₹${d.remaining_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Expected Likes (Joint)</div><div class="value">${perf.expected_total_likes.toLocaleString()}</div><div class="sub">Joint 80% CI: ${jr.likes_lower.toLocaleString()} – ${jr.likes_upper.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Expected Comments</div><div class="value">${perf.expected_total_comments.toLocaleString()}</div><div class="sub">Joint 80% CI: ${jr.comments_lower.toLocaleString()} – ${jr.comments_upper.toLocaleString()}</div></div>
-      `;
-
-      // Creator Pick Cards
-      document.getElementById("picks-section").classList.remove("hidden");
-      document.getElementById("picks-grid").innerHTML = d.selected_creators.map(c => `
-        <div class="pick-card">
-          <div class="pick-head">
-            <span class="pick-title">${c.creator_id}</span>
-            <span class="pill ${c.tension_badge.tone}" title="${c.tension_badge.detail}">${c.tension_badge.label}</span>
-          </div>
-          <div class="pick-metrics">
-            <span>Spend: <strong>₹${c.allocated_budget.toLocaleString()}</strong></span>
-            <span>Likes: <strong>${c.predicted_likes.toLocaleString()}</strong></span>
-            <span>Comments: <strong>${c.predicted_comments.toLocaleString()}</strong></span>
-          </div>
-          ${rangeBarHtml(c.uncertainty.likes_lower, c.predicted_likes, c.uncertainty.likes_upper)}
-          <div class="reason-line">${c.one_line_reason}</div>
-          <div class="wrong-line"><strong>What could prove this wrong:</strong> ${c.what_could_prove_wrong}</div>
-        </div>
-      `).join("") || `<p class="muted">No creators selected within current constraints.</p>`;
-
-      // Rejected / Excluded Drawer
-      const rejDrawer = document.getElementById("rejected-drawer");
-      rejDrawer.classList.remove("hidden");
-      const cfMap = Object.fromEntries((data.counterfactuals || []).map(cf => [cf.creator_id, cf.recovery_path]));
-      document.getElementById("rejected-grid").innerHTML = d.rejected_creators.map(c => `
-        <div class="pick-card">
-          <div class="pick-head">
-            <span class="pick-title">${c.creator_id}</span>
-            <span class="pill ${c.tension_badge.tone}">${c.tension_badge.label}</span>
-          </div>
-          <div class="pick-metrics">
-            <span>Sim. Fee: <strong>₹${c.cost.toLocaleString()}</strong></span>
-            <span>Pred. Likes: <strong>${(c.predicted_likes || 0).toLocaleString()}</strong></span>
-          </div>
-          <div class="reason-line muted">${c.rejection_reason}</div>
-          <div class="wrong-line"><strong>How to bring back:</strong> ${cfMap[c.creator_id] || "Adjust budget or risk profile."}</div>
-        </div>
-      `).join("") || `<p class="muted">All candidate creators were selected.</p>`;
-
-      // Time Machine comparison
+      // Time Machine
       const tm = data.time_machine;
-      document.getElementById("timemachine-body").innerHTML = `
-        <div class="kpi"><div class="label">SpendWise MILP Picks</div><div class="value">${perf.expected_total_likes.toLocaleString()} likes</div><div class="sub">${d.selected_creators.length} creators · ₹${d.allocated_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">${tm.strategy}</div><div class="value">${tm.expected_total_likes.toLocaleString()} likes</div><div class="sub">${tm.selected_count} creators · ₹${tm.allocated_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Baseline Risk Exposure</div><div class="value">${tm.flagged_or_moderate_count} flagged</div><div class="sub">Moderate/elevated picks in follower-only baseline</div></div>
-      `;
+      document.getElementById("tm-body").innerHTML =
+        `SpendWise: <strong>${perf.expected_total_likes.toLocaleString()}</strong> likes (${d.selected_creators.length} creators) vs. Most-Followed Baseline: <strong>${tm.expected_total_likes.toLocaleString()}</strong> likes (${tm.selected_count} creators, ${tm.flagged_or_moderate_count} flagged).`;
 
-      // Wave-2 check-in
+      // Wave-2
       const w2 = data.wave2_checkin;
-      document.getElementById("wave2-result").innerHTML = `
-        <span class="pill ${w2.action === 'Hold' ? 'ok' : 'warn'}">${w2.action}</span>
-        <span style="margin-left:8px;">${w2.message}</span>
-      `;
+      document.getElementById("wave2-result").innerHTML =
+        `<span class="pill ${w2.action === 'Hold' ? 'ok' : 'warn'}">${w2.action}</span> <span class="muted">${w2.message}</span>`;
 
-      // Agent notes & Trend Scout limitations
-      const ts = data.trend_scout;
-      document.getElementById("agent-drawer").classList.remove("hidden");
-      document.getElementById("agent-notes").innerHTML = `
-        <div><strong>Trend Scout Status:</strong> ${ts.status} · <strong>Keywords:</strong> ${ts.keywords_used.join(", ") || "none"}</div>
-        <ul>${ts.evidence.map(e => `<li>${e}</li>`).join("")}</ul>
-        <ul>${ts.limitations.map(l => `<li><em>Limitation:</em> ${l}</li>`).join("")}</ul>
-      `;
+      // Cards
+      document.getElementById("cards-section").classList.remove("hidden");
+      renderCards(d.selected_creators);
+
+      // Drawers
+      const cfMap = Object.fromEntries((data.counterfactuals || []).map(cf => [cf.creator_id, cf.recovery_path]));
+      document.getElementById("excluded-body").innerHTML = d.rejected_creators.map(c =>
+        `<div style="margin-bottom:6px;"><strong>${c.creator_id}</strong> (₹${c.cost.toLocaleString()}): ${c.rejection_reason} <em>(${cfMap[c.creator_id] || ""})</em></div>`
+      ).join("") || "None excluded.";
+
+      document.getElementById("notes-body").innerHTML =
+        `<div><strong>Trend Scout (${data.trend_scout.status}):</strong> ${data.trend_scout.evidence.join(" ")}</div>` +
+        `<div style="margin-top:6px;"><strong>Limits:</strong> ${data.trend_scout.limitations.join(" ")}</div>`;
+
+      // Raw JSON
+      document.getElementById("raw-json").textContent = JSON.stringify(data, null, 2);
     }
 
-    async function loadServerPoolIntoDebug() {
+    async function loadServerPool() {
       const preset = document.getElementById("price-preset").value;
       const res = await fetch(`/api/sample-pool?price_preset=${encodeURIComponent(preset)}`);
       const data = await res.json();
       document.getElementById("override-json").value = JSON.stringify(data.creators, null, 2);
     }
 
-    function clearDebugOverride() {
+    function clearOverride() {
       document.getElementById("override-json").value = "";
-      submitGoal();
+      runGoalPlan();
     }
 
-    // Auto-run initial goal on load
-    submitGoal();
+    runGoalPlan();
   </script>
 </body>
 </html>
