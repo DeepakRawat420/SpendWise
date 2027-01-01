@@ -1,4 +1,20 @@
-# Model Card — SpendWise Influencer Intel (`influencer-intel-v1`)
+# Model Card — SpendWise Influencer Intel (`influencer-intel-v2` & `v1`)
+
+## `influencer-intel-v2` (Default)
+Trained on `57,902` timestamped Instagram posts (`871` creators, `864` with ≥ 2 posts, `2013-06-24` to `2019-05-07` UTC) extracted from `json_files.zip` and matched by `owner.id` to Zenodo `user_followers`. Includes `taken_at_timestamp` chronological splits, `time_since_last_post_hours`, `posting_frequency_30d`, caption/hashtag/mention counts, `is_carousel`, `is_ad`, and strictly past-only creator history.
+
+### `v2` Chronological Test Evaluation
+
+| Task | Selected Model | `log_MAE` | `log_RMSE` | `log_R²` | Count `Median AE` | 80% Interval Coverage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `zenodo_likes` | `catboost` | `0.3615` | `0.5228` | `0.8754` | `172.86` | `77.55%` |
+| `zenodo_comments` | `hist_gradient_boosting` | `0.5205` | `0.7186` | `0.7236` | `11.98` | `79.53%` |
+
+- **Limitation**: `user_followers` is a creator-level snapshot from Zenodo rather than exact follower count at each historical `taken_at_timestamp`; `json_files.zip` contains 0 video posts (`reels_views` is carried over from `v1`).
+
+---
+
+## `influencer-intel-v1` (Baseline Bundle)
 
 ## Overview
 `influencer-intel-v1` is the initial Instagram post-performance prediction bundle for SPENDWISE. Because no single available dataset contains both `followers` + multi-post creator history and `views` + post metadata, the bundle trains specialized models on two non-overlapping datasets and routes inference transparently.

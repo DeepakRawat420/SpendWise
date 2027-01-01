@@ -121,12 +121,35 @@
     .muted { color: var(--muted); font-size: 0.85rem; }
     .hidden { display: none; }
     ul.compact { margin: 6px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--muted); }
+    .toolbar { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar .count-box { width: 140px; }
+    .toolbar .count-box input { margin-bottom: 0; }
+    .creator-list { display: flex; flex-direction: column; gap: 12px; max-height: 460px; overflow-y: auto; padding-right: 4px; }
+    .creator-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .creator-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .creator-head strong { font-size: 0.85rem; color: var(--accent); }
+    .creator-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .creator-grid input { margin-bottom: 0; padding: 6px 8px; font-size: 0.82rem; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--risk);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>SPENDWISE — Experimental AI/ML Workbench</h1>
-    <span class="badge" id="model-badge">influencer-intel-v1 · scipy-milp-v1</span>
+    <span class="badge" id="model-badge">influencer-intel-v2 · scipy-milp-v1</span>
   </header>
 
   <main>
@@ -156,10 +179,16 @@
         </div>
 
         <div class="card">
-          <h2>2. Candidate Creators (JSON)</h2>
-          <label>Edit or add creators to test Influencer Intel + Campaign Auditor + Optimizer</label>
-          <textarea id="creators-json" rows="11"></textarea>
-          <button class="secondary" onclick="resetCreators()">Reset Sample Creators</button>
+          <h2>2. Candidate Influencers</h2>
+          <div class="toolbar">
+            <div class="count-box">
+              <label for="creator-count">Number of Influencers</label>
+              <input id="creator-count" type="number" min="1" max="20" value="4" onchange="setCreatorCount(this.value)" />
+            </div>
+            <button class="secondary" type="button" onclick="addCreator()">+ Add Influencer</button>
+            <button class="secondary" type="button" onclick="resetCreators()">Reset Sample Creators</button>
+          </div>
+          <div id="creator-list" class="creator-list"></div>
         </div>
       </div>
 
@@ -243,8 +272,79 @@
       { creator_id: "bot_suspect", followers: 20000, historical_avg_likes: 15000, historical_avg_comments: 0, prior_post_count: 5, cost: 20000, category: "skincare" }
     ];
 
+    let creatorsState = [];
+
+    function escapeAttr(val) {
+      return String(val ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function renderCreators() {
+      document.getElementById("creator-count").value = creatorsState.length;
+      const list = document.getElementById("creator-list");
+      list.innerHTML = creatorsState.map((c, idx) => `
+        <div class="creator-item">
+          <div class="creator-head">
+            <strong>Influencer #${idx + 1}</strong>
+            ${creatorsState.length > 1 ? `<button class="btn-danger" type="button" onclick="removeCreator(${idx})">Remove</button>` : ""}
+          </div>
+          <div class="creator-grid">
+            <div><label>Handle / ID</label><input value="${escapeAttr(c.creator_id)}" oninput="updateCreator(${idx}, 'creator_id', this.value)" /></div>
+            <div><label>Followers</label><input type="number" min="0" value="${c.followers}" oninput="updateCreator(${idx}, 'followers', Number(this.value))" /></div>
+            <div><label>Cost (₹)</label><input type="number" min="1" value="${c.cost}" oninput="updateCreator(${idx}, 'cost', Number(this.value))" /></div>
+            <div><label>Avg Likes</label><input type="number" min="0" value="${c.historical_avg_likes ?? ''}" oninput="updateCreator(${idx}, 'historical_avg_likes', this.value === '' ? null : Number(this.value))" /></div>
+            <div><label>Avg Comments</label><input type="number" min="0" value="${c.historical_avg_comments ?? ''}" oninput="updateCreator(${idx}, 'historical_avg_comments', this.value === '' ? null : Number(this.value))" /></div>
+            <div><label>Prior Posts</label><input type="number" min="0" value="${c.prior_post_count}" oninput="updateCreator(${idx}, 'prior_post_count', Number(this.value))" /></div>
+          </div>
+          <div style="margin-top:8px;">
+            <label>Category / Niche</label>
+            <input style="margin-bottom:0;" value="${escapeAttr(c.category)}" oninput="updateCreator(${idx}, 'category', this.value)" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCreator(idx, field, value) {
+      creatorsState[idx][field] = value;
+    }
+
+    function defaultNewCreator(num) {
+      return {
+        creator_id: `creator_${num}`,
+        followers: 25000,
+        historical_avg_likes: 500,
+        historical_avg_comments: 20,
+        prior_post_count: 10,
+        cost: 25000,
+        category: document.getElementById("c-category")?.value || "skincare"
+      };
+    }
+
+    function setCreatorCount(rawVal) {
+      const target = Math.max(1, Math.min(20, parseInt(rawVal || "1", 10)));
+      while (creatorsState.length < target) {
+        creatorsState.push(defaultNewCreator(creatorsState.length + 1));
+      }
+      if (creatorsState.length > target) {
+        creatorsState = creatorsState.slice(0, target);
+      }
+      renderCreators();
+    }
+
+    function addCreator() {
+      if (creatorsState.length >= 20) return;
+      creatorsState.push(defaultNewCreator(creatorsState.length + 1));
+      renderCreators();
+    }
+
+    function removeCreator(idx) {
+      if (creatorsState.length <= 1) return;
+      creatorsState.splice(idx, 1);
+      renderCreators();
+    }
+
     function resetCreators() {
-      document.getElementById("creators-json").value = JSON.stringify(SAMPLE_CREATORS, null, 2);
+      creatorsState = SAMPLE_CREATORS.map(c => ({ ...c }));
+      renderCreators();
     }
     resetCreators();
 
@@ -256,12 +356,15 @@
     }
 
     async function runPlan() {
-      let creators;
-      try {
-        creators = JSON.parse(document.getElementById("creators-json").value);
-      } catch (e) {
-        alert("Invalid JSON in Candidate Creators.");
-        return;
+      for (const c of creatorsState) {
+        if (!String(c.creator_id || "").trim()) {
+          alert("Each influencer must have a Handle / ID.");
+          return;
+        }
+        if (!c.cost || Number(c.cost) <= 0) {
+          alert(`Cost for '${c.creator_id}' must be greater than 0.`);
+          return;
+        }
       }
       const payload = {
         campaign: {
@@ -272,7 +375,7 @@
           budget: Number(document.getElementById("c-budget").value),
           max_creator_share: Number(document.getElementById("c-share").value)
         },
-        creators
+        creators: creatorsState
       };
 
       const res = await fetch("/api/plan", {
