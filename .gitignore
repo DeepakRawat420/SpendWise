@@ -9,10 +9,12 @@ venv/
 .ipynb_checkpoints/
 catboost_info/
 
-# Data & model binaries (keep .gitkeep)
+# Data & model binaries (keep .gitkeep and lightweight runtime artifacts)
 ml/data/raw/*
 !ml/data/raw/.gitkeep
 ml/data/processed/*
 !ml/data/processed/.gitkeep
+!ml/data/processed/reels_clean.csv
 ml/artifacts/*
 !ml/artifacts/.gitkeep
+!ml/artifacts/*.joblib
