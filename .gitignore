@@ -12,6 +12,7 @@ catboost_info/
 # Data & model binaries (keep .gitkeep and lightweight runtime artifacts)
 ml/data/raw/*
 !ml/data/raw/.gitkeep
+!ml/data/raw/simulated_indian_creators.csv
 ml/data/processed/*
 !ml/data/processed/.gitkeep
 !ml/data/processed/reels_clean.csv

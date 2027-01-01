@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 REELS_CLEAN_PATH = Path("ml/data/processed/reels_clean.csv")
+SIMULATED_CATALOG_PATH = Path("ml/data/raw/simulated_indian_creators.csv")
 
 PRICE_PRESETS: dict[str, dict[str, Any]] = {
     "standard": {"label": "Standard Market Preset (Simulated)", "multiplier": 1.0},
@@ -210,6 +211,60 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
     return records
 
 
+@lru_cache(maxsize=2)
+def _load_simulated_catalog_df() -> pd.DataFrame:
+    """Load the 1,500-row simulated Indian creator catalog CSV if present."""
+    if not SIMULATED_CATALOG_PATH.exists():
+        return pd.DataFrame()
+    return pd.read_csv(SIMULATED_CATALOG_PATH, low_memory=False)
+
+
+def _select_from_simulated_catalog(campaign: dict[str, Any] | None, limit: int = 15) -> list[dict[str, Any]]:
+    """Select a deterministic, tier-balanced subset of simulated creators for a campaign."""
+    df = _load_simulated_catalog_df()
+    if df.empty:
+        return []
+
+    cat_text = str((campaign or {}).get("category") or "").lower()
+    keywords = {w for w in re.findall(r"[a-z]+", cat_text) if len(w) >= 3}
+
+    work = df.copy()
+    if keywords:
+        work["cat_match"] = work["category"].astype(str).str.lower().apply(
+            lambda c: any(k in c for k in keywords)
+        )
+    else:
+        work["cat_match"] = True
+
+    matched = work[work["cat_match"]]
+    if len(matched) < 10:
+        matched = work
+
+    # Deterministic balanced pick across followers (Nano, Micro, Macro)
+    matched = matched.sort_values(["followers", "creator_id"]).reset_index(drop=True)
+    n = len(matched)
+    step_indices = sorted({int(i * (n - 1) / max(limit - 1, 1)) for i in range(limit)})
+    picked = matched.iloc[step_indices]
+
+    records: list[dict[str, Any]] = []
+    for _, row in picked.iterrows():
+        records.append(
+            {
+                "followers": int(row["followers"]),
+                "historical_avg_likes": float(row["historical_avg_likes"]),
+                "historical_avg_comments": float(row["historical_avg_comments"]),
+                "prior_post_count": int(row["prior_post_count"]),
+                "cost": int(row["cost_inr"]),
+                "category": f"{row['category']} {row['location']}".strip(),
+                "is_verified": bool(row["is_verified"]),
+                "length_sec": float(row["avg_reel_length_sec"]),
+                "hashtag_count": int(row["avg_hashtag_count"]),
+                "source": "simulated_indian_creators.csv (simulated_catalog)",
+            }
+        )
+    return records
+
+
 def get_server_creator_pool(
     campaign: dict[str, Any] | None = None,
     price_preset: str = "standard",
@@ -218,7 +273,9 @@ def get_server_creator_pool(
     preset = PRICE_PRESETS.get(price_preset, PRICE_PRESETS["standard"])
     mult = float(preset["multiplier"])
 
-    base_records = _load_reels_pool_records()
+    base_records = _select_from_simulated_catalog(campaign, limit=15)
+    if not base_records:
+        base_records = _load_reels_pool_records()
     if not base_records:
         # Fallback if CSV is absent
         base_records = [

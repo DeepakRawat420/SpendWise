@@ -1,0 +1,1501 @@
+creator_id,followers,historical_avg_likes,historical_avg_comments,prior_post_count,cost_inr,category,location,is_verified,avg_reel_length_sec,avg_hashtag_count,data_source
+creator_0001,441257,170456,1,102,87500,skincare,Pune,False,14.7,9,simulated_catalog
+creator_0002,19299,529,23,84,54500,fitness,Pune,False,52.3,10,simulated_catalog
+creator_0003,2770,103,6,105,3500,tech,Chandigarh,False,54.4,15,simulated_catalog
+creator_0004,84615,934,20,19,38500,skincare,Jaipur,False,34.8,5,simulated_catalog
+creator_0005,6651,213,10,40,5000,skincare,Pune,False,41.2,2,simulated_catalog
+creator_0006,38526,770,41,94,26000,beauty,Bengaluru,False,32.9,11,simulated_catalog
+creator_0007,7595,294,16,90,4500,tech,Jaipur,False,31.2,3,simulated_catalog
+creator_0008,3536,131,7,82,10500,college_life,Delhi NCR,False,13.9,10,simulated_catalog
+creator_0009,765296,6850,254,60,199000,fashion,Chandigarh,True,40.0,2,simulated_catalog
+creator_0010,31729,879,35,77,16000,college_life,Jaipur,False,40.1,12,simulated_catalog
+creator_0011,85734,1123,58,8,42000,skincare,Chandigarh,False,52.5,2,simulated_catalog
+creator_0012,27321,630,31,42,53500,lifestyle,Bengaluru,False,37.7,14,simulated_catalog
+creator_0013,505982,3390,80,53,71500,college_life,Hyderabad,True,14.3,14,simulated_catalog
+creator_0014,8691,309,15,54,7500,beauty,Jaipur,False,30.1,9,simulated_catalog
+creator_0015,192450,2719,56,115,140500,tech,Pan-India,True,14.6,7,simulated_catalog
+creator_0016,216183,1109,31,120,142500,lifestyle,Pan-India,True,33.8,14,simulated_catalog
+creator_0017,42409,1221,67,6,24500,lifestyle,Pune,False,46.5,3,simulated_catalog
+creator_0018,229838,2761,118,38,169000,fashion,Pune,True,26.0,4,simulated_catalog
+creator_0019,40734,795,24,119,26500,college_life,Hyderabad,False,53.4,14,simulated_catalog
+creator_0020,93889,2212,49,54,42500,beauty,Pune,False,61.5,9,simulated_catalog
+creator_0021,53903,1060,35,6,23000,personal_care,Jaipur,False,62.0,9,simulated_catalog
+creator_0022,5369,176,6,120,10500,beauty,Hyderabad,False,28.4,14,simulated_catalog
+creator_0023,6029,172,5,97,4500,skincare,Pune,False,34.1,11,simulated_catalog
+creator_0024,6538,2089,0,62,6000,fitness,Pan-India,False,62.0,2,simulated_catalog
+creator_0025,5142,224,11,37,8000,college_life,Pune,False,25.8,8,simulated_catalog
+creator_0026,14463,374,8,110,58500,tech,Chandigarh,False,39.4,11,simulated_catalog
+creator_0027,5999,200,9,66,11500,college_life,Hyderabad,False,61.9,12,simulated_catalog
+creator_0028,4919,212,9,55,10000,fitness,Jaipur,False,49.7,15,simulated_catalog
+creator_0029,7149,389,13,59,9000,personal_care,Pune,False,21.7,7,simulated_catalog
+creator_0030,31169,20,1,80,30500,skincare,Pan-India,False,31.6,6,simulated_catalog
+creator_0031,21848,8,0,11,47000,fitness,Hyderabad,False,36.4,14,simulated_catalog
+creator_0032,6064,281,16,63,8000,college_life,Pan-India,False,64.3,10,simulated_catalog
+creator_0033,2810,101,6,10,4000,skincare,Chandigarh,False,26.1,7,simulated_catalog
+creator_0034,237686,2506,103,33,236000,lifestyle,Hyderabad,False,62.9,5,simulated_catalog
+creator_0035,64507,1861,47,110,42000,beauty,Pan-India,False,42.4,14,simulated_catalog
+creator_0036,8745,377,20,106,9500,personal_care,Pune,False,62.1,10,simulated_catalog
+creator_0037,395611,1710,86,57,84500,fashion,Pan-India,False,53.9,7,simulated_catalog
+creator_0038,12611,213,8,23,19000,personal_care,Bengaluru,False,30.5,9,simulated_catalog
+creator_0039,6939,2553,1,111,6500,personal_care,Mumbai,False,53.1,13,simulated_catalog
+creator_0040,268347,3928,79,14,189000,beauty,Chandigarh,True,33.6,5,simulated_catalog
+creator_0041,66297,1713,46,17,32500,personal_care,Pan-India,False,43.5,8,simulated_catalog
+creator_0042,8652,214,5,75,6500,skincare,Hyderabad,False,55.2,15,simulated_catalog
+creator_0043,673222,9306,240,12,158500,college_life,Bengaluru,True,38.0,11,simulated_catalog
+creator_0044,8661,338,16,40,7000,tech,Jaipur,False,34.5,4,simulated_catalog
+creator_0045,75167,1857,100,117,57000,beauty,Hyderabad,False,52.5,4,simulated_catalog
+creator_0046,3986,137,5,99,8000,beauty,Pan-India,False,36.3,15,simulated_catalog
+creator_0047,30350,768,22,46,48500,fashion,Bengaluru,False,51.1,6,simulated_catalog
+creator_0048,50749,964,33,95,53500,tech,Delhi NCR,False,26.7,12,simulated_catalog
+creator_0049,81872,820,42,95,26000,skincare,Bengaluru,False,60.3,6,simulated_catalog
+creator_0050,2869,106,3,95,8500,tech,Hyderabad,False,23.9,11,simulated_catalog
+creator_0051,756496,291437,1,93,223500,personal_care,Mumbai,True,50.0,11,simulated_catalog
+creator_0052,92129,1047,23,67,28000,tech,Pan-India,False,32.0,4,simulated_catalog
+creator_0053,4647,98,6,23,11000,beauty,Pune,False,18.4,4,simulated_catalog
+creator_0054,41227,977,48,25,46000,beauty,Delhi NCR,False,54.4,13,simulated_catalog
+creator_0055,31209,943,44,43,17000,fashion,Pan-India,False,54.3,11,simulated_catalog
+creator_0056,43727,1056,38,76,17500,lifestyle,Bengaluru,False,16.2,6,simulated_catalog
+creator_0057,57447,1311,51,34,12500,personal_care,Chandigarh,False,63.6,8,simulated_catalog
+creator_0058,5138,190,11,59,8000,beauty,Mumbai,False,36.0,2,simulated_catalog
+creator_0059,38749,1187,41,113,21500,college_life,Chandigarh,False,55.9,4,simulated_catalog
+creator_0060,5060,1917,1,73,6500,skincare,Pan-India,False,23.9,9,simulated_catalog
+creator_0061,735934,7499,366,55,222500,beauty,Mumbai,False,28.4,8,simulated_catalog
+creator_0062,649231,4992,188,89,247500,personal_care,Pune,True,54.4,6,simulated_catalog
+creator_0063,6908,350,19,98,10000,college_life,Hyderabad,False,52.8,6,simulated_catalog
+creator_0064,184139,1983,59,115,146500,beauty,Pune,True,31.7,9,simulated_catalog
+creator_0065,175056,2394,103,52,250000,personal_care,Bengaluru,True,44.9,4,simulated_catalog
+creator_0066,76785,1053,54,11,55500,beauty,Delhi NCR,False,25.0,3,simulated_catalog
+creator_0067,5314,112,3,7,10500,fashion,Delhi NCR,False,58.5,9,simulated_catalog
+creator_0068,2175,114,5,72,6500,fashion,Bengaluru,False,56.3,14,simulated_catalog
+creator_0069,29965,626,34,107,32000,tech,Hyderabad,False,31.6,2,simulated_catalog
+creator_0070,21782,406,20,62,27500,fashion,Bengaluru,False,28.8,6,simulated_catalog
+creator_0071,90358,2128,106,9,42000,college_life,Hyderabad,False,45.0,5,simulated_catalog
+creator_0072,2485,102,5,118,9000,lifestyle,Jaipur,False,52.8,13,simulated_catalog
+creator_0073,42468,1158,46,64,48000,fitness,Bengaluru,False,47.0,12,simulated_catalog
+creator_0074,2759,120,5,78,3000,college_life,Jaipur,False,25.6,13,simulated_catalog
+creator_0075,8875,348,20,102,8000,personal_care,Hyderabad,False,31.2,5,simulated_catalog
+creator_0076,34743,392,14,116,44000,personal_care,Mumbai,False,34.6,11,simulated_catalog
+creator_0077,120914,635,24,42,103500,lifestyle,Delhi NCR,False,35.2,13,simulated_catalog
+creator_0078,17298,430,9,48,43000,personal_care,Bengaluru,False,53.4,6,simulated_catalog
+creator_0079,6467,303,15,40,7000,college_life,Bengaluru,False,51.0,14,simulated_catalog
+creator_0080,8257,316,14,85,8000,fashion,Delhi NCR,False,29.6,3,simulated_catalog
+creator_0081,6306,358,13,66,10000,fashion,Bengaluru,False,48.3,12,simulated_catalog
+creator_0082,7234,230,5,41,9000,tech,Delhi NCR,False,44.0,15,simulated_catalog
+creator_0083,690026,5470,308,98,201000,fashion,Pune,False,25.8,15,simulated_catalog
+creator_0084,39251,530,15,112,48500,lifestyle,Chandigarh,False,56.2,10,simulated_catalog
+creator_0085,42238,442,12,55,52000,skincare,Delhi NCR,False,28.7,14,simulated_catalog
+creator_0086,416127,5453,289,67,247500,college_life,Pune,False,43.0,5,simulated_catalog
+creator_0087,5205,243,14,100,12000,fitness,Delhi NCR,False,49.0,6,simulated_catalog
+creator_0088,49313,902,53,92,24000,college_life,Delhi NCR,False,40.7,11,simulated_catalog
+creator_0089,66922,1187,44,108,41000,personal_care,Jaipur,False,36.1,9,simulated_catalog
+creator_0090,2627,67,3,84,6500,beauty,Bengaluru,False,35.4,14,simulated_catalog
+creator_0091,71220,860,23,64,48500,fashion,Jaipur,False,26.4,8,simulated_catalog
+creator_0092,7689,256,6,92,8000,college_life,Bengaluru,False,46.7,7,simulated_catalog
+creator_0093,3073,88,4,37,10000,fashion,Hyderabad,False,21.1,12,simulated_catalog
+creator_0094,63223,1352,68,14,13500,skincare,Mumbai,False,50.4,8,simulated_catalog
+creator_0095,34567,403,16,47,44000,lifestyle,Pune,False,42.4,10,simulated_catalog
+creator_0096,47768,543,15,39,49500,lifestyle,Chandigarh,False,61.8,14,simulated_catalog
+creator_0097,9075,2986,1,84,11500,college_life,Pan-India,False,37.3,5,simulated_catalog
+creator_0098,9428,475,13,32,12000,college_life,Mumbai,False,41.3,8,simulated_catalog
+creator_0099,48034,883,41,19,46000,fashion,Jaipur,False,28.2,10,simulated_catalog
+creator_0100,708585,9219,423,107,169000,lifestyle,Pune,True,17.7,4,simulated_catalog
+creator_0101,413159,4490,224,104,196500,lifestyle,Bengaluru,True,34.3,5,simulated_catalog
+creator_0102,596469,4783,117,37,142000,fitness,Pan-India,False,57.5,6,simulated_catalog
+creator_0103,34692,623,26,8,17000,skincare,Bengaluru,False,44.2,13,simulated_catalog
+creator_0104,48476,1059,55,7,28000,skincare,Delhi NCR,False,15.1,13,simulated_catalog
+creator_0105,6405,214,12,35,9000,college_life,Jaipur,False,26.9,7,simulated_catalog
+creator_0106,90478,971,56,116,52500,skincare,Hyderabad,False,56.9,9,simulated_catalog
+creator_0107,77471,931,50,71,35500,personal_care,Mumbai,True,21.2,8,simulated_catalog
+creator_0108,6916,249,9,109,10000,fitness,Hyderabad,False,60.3,13,simulated_catalog
+creator_0109,525542,4531,244,13,87500,fashion,Mumbai,False,22.5,9,simulated_catalog
+creator_0110,68312,20846,2,43,29000,skincare,Pan-India,True,44.8,3,simulated_catalog
+creator_0111,92831,1421,63,8,28500,fitness,Hyderabad,False,57.7,7,simulated_catalog
+creator_0112,26323,277,8,68,36500,beauty,Bengaluru,False,30.7,9,simulated_catalog
+creator_0113,3777,207,12,40,6000,fitness,Bengaluru,False,57.2,13,simulated_catalog
+creator_0114,60514,1608,74,10,25000,fashion,Pune,False,54.7,3,simulated_catalog
+creator_0115,78651,955,48,41,41000,personal_care,Bengaluru,False,34.0,14,simulated_catalog
+creator_0116,60528,882,42,88,24000,fashion,Jaipur,False,17.5,9,simulated_catalog
+creator_0117,630364,4399,180,117,96500,fitness,Pan-India,False,12.6,4,simulated_catalog
+creator_0118,44703,881,31,45,51500,beauty,Chandigarh,False,59.5,9,simulated_catalog
+creator_0119,618945,2729,154,112,195500,college_life,Pan-India,True,28.9,6,simulated_catalog
+creator_0120,152666,1671,90,106,97500,fashion,Pan-India,True,19.5,5,simulated_catalog
+creator_0121,96133,1769,41,47,22500,skincare,Chandigarh,False,55.7,12,simulated_catalog
+creator_0122,5903,150,7,5,7000,fitness,Hyderabad,False,55.9,10,simulated_catalog
+creator_0123,2323,60,2,46,9000,personal_care,Delhi NCR,False,58.4,2,simulated_catalog
+creator_0124,83041,943,51,78,36000,beauty,Pan-India,False,55.9,11,simulated_catalog
+creator_0125,3380,147,4,100,11000,fitness,Hyderabad,False,29.9,14,simulated_catalog
+creator_0126,25797,627,19,70,39500,fitness,Mumbai,False,48.1,11,simulated_catalog
+creator_0127,5951,181,4,115,10000,lifestyle,Delhi NCR,False,23.3,7,simulated_catalog
+creator_0128,48072,1403,74,17,28500,college_life,Bengaluru,False,40.8,6,simulated_catalog
+creator_0129,428046,2656,68,79,190000,college_life,Hyderabad,True,14.9,12,simulated_catalog
+creator_0130,6323,165,6,93,5500,tech,Hyderabad,False,36.3,6,simulated_catalog
+creator_0131,10372,2861,2,90,24000,fitness,Pune,False,26.7,7,simulated_catalog
+creator_0132,299388,4381,144,120,195500,fitness,Hyderabad,True,30.6,3,simulated_catalog
+creator_0133,6661,299,18,23,8000,fitness,Pune,False,35.9,9,simulated_catalog
+creator_0134,577651,4106,151,49,119500,skincare,Chandigarh,True,18.6,5,simulated_catalog
+creator_0135,33623,560,16,19,33000,college_life,Hyderabad,False,13.8,11,simulated_catalog
+creator_0136,26171,665,26,84,22500,fashion,Delhi NCR,False,21.4,13,simulated_catalog
+creator_0137,5589,285,9,117,5000,fitness,Mumbai,False,52.5,4,simulated_catalog
+creator_0138,73032,838,29,105,29500,skincare,Mumbai,False,39.1,11,simulated_catalog
+creator_0139,380929,4167,135,9,248000,college_life,Mumbai,True,63.4,3,simulated_catalog
+creator_0140,39012,1015,42,62,26000,fashion,Bengaluru,False,27.3,9,simulated_catalog
+creator_0141,4966,1365,0,50,12000,college_life,Jaipur,False,22.6,2,simulated_catalog
+creator_0142,87954,26,1,99,48000,tech,Delhi NCR,False,35.3,2,simulated_catalog
+creator_0143,396110,3423,205,72,112000,skincare,Pune,False,18.3,15,simulated_catalog
+creator_0144,3675,110,5,71,3500,skincare,Pan-India,False,37.9,9,simulated_catalog
+creator_0145,97852,1676,35,86,57500,lifestyle,Delhi NCR,False,59.9,10,simulated_catalog
+creator_0146,9047,449,16,96,10500,skincare,Pune,False,45.4,3,simulated_catalog
+creator_0147,91629,1133,67,20,52000,college_life,Hyderabad,False,18.7,10,simulated_catalog
+creator_0148,7126,329,10,18,6500,college_life,Chandigarh,False,41.5,8,simulated_catalog
+creator_0149,22357,519,19,92,45500,beauty,Chandigarh,False,38.7,11,simulated_catalog
+creator_0150,67834,1017,21,66,36000,lifestyle,Delhi NCR,False,52.9,13,simulated_catalog
+creator_0151,2358,112,3,5,6500,skincare,Bengaluru,False,49.2,12,simulated_catalog
+creator_0152,31744,455,23,112,45500,tech,Pan-India,False,34.5,7,simulated_catalog
+creator_0153,9850,448,9,119,7000,lifestyle,Jaipur,False,58.4,9,simulated_catalog
+creator_0154,2634,125,4,5,3500,college_life,Bengaluru,False,60.5,6,simulated_catalog
+creator_0155,706338,4340,196,26,69000,lifestyle,Mumbai,False,26.5,13,simulated_catalog
+creator_0156,561289,3753,140,9,67000,college_life,Delhi NCR,True,13.2,15,simulated_catalog
+creator_0157,97705,34343,1,81,60000,beauty,Pune,False,64.2,9,simulated_catalog
+creator_0158,90156,26751,1,8,18500,tech,Pan-India,False,27.4,6,simulated_catalog
+creator_0159,406785,3675,156,70,185000,tech,Pan-India,False,63.8,9,simulated_catalog
+creator_0160,25147,762,42,83,23500,lifestyle,Hyderabad,False,31.2,5,simulated_catalog
+creator_0161,521559,4650,137,101,95500,tech,Jaipur,True,44.8,4,simulated_catalog
+creator_0162,28450,10272,0,68,24500,beauty,Chandigarh,False,31.2,3,simulated_catalog
+creator_0163,34066,880,26,91,13500,college_life,Chandigarh,False,25.2,11,simulated_catalog
+creator_0164,85694,1847,96,111,54500,tech,Bengaluru,False,60.0,14,simulated_catalog
+creator_0165,2458,800,1,90,12000,fashion,Chandigarh,False,46.3,13,simulated_catalog
+creator_0166,167341,733,19,37,88500,beauty,Pune,True,42.8,5,simulated_catalog
+creator_0167,33376,575,31,62,17500,tech,Pune,False,59.2,5,simulated_catalog
+creator_0168,8049,301,16,26,7000,college_life,Chandigarh,False,28.6,4,simulated_catalog
+creator_0169,49799,1193,66,14,50000,beauty,Mumbai,False,51.9,6,simulated_catalog
+creator_0170,22949,348,17,89,56500,personal_care,Mumbai,False,64.9,9,simulated_catalog
+creator_0171,290459,2622,69,84,168000,personal_care,Bengaluru,False,61.0,12,simulated_catalog
+creator_0172,90036,2016,64,108,48000,lifestyle,Hyderabad,False,52.9,2,simulated_catalog
+creator_0173,53774,1356,52,96,38500,college_life,Pan-India,False,23.4,2,simulated_catalog
+creator_0174,2962,74,3,119,9000,lifestyle,Bengaluru,False,24.8,3,simulated_catalog
+creator_0175,30077,671,25,100,31000,tech,Bengaluru,False,50.0,14,simulated_catalog
+creator_0176,6117,167,9,107,6500,fitness,Delhi NCR,False,17.8,12,simulated_catalog
+creator_0177,649280,7460,163,56,233500,college_life,Jaipur,False,35.2,13,simulated_catalog
+creator_0178,6109,206,11,92,8500,college_life,Jaipur,False,48.6,10,simulated_catalog
+creator_0179,538866,8210,488,117,132000,skincare,Chandigarh,False,57.1,8,simulated_catalog
+creator_0180,43504,865,37,79,53000,skincare,Pune,True,29.5,12,simulated_catalog
+creator_0181,696069,8982,512,56,163000,beauty,Chandigarh,False,32.0,2,simulated_catalog
+creator_0182,6743,293,12,38,9500,skincare,Mumbai,False,59.7,2,simulated_catalog
+creator_0183,14820,429,19,77,60000,personal_care,Pan-India,True,25.2,14,simulated_catalog
+creator_0184,69291,1565,77,82,38000,skincare,Delhi NCR,False,17.6,2,simulated_catalog
+creator_0185,42091,1147,53,91,52500,lifestyle,Pune,False,27.4,8,simulated_catalog
+creator_0186,104140,1428,63,116,196000,college_life,Delhi NCR,False,62.1,3,simulated_catalog
+creator_0187,6858,202,9,114,3000,lifestyle,Pune,False,28.0,7,simulated_catalog
+creator_0188,4139,1144,0,21,4500,tech,Hyderabad,False,31.9,13,simulated_catalog
+creator_0189,4061,132,6,21,6000,lifestyle,Delhi NCR,False,49.1,6,simulated_catalog
+creator_0190,224587,2314,76,49,165000,beauty,Jaipur,False,23.7,6,simulated_catalog
+creator_0191,10389,299,13,74,30000,lifestyle,Jaipur,False,12.8,4,simulated_catalog
+creator_0192,14233,308,15,99,34000,fashion,Mumbai,False,64.2,12,simulated_catalog
+creator_0193,2226,70,3,76,3500,personal_care,Bengaluru,False,61.4,7,simulated_catalog
+creator_0194,3430,80,3,36,6000,skincare,Delhi NCR,False,22.8,15,simulated_catalog
+creator_0195,10278,124,3,49,12000,tech,Mumbai,False,32.3,10,simulated_catalog
+creator_0196,58026,1412,30,109,30500,fashion,Mumbai,False,31.8,9,simulated_catalog
+creator_0197,17516,372,13,110,52500,fitness,Pune,False,64.0,8,simulated_catalog
+creator_0198,62890,1556,46,104,17000,beauty,Chandigarh,False,51.5,11,simulated_catalog
+creator_0199,5723,218,9,74,7000,fashion,Pune,False,54.6,13,simulated_catalog
+creator_0200,362638,3606,208,91,103500,fashion,Bengaluru,True,25.7,3,simulated_catalog
+creator_0201,8258,196,10,53,3000,lifestyle,Chandigarh,False,53.5,3,simulated_catalog
+creator_0202,13805,237,9,100,15000,college_life,Pune,True,47.0,3,simulated_catalog
+creator_0203,7349,1984,0,89,12000,lifestyle,Mumbai,False,37.1,14,simulated_catalog
+creator_0204,195211,67215,1,69,229000,college_life,Hyderabad,True,52.6,3,simulated_catalog
+creator_0205,4232,229,13,40,10000,skincare,Mumbai,False,18.5,15,simulated_catalog
+creator_0206,464803,4261,128,96,162500,beauty,Hyderabad,True,20.9,13,simulated_catalog
+creator_0207,53505,1054,60,46,42000,college_life,Mumbai,False,56.6,15,simulated_catalog
+creator_0208,34806,720,19,86,39500,lifestyle,Pan-India,False,54.7,3,simulated_catalog
+creator_0209,9719,207,4,29,7500,skincare,Pan-India,False,20.0,8,simulated_catalog
+creator_0210,36855,12025,2,10,53500,personal_care,Hyderabad,False,17.0,7,simulated_catalog
+creator_0211,65066,1082,25,19,15500,college_life,Jaipur,False,21.3,9,simulated_catalog
+creator_0212,20901,370,15,9,21500,lifestyle,Delhi NCR,False,53.9,6,simulated_catalog
+creator_0213,60774,1087,60,21,44500,skincare,Hyderabad,False,12.4,8,simulated_catalog
+creator_0214,35922,736,21,116,56500,tech,Bengaluru,False,64.3,2,simulated_catalog
+creator_0215,225134,3079,139,5,216000,college_life,Bengaluru,False,57.2,14,simulated_catalog
+creator_0216,39702,619,35,43,29500,fashion,Jaipur,False,18.1,15,simulated_catalog
+creator_0217,782709,6349,342,6,186500,beauty,Pune,True,56.2,4,simulated_catalog
+creator_0218,467148,5219,114,60,129000,fashion,Delhi NCR,True,14.1,13,simulated_catalog
+creator_0219,595125,5703,152,31,146500,college_life,Delhi NCR,True,54.7,10,simulated_catalog
+creator_0220,79131,1622,89,17,59000,college_life,Pune,False,44.1,15,simulated_catalog
+creator_0221,2239,57,3,59,9500,lifestyle,Pune,False,46.5,11,simulated_catalog
+creator_0222,74500,1854,74,73,29500,fashion,Jaipur,False,35.0,7,simulated_catalog
+creator_0223,2706,133,5,5,5000,lifestyle,Pan-India,False,33.8,3,simulated_catalog
+creator_0224,166808,1548,83,118,186000,fashion,Jaipur,False,53.6,9,simulated_catalog
+creator_0225,6182,2024,1,10,5000,beauty,Pan-India,False,18.1,8,simulated_catalog
+creator_0226,81958,1652,62,98,48000,fitness,Mumbai,False,51.1,14,simulated_catalog
+creator_0227,8082,215,8,75,6000,college_life,Pan-India,False,19.5,9,simulated_catalog
+creator_0228,6468,296,14,49,11000,fitness,Pune,False,16.5,6,simulated_catalog
+creator_0229,56971,1404,65,39,40500,fashion,Mumbai,False,58.9,3,simulated_catalog
+creator_0230,83878,1320,64,94,19500,beauty,Pune,False,26.0,9,simulated_catalog
+creator_0231,711194,5302,226,101,169000,personal_care,Pan-India,True,31.9,15,simulated_catalog
+creator_0232,65099,1281,59,38,25000,fashion,Hyderabad,False,43.6,15,simulated_catalog
+creator_0233,86222,1404,84,106,31500,beauty,Pune,False,24.0,3,simulated_catalog
+creator_0234,8860,387,11,36,3500,beauty,Hyderabad,False,17.7,9,simulated_catalog
+creator_0235,96679,1708,61,14,30500,tech,Hyderabad,False,41.1,5,simulated_catalog
+creator_0236,10689,298,15,96,21500,skincare,Chandigarh,False,60.8,3,simulated_catalog
+creator_0237,59975,1765,48,86,45000,tech,Mumbai,False,19.4,13,simulated_catalog
+creator_0238,62702,1369,39,55,46000,fashion,Delhi NCR,False,64.3,14,simulated_catalog
+creator_0239,45198,946,42,101,38500,college_life,Bengaluru,False,30.2,12,simulated_catalog
+creator_0240,90172,2084,117,10,27500,fitness,Hyderabad,False,26.4,10,simulated_catalog
+creator_0241,5998,139,4,10,7500,fitness,Hyderabad,False,25.5,11,simulated_catalog
+creator_0242,93555,894,29,40,22000,college_life,Bengaluru,False,26.3,8,simulated_catalog
+creator_0243,63814,942,31,107,50500,beauty,Delhi NCR,False,48.7,7,simulated_catalog
+creator_0244,149290,1610,41,86,77000,tech,Bengaluru,True,59.3,9,simulated_catalog
+creator_0245,39917,676,17,106,52000,fashion,Pan-India,False,52.2,9,simulated_catalog
+creator_0246,7128,300,7,38,6000,skincare,Bengaluru,False,17.6,7,simulated_catalog
+creator_0247,2306,129,6,24,10000,beauty,Delhi NCR,False,13.3,3,simulated_catalog
+creator_0248,4090,131,4,35,6500,tech,Pune,False,32.6,10,simulated_catalog
+creator_0249,6296,157,7,37,6500,skincare,Pan-India,False,48.0,10,simulated_catalog
+creator_0250,255927,3837,94,9,250000,skincare,Chandigarh,True,53.8,6,simulated_catalog
+creator_0251,384358,3013,116,96,184000,personal_care,Chandigarh,False,55.2,6,simulated_catalog
+creator_0252,735212,8202,488,112,235500,tech,Jaipur,False,57.9,9,simulated_catalog
+creator_0253,73586,921,45,116,13000,fitness,Hyderabad,False,40.6,10,simulated_catalog
+creator_0254,250638,195,7,74,176000,fitness,Bengaluru,True,34.5,3,simulated_catalog
+creator_0255,91552,2321,77,94,29500,personal_care,Mumbai,False,60.3,11,simulated_catalog
+creator_0256,56657,745,27,15,50000,beauty,Mumbai,False,21.3,9,simulated_catalog
+creator_0257,88879,1532,79,57,33500,personal_care,Chandigarh,False,57.1,12,simulated_catalog
+creator_0258,32016,857,34,69,24000,tech,Pune,False,12.8,15,simulated_catalog
+creator_0259,68294,1098,63,75,51000,lifestyle,Jaipur,False,15.9,4,simulated_catalog
+creator_0260,44740,871,35,46,50000,fashion,Jaipur,False,60.4,7,simulated_catalog
+creator_0261,8998,3437,1,69,10500,skincare,Mumbai,False,27.0,7,simulated_catalog
+creator_0262,4816,267,11,17,12000,beauty,Delhi NCR,False,36.9,9,simulated_catalog
+creator_0263,52863,920,41,79,43000,fitness,Jaipur,False,45.3,5,simulated_catalog
+creator_0264,55486,581,18,5,40000,fashion,Pune,False,42.1,2,simulated_catalog
+creator_0265,92207,2374,85,113,58000,fitness,Bengaluru,False,51.9,14,simulated_catalog
+creator_0266,27925,840,45,115,22000,fitness,Delhi NCR,False,47.3,8,simulated_catalog
+creator_0267,4094,1451,1,41,4000,beauty,Pune,False,62.5,7,simulated_catalog
+creator_0268,3786,194,6,74,4500,lifestyle,Hyderabad,False,62.6,7,simulated_catalog
+creator_0269,71134,2091,102,90,44500,personal_care,Chandigarh,False,22.6,13,simulated_catalog
+creator_0270,9027,423,13,7,8000,tech,Pune,False,47.3,4,simulated_catalog
+creator_0271,94587,2271,129,10,51000,lifestyle,Mumbai,False,51.8,12,simulated_catalog
+creator_0272,97801,2806,154,21,35000,beauty,Hyderabad,False,20.6,14,simulated_catalog
+creator_0273,97731,1459,42,114,31000,fashion,Chandigarh,False,49.3,11,simulated_catalog
+creator_0274,8878,323,8,116,7000,college_life,Pune,False,12.1,9,simulated_catalog
+creator_0275,529922,5169,136,97,229500,fitness,Mumbai,False,34.2,11,simulated_catalog
+creator_0276,484021,3856,129,88,203500,skincare,Delhi NCR,False,39.8,3,simulated_catalog
+creator_0277,2674,99,3,66,7500,lifestyle,Pune,False,28.1,14,simulated_catalog
+creator_0278,8589,457,20,93,12000,fitness,Chandigarh,False,46.9,10,simulated_catalog
+creator_0279,2423,109,5,119,10000,lifestyle,Hyderabad,False,26.8,5,simulated_catalog
+creator_0280,9166,270,13,27,5500,lifestyle,Mumbai,False,57.5,14,simulated_catalog
+creator_0281,6897,376,20,23,4500,fitness,Mumbai,False,36.4,4,simulated_catalog
+creator_0282,519942,3175,114,22,151000,tech,Pune,True,51.1,13,simulated_catalog
+creator_0283,90950,2242,87,9,29000,beauty,Jaipur,False,51.7,2,simulated_catalog
+creator_0284,3141,130,7,82,5500,skincare,Hyderabad,False,50.7,15,simulated_catalog
+creator_0285,85716,1606,85,65,13500,beauty,Pune,False,40.2,15,simulated_catalog
+creator_0286,7444,285,13,33,5000,fitness,Delhi NCR,False,56.7,6,simulated_catalog
+creator_0287,4673,115,4,5,4500,lifestyle,Mumbai,False,29.2,8,simulated_catalog
+creator_0288,96820,1659,84,80,18000,lifestyle,Mumbai,False,40.2,13,simulated_catalog
+creator_0289,47708,1015,56,43,28500,beauty,Delhi NCR,False,18.4,15,simulated_catalog
+creator_0290,18379,295,11,87,21500,beauty,Pune,False,55.4,11,simulated_catalog
+creator_0291,25035,609,14,46,39000,lifestyle,Pan-India,False,49.9,2,simulated_catalog
+creator_0292,6208,150,3,44,7000,skincare,Chandigarh,False,20.7,5,simulated_catalog
+creator_0293,90344,73,2,88,19500,skincare,Bengaluru,False,45.0,6,simulated_catalog
+creator_0294,54896,1486,54,113,31500,personal_care,Chandigarh,False,53.3,6,simulated_catalog
+creator_0295,460122,6056,264,113,197500,personal_care,Delhi NCR,False,17.4,14,simulated_catalog
+creator_0296,90132,2239,98,41,18500,college_life,Jaipur,False,57.0,3,simulated_catalog
+creator_0297,19334,242,8,51,20500,skincare,Pune,False,40.2,13,simulated_catalog
+creator_0298,62502,1740,100,53,56500,fashion,Mumbai,False,35.9,6,simulated_catalog
+creator_0299,428287,2467,122,17,171500,fitness,Pan-India,False,38.0,7,simulated_catalog
+creator_0300,56336,1281,30,19,42500,college_life,Pan-India,False,30.0,14,simulated_catalog
+creator_0301,2882,765,1,27,5500,fashion,Jaipur,False,59.0,10,simulated_catalog
+creator_0302,272037,3042,172,88,182500,fitness,Bengaluru,False,14.1,15,simulated_catalog
+creator_0303,35690,917,49,52,58000,fitness,Delhi NCR,False,59.8,2,simulated_catalog
+creator_0304,35795,856,28,96,15000,beauty,Bengaluru,False,21.5,11,simulated_catalog
+creator_0305,64517,1321,68,109,54000,beauty,Chandigarh,False,15.2,12,simulated_catalog
+creator_0306,70065,886,26,18,49500,skincare,Hyderabad,False,21.3,3,simulated_catalog
+creator_0307,86251,1429,38,8,50000,college_life,Jaipur,False,46.7,12,simulated_catalog
+creator_0308,352496,3557,192,6,130000,fashion,Chandigarh,True,55.1,13,simulated_catalog
+creator_0309,11953,258,13,111,14000,personal_care,Pune,False,52.8,10,simulated_catalog
+creator_0310,3681,124,3,85,5000,personal_care,Pan-India,False,37.9,5,simulated_catalog
+creator_0311,97629,2434,61,61,39500,skincare,Hyderabad,False,59.9,12,simulated_catalog
+creator_0312,57251,1425,42,37,60000,lifestyle,Jaipur,True,64.3,3,simulated_catalog
+creator_0313,3631,129,3,114,4500,fitness,Chandigarh,False,55.3,6,simulated_catalog
+creator_0314,5860,203,9,57,5500,personal_care,Hyderabad,False,34.0,3,simulated_catalog
+creator_0315,8564,162,6,31,4000,tech,Delhi NCR,False,46.3,8,simulated_catalog
+creator_0316,790216,3231,144,78,162000,fitness,Delhi NCR,True,46.6,9,simulated_catalog
+creator_0317,48227,18228,1,73,28500,fashion,Bengaluru,False,59.6,9,simulated_catalog
+creator_0318,7615,366,14,35,7000,tech,Pan-India,False,21.0,14,simulated_catalog
+creator_0319,4275,164,9,54,5000,personal_care,Hyderabad,False,19.0,6,simulated_catalog
+creator_0320,127825,1505,63,94,162500,tech,Mumbai,True,23.5,4,simulated_catalog
+creator_0321,565667,2183,84,103,223500,skincare,Delhi NCR,False,32.3,14,simulated_catalog
+creator_0322,62642,1731,68,7,55500,fashion,Chandigarh,False,36.1,3,simulated_catalog
+creator_0323,54395,780,16,113,17000,fitness,Jaipur,False,36.3,3,simulated_catalog
+creator_0324,3604,100,6,40,12000,fitness,Mumbai,False,13.6,3,simulated_catalog
+creator_0325,89260,2178,100,8,40500,skincare,Jaipur,False,30.3,7,simulated_catalog
+creator_0326,9115,286,11,119,6500,skincare,Bengaluru,False,49.8,15,simulated_catalog
+creator_0327,6811,2079,2,87,7500,skincare,Bengaluru,False,46.7,10,simulated_catalog
+creator_0328,3339,194,11,91,6500,fitness,Pan-India,False,26.5,15,simulated_catalog
+creator_0329,5200,255,6,58,9500,fitness,Hyderabad,False,31.0,6,simulated_catalog
+creator_0330,54682,649,32,107,50500,college_life,Bengaluru,False,36.4,11,simulated_catalog
+creator_0331,6476,146,3,59,4000,personal_care,Mumbai,False,49.3,14,simulated_catalog
+creator_0332,76261,2244,99,90,21000,beauty,Pune,False,38.7,15,simulated_catalog
+creator_0333,44693,1211,29,50,39500,fitness,Delhi NCR,False,18.1,2,simulated_catalog
+creator_0334,27110,735,29,34,25500,skincare,Jaipur,False,37.1,11,simulated_catalog
+creator_0335,5814,155,7,70,7500,fitness,Hyderabad,False,53.2,3,simulated_catalog
+creator_0336,268141,2149,105,55,179500,personal_care,Mumbai,True,51.6,11,simulated_catalog
+creator_0337,91271,2428,98,31,34500,fashion,Pune,False,54.7,15,simulated_catalog
+creator_0338,53448,44,2,38,30500,college_life,Mumbai,False,64.0,11,simulated_catalog
+creator_0339,8479,198,12,53,7500,lifestyle,Pan-India,False,53.3,9,simulated_catalog
+creator_0340,156560,2101,88,40,81500,beauty,Pan-India,True,53.8,12,simulated_catalog
+creator_0341,452505,3468,94,28,107500,beauty,Chandigarh,True,18.6,2,simulated_catalog
+creator_0342,485505,5530,122,89,202000,beauty,Hyderabad,False,24.2,8,simulated_catalog
+creator_0343,382943,1781,43,56,233000,beauty,Bengaluru,True,50.2,8,simulated_catalog
+creator_0344,64183,18907,0,27,25000,beauty,Bengaluru,False,53.6,3,simulated_catalog
+creator_0345,6526,272,12,59,3500,tech,Mumbai,False,52.9,6,simulated_catalog
+creator_0346,54494,606,17,28,17500,personal_care,Mumbai,False,35.8,10,simulated_catalog
+creator_0347,8458,290,7,44,10500,beauty,Hyderabad,False,12.8,8,simulated_catalog
+creator_0348,747765,11101,345,96,101500,fashion,Hyderabad,True,54.6,2,simulated_catalog
+creator_0349,5817,208,12,115,6500,fashion,Delhi NCR,False,21.3,6,simulated_catalog
+creator_0350,293845,4024,94,49,76500,college_life,Pan-India,True,65.0,11,simulated_catalog
+creator_0351,8055,259,15,32,10500,college_life,Bengaluru,False,41.3,13,simulated_catalog
+creator_0352,41585,1304,64,99,24500,fashion,Pune,False,51.9,9,simulated_catalog
+creator_0353,60667,657,24,76,41500,fashion,Mumbai,False,52.8,8,simulated_catalog
+creator_0354,98274,1926,77,98,58000,lifestyle,Pune,False,63.0,9,simulated_catalog
+creator_0355,6933,367,14,83,10500,skincare,Pune,False,15.1,15,simulated_catalog
+creator_0356,93653,1593,86,6,58500,personal_care,Hyderabad,False,22.4,6,simulated_catalog
+creator_0357,6741,139,7,81,4000,beauty,Jaipur,False,28.1,12,simulated_catalog
+creator_0358,86880,2391,125,76,38000,skincare,Pune,False,37.0,10,simulated_catalog
+creator_0359,6235,260,13,43,4500,lifestyle,Mumbai,False,45.0,15,simulated_catalog
+creator_0360,9340,209,7,68,3000,beauty,Mumbai,False,14.7,12,simulated_catalog
+creator_0361,8272,2931,1,65,7000,skincare,Chandigarh,False,39.9,3,simulated_catalog
+creator_0362,8218,175,7,95,5000,personal_care,Jaipur,False,58.4,2,simulated_catalog
+creator_0363,353016,4682,171,39,68500,beauty,Delhi NCR,False,24.1,5,simulated_catalog
+creator_0364,3465,93,3,11,9500,tech,Mumbai,False,14.6,6,simulated_catalog
+creator_0365,8700,258,6,101,10500,lifestyle,Chandigarh,False,62.4,5,simulated_catalog
+creator_0366,7383,320,19,62,4500,college_life,Hyderabad,False,24.5,2,simulated_catalog
+creator_0367,787293,9003,480,31,155000,lifestyle,Mumbai,False,55.2,12,simulated_catalog
+creator_0368,4469,181,9,76,8000,beauty,Bengaluru,False,54.4,2,simulated_catalog
+creator_0369,45844,524,30,82,30000,tech,Bengaluru,False,57.8,9,simulated_catalog
+creator_0370,695602,5134,301,34,232500,fashion,Hyderabad,False,22.6,3,simulated_catalog
+creator_0371,85415,1739,86,43,14500,skincare,Hyderabad,False,20.2,10,simulated_catalog
+creator_0372,99593,1142,46,47,30500,lifestyle,Hyderabad,True,36.7,14,simulated_catalog
+creator_0373,24768,10,1,61,52500,lifestyle,Mumbai,True,57.6,5,simulated_catalog
+creator_0374,50046,1131,36,92,50500,college_life,Mumbai,False,64.8,2,simulated_catalog
+creator_0375,54280,623,14,105,36000,tech,Delhi NCR,False,41.6,9,simulated_catalog
+creator_0376,28149,868,32,29,39000,beauty,Bengaluru,False,24.3,8,simulated_catalog
+creator_0377,730222,252571,0,109,73000,college_life,Pan-India,True,49.9,4,simulated_catalog
+creator_0378,6504,302,15,36,4000,lifestyle,Hyderabad,False,51.6,12,simulated_catalog
+creator_0379,334435,1285,51,31,154500,fashion,Hyderabad,False,31.2,14,simulated_catalog
+creator_0380,37566,701,27,63,35000,college_life,Pune,False,28.0,10,simulated_catalog
+creator_0381,14550,357,17,60,22500,lifestyle,Jaipur,False,52.7,7,simulated_catalog
+creator_0382,34975,457,9,13,32000,skincare,Chandigarh,False,40.5,12,simulated_catalog
+creator_0383,8852,255,14,88,7000,college_life,Mumbai,False,59.3,15,simulated_catalog
+creator_0384,4858,182,5,66,7000,tech,Mumbai,False,46.6,4,simulated_catalog
+creator_0385,4018,150,4,80,6000,fitness,Hyderabad,False,48.7,10,simulated_catalog
+creator_0386,18728,239,11,81,51000,fashion,Pune,False,55.0,2,simulated_catalog
+creator_0387,71413,2025,76,88,15500,college_life,Pune,False,33.3,7,simulated_catalog
+creator_0388,2246,67,4,76,6000,beauty,Delhi NCR,False,50.5,5,simulated_catalog
+creator_0389,92738,1572,37,87,55500,personal_care,Mumbai,False,36.3,7,simulated_catalog
+creator_0390,63047,1244,38,26,37500,personal_care,Pan-India,False,24.5,10,simulated_catalog
+creator_0391,6130,304,10,105,5000,skincare,Chandigarh,False,42.1,6,simulated_catalog
+creator_0392,2168,48,1,102,10000,college_life,Delhi NCR,False,51.2,8,simulated_catalog
+creator_0393,551606,366,16,87,237500,fashion,Jaipur,True,13.5,6,simulated_catalog
+creator_0394,86495,1568,63,9,27000,beauty,Mumbai,False,63.3,2,simulated_catalog
+creator_0395,9130,2803,1,77,9000,college_life,Hyderabad,False,14.2,8,simulated_catalog
+creator_0396,243350,1867,91,9,202500,skincare,Pune,False,18.4,14,simulated_catalog
+creator_0397,9047,233,6,29,10000,lifestyle,Mumbai,False,25.1,8,simulated_catalog
+creator_0398,78511,2157,123,26,38500,lifestyle,Bengaluru,False,30.0,9,simulated_catalog
+creator_0399,3336,138,7,83,6000,fitness,Delhi NCR,False,55.4,5,simulated_catalog
+creator_0400,4573,175,4,14,12000,skincare,Bengaluru,False,56.6,11,simulated_catalog
+creator_0401,56774,1574,56,19,25000,tech,Chandigarh,False,25.2,8,simulated_catalog
+creator_0402,2333,108,6,112,6000,beauty,Jaipur,False,19.0,4,simulated_catalog
+creator_0403,53183,555,31,92,12000,fashion,Hyderabad,False,57.0,15,simulated_catalog
+creator_0404,89799,1202,32,107,41500,skincare,Mumbai,False,20.6,5,simulated_catalog
+creator_0405,575342,6399,334,37,179000,personal_care,Mumbai,True,52.6,11,simulated_catalog
+creator_0406,6376,177,8,82,3500,personal_care,Mumbai,False,43.3,4,simulated_catalog
+creator_0407,569808,203114,2,106,83000,skincare,Pan-India,True,38.9,4,simulated_catalog
+creator_0408,9471,424,18,36,7500,college_life,Mumbai,False,12.2,11,simulated_catalog
+creator_0409,78227,1097,36,64,50500,beauty,Delhi NCR,False,46.8,6,simulated_catalog
+creator_0410,80039,1444,42,97,45500,personal_care,Pan-India,False,18.5,11,simulated_catalog
+creator_0411,71565,1364,35,67,16500,fitness,Chandigarh,False,43.9,13,simulated_catalog
+creator_0412,28769,555,19,64,19000,beauty,Jaipur,False,51.2,6,simulated_catalog
+creator_0413,69202,748,40,111,30000,college_life,Delhi NCR,False,30.8,8,simulated_catalog
+creator_0414,50023,952,22,99,36500,fashion,Chandigarh,False,42.8,8,simulated_catalog
+creator_0415,103531,768,40,103,196500,skincare,Chandigarh,True,15.7,12,simulated_catalog
+creator_0416,6782,2183,0,100,10500,tech,Pan-India,False,50.5,7,simulated_catalog
+creator_0417,4929,257,9,72,8500,personal_care,Hyderabad,False,27.4,3,simulated_catalog
+creator_0418,5707,243,8,87,10000,beauty,Chandigarh,False,17.4,13,simulated_catalog
+creator_0419,49866,917,25,76,19000,beauty,Mumbai,False,49.2,8,simulated_catalog
+creator_0420,603172,3537,91,39,247500,college_life,Delhi NCR,False,32.1,12,simulated_catalog
+creator_0421,9599,332,14,98,8500,beauty,Chandigarh,False,23.0,6,simulated_catalog
+creator_0422,7652,395,21,95,7500,skincare,Chandigarh,False,54.7,14,simulated_catalog
+creator_0423,6102,285,9,36,8000,lifestyle,Mumbai,False,17.2,3,simulated_catalog
+creator_0424,78237,2240,78,119,32000,tech,Delhi NCR,False,32.3,10,simulated_catalog
+creator_0425,4124,103,4,43,7500,college_life,Pune,False,12.2,7,simulated_catalog
+creator_0426,2796,132,8,79,4500,personal_care,Delhi NCR,False,39.5,6,simulated_catalog
+creator_0427,8739,468,14,16,6000,personal_care,Pune,False,58.2,6,simulated_catalog
+creator_0428,8095,2242,0,105,4000,lifestyle,Jaipur,False,32.5,9,simulated_catalog
+creator_0429,79476,1478,78,76,17500,beauty,Pune,False,48.0,13,simulated_catalog
+creator_0430,44477,1035,28,16,50500,lifestyle,Mumbai,False,27.2,12,simulated_catalog
+creator_0431,6055,267,7,19,8500,skincare,Pan-India,False,56.8,5,simulated_catalog
+creator_0432,6942,344,15,30,7000,lifestyle,Mumbai,False,55.3,12,simulated_catalog
+creator_0433,31925,746,31,6,44500,skincare,Pune,False,50.9,13,simulated_catalog
+creator_0434,2583,63,2,120,3500,skincare,Chandigarh,False,57.4,12,simulated_catalog
+creator_0435,6175,277,13,77,3500,tech,Delhi NCR,False,52.2,11,simulated_catalog
+creator_0436,327339,106474,0,6,212000,tech,Pune,False,46.9,8,simulated_catalog
+creator_0437,9183,342,10,12,12000,personal_care,Chandigarh,False,45.4,5,simulated_catalog
+creator_0438,35545,1056,40,88,58000,personal_care,Hyderabad,False,19.7,9,simulated_catalog
+creator_0439,155574,75,3,88,168500,skincare,Delhi NCR,False,12.8,4,simulated_catalog
+creator_0440,2999,137,8,103,4000,skincare,Jaipur,False,57.7,10,simulated_catalog
+creator_0441,27292,782,22,36,20500,fitness,Jaipur,False,31.9,13,simulated_catalog
+creator_0442,695423,6945,285,6,163500,personal_care,Delhi NCR,True,15.4,11,simulated_catalog
+creator_0443,486141,2425,110,59,122000,beauty,Pan-India,True,33.8,10,simulated_catalog
+creator_0444,3206,102,2,90,8500,beauty,Delhi NCR,False,54.3,13,simulated_catalog
+creator_0445,8694,416,11,114,11500,beauty,Hyderabad,False,14.4,13,simulated_catalog
+creator_0446,254080,3430,191,31,148500,skincare,Delhi NCR,True,56.6,10,simulated_catalog
+creator_0447,6986,349,19,49,8000,college_life,Bengaluru,False,49.2,12,simulated_catalog
+creator_0448,7528,364,20,85,4000,lifestyle,Hyderabad,False,36.1,6,simulated_catalog
+creator_0449,671262,5252,112,5,87500,fitness,Hyderabad,True,53.9,10,simulated_catalog
+creator_0450,4410,160,4,9,3500,fitness,Pan-India,False,58.9,7,simulated_catalog
+creator_0451,5955,312,17,98,10000,beauty,Hyderabad,False,36.1,7,simulated_catalog
+creator_0452,66479,774,35,42,26500,beauty,Delhi NCR,False,41.1,5,simulated_catalog
+creator_0453,3829,137,5,101,7500,personal_care,Mumbai,False,62.6,2,simulated_catalog
+creator_0454,4188,104,3,21,4500,college_life,Pan-India,False,12.8,13,simulated_catalog
+creator_0455,4311,168,6,84,4000,tech,Mumbai,False,55.6,6,simulated_catalog
+creator_0456,28812,345,10,50,21000,college_life,Pune,False,24.7,13,simulated_catalog
+creator_0457,3116,159,4,86,6000,college_life,Hyderabad,False,34.7,10,simulated_catalog
+creator_0458,61706,1599,85,14,19000,college_life,Pan-India,False,57.9,2,simulated_catalog
+creator_0459,47318,1056,46,119,57000,fashion,Mumbai,False,15.6,9,simulated_catalog
+creator_0460,17274,433,16,35,31000,fitness,Bengaluru,False,60.6,15,simulated_catalog
+creator_0461,41405,521,18,74,48000,tech,Pune,False,40.6,7,simulated_catalog
+creator_0462,213003,2815,66,63,158000,college_life,Pune,True,64.3,3,simulated_catalog
+creator_0463,10951,250,8,83,39500,beauty,Chandigarh,False,54.3,11,simulated_catalog
+creator_0464,7248,164,10,30,11000,college_life,Pune,False,59.1,6,simulated_catalog
+creator_0465,62809,1132,59,96,21500,personal_care,Chandigarh,False,58.7,9,simulated_catalog
+creator_0466,93650,1768,87,20,51500,skincare,Hyderabad,False,44.0,7,simulated_catalog
+creator_0467,478945,5228,197,83,93000,tech,Mumbai,True,15.9,15,simulated_catalog
+creator_0468,44214,1211,48,112,46500,fashion,Hyderabad,False,47.6,9,simulated_catalog
+creator_0469,9164,272,10,79,5500,college_life,Jaipur,False,17.3,5,simulated_catalog
+creator_0470,4725,1671,0,64,8500,skincare,Bengaluru,False,37.7,5,simulated_catalog
+creator_0471,21427,522,21,37,34000,tech,Bengaluru,False,61.4,14,simulated_catalog
+creator_0472,71719,764,44,89,29500,personal_care,Delhi NCR,False,62.8,9,simulated_catalog
+creator_0473,5576,195,6,81,6000,fitness,Bengaluru,False,44.7,13,simulated_catalog
+creator_0474,47784,1368,66,76,12500,personal_care,Pan-India,False,26.8,15,simulated_catalog
+creator_0475,2084,47,2,75,8500,fitness,Jaipur,False,46.8,14,simulated_catalog
+creator_0476,68175,1274,60,118,43500,tech,Hyderabad,False,53.4,8,simulated_catalog
+creator_0477,7329,222,11,119,8000,fashion,Jaipur,False,49.5,9,simulated_catalog
+creator_0478,4550,218,8,30,5500,fashion,Chandigarh,False,27.1,13,simulated_catalog
+creator_0479,5818,153,5,46,9000,fashion,Delhi NCR,False,35.1,2,simulated_catalog
+creator_0480,58025,1402,74,77,26000,skincare,Bengaluru,False,21.2,10,simulated_catalog
+creator_0481,5042,202,7,32,8500,beauty,Chandigarh,False,15.0,11,simulated_catalog
+creator_0482,7209,358,14,59,6500,personal_care,Delhi NCR,False,21.6,2,simulated_catalog
+creator_0483,95756,1585,73,18,19500,college_life,Mumbai,False,13.3,12,simulated_catalog
+creator_0484,495908,134757,2,108,222000,personal_care,Delhi NCR,False,64.9,8,simulated_catalog
+creator_0485,7743,192,9,29,8000,tech,Delhi NCR,False,19.6,4,simulated_catalog
+creator_0486,8475,246,7,75,6000,beauty,Pan-India,False,27.4,3,simulated_catalog
+creator_0487,9331,295,13,39,8500,fashion,Pan-India,False,39.5,10,simulated_catalog
+creator_0488,279378,2826,99,16,235500,college_life,Chandigarh,False,37.8,7,simulated_catalog
+creator_0489,2735,115,4,117,8000,skincare,Pune,False,17.4,10,simulated_catalog
+creator_0490,8314,262,11,71,10500,fitness,Jaipur,False,19.0,2,simulated_catalog
+creator_0491,20188,508,26,99,16000,college_life,Pune,False,58.9,3,simulated_catalog
+creator_0492,9240,526,31,19,10000,personal_care,Delhi NCR,False,50.7,5,simulated_catalog
+creator_0493,16422,385,23,65,36500,personal_care,Jaipur,False,12.6,13,simulated_catalog
+creator_0494,7958,379,12,78,12000,fitness,Delhi NCR,False,55.9,14,simulated_catalog
+creator_0495,4181,219,11,87,7500,tech,Chandigarh,False,30.9,6,simulated_catalog
+creator_0496,97397,1791,95,94,16500,lifestyle,Jaipur,False,36.1,12,simulated_catalog
+creator_0497,95345,2844,159,89,14000,lifestyle,Pune,False,29.6,2,simulated_catalog
+creator_0498,23131,433,17,116,52500,skincare,Hyderabad,False,55.4,6,simulated_catalog
+creator_0499,681114,4832,140,93,68500,fashion,Mumbai,False,22.7,8,simulated_catalog
+creator_0500,4375,212,8,75,7000,lifestyle,Mumbai,False,55.1,11,simulated_catalog
+creator_0501,5785,340,9,11,9000,fitness,Delhi NCR,False,12.9,15,simulated_catalog
+creator_0502,635663,9632,254,109,101000,college_life,Pan-India,False,59.0,8,simulated_catalog
+creator_0503,64447,1929,96,89,14500,personal_care,Chandigarh,False,28.8,12,simulated_catalog
+creator_0504,740090,6139,229,63,73000,personal_care,Jaipur,True,50.3,11,simulated_catalog
+creator_0505,83581,1735,59,91,18000,skincare,Bengaluru,False,21.4,2,simulated_catalog
+creator_0506,44085,1123,64,5,14000,lifestyle,Mumbai,False,21.3,8,simulated_catalog
+creator_0507,6843,229,10,62,8500,fitness,Pan-India,False,16.2,14,simulated_catalog
+creator_0508,4404,192,9,19,11000,personal_care,Delhi NCR,False,63.1,8,simulated_catalog
+creator_0509,198702,1683,97,16,80000,personal_care,Jaipur,True,44.4,9,simulated_catalog
+creator_0510,2872,76,3,29,7000,beauty,Delhi NCR,False,56.4,13,simulated_catalog
+creator_0511,6614,179,5,33,8500,fitness,Delhi NCR,False,54.2,9,simulated_catalog
+creator_0512,8599,267,10,75,6500,college_life,Mumbai,False,20.1,10,simulated_catalog
+creator_0513,436068,4749,269,38,139000,tech,Hyderabad,True,16.2,12,simulated_catalog
+creator_0514,21549,569,21,34,20500,lifestyle,Pan-India,False,43.2,9,simulated_catalog
+creator_0515,9994,322,11,8,7000,beauty,Bengaluru,False,21.6,4,simulated_catalog
+creator_0516,371192,4065,125,28,235000,personal_care,Pune,True,44.2,2,simulated_catalog
+creator_0517,82896,1967,92,7,48500,lifestyle,Delhi NCR,False,56.3,7,simulated_catalog
+creator_0518,681106,3909,97,82,196000,beauty,Jaipur,True,15.9,2,simulated_catalog
+creator_0519,87128,999,36,52,43000,beauty,Pan-India,False,12.6,12,simulated_catalog
+creator_0520,2416,76,3,34,7000,personal_care,Mumbai,False,50.0,4,simulated_catalog
+creator_0521,6993,311,14,111,7000,fashion,Hyderabad,False,43.6,3,simulated_catalog
+creator_0522,99259,1372,32,50,41500,fashion,Mumbai,False,40.7,9,simulated_catalog
+creator_0523,55148,1390,55,69,55500,tech,Hyderabad,False,26.2,5,simulated_catalog
+creator_0524,36515,663,20,72,47000,college_life,Mumbai,False,43.3,8,simulated_catalog
+creator_0525,95998,1350,76,87,43000,fashion,Delhi NCR,False,28.9,9,simulated_catalog
+creator_0526,6922,215,6,6,11000,fashion,Chandigarh,False,53.8,3,simulated_catalog
+creator_0527,2158,110,6,79,6000,beauty,Bengaluru,False,34.8,3,simulated_catalog
+creator_0528,342657,3454,73,83,159000,tech,Chandigarh,False,63.4,3,simulated_catalog
+creator_0529,37040,357,18,111,47000,beauty,Bengaluru,False,41.2,9,simulated_catalog
+creator_0530,63317,1260,58,95,47000,fashion,Bengaluru,False,64.8,9,simulated_catalog
+creator_0531,42738,10,0,91,12000,beauty,Chandigarh,False,34.2,10,simulated_catalog
+creator_0532,337570,3054,131,108,122500,tech,Pune,False,48.4,15,simulated_catalog
+creator_0533,39355,1190,61,57,32500,fitness,Mumbai,True,39.4,4,simulated_catalog
+creator_0534,3826,146,4,65,10500,fashion,Pune,False,64.8,11,simulated_catalog
+creator_0535,6143,169,8,39,9500,fashion,Bengaluru,False,57.0,6,simulated_catalog
+creator_0536,4139,125,4,110,5000,fashion,Delhi NCR,False,16.2,11,simulated_catalog
+creator_0537,280692,1664,97,33,66000,college_life,Bengaluru,True,40.8,12,simulated_catalog
+creator_0538,191844,2408,84,44,235000,fitness,Delhi NCR,True,63.6,9,simulated_catalog
+creator_0539,65147,1369,70,92,60000,college_life,Delhi NCR,False,19.1,7,simulated_catalog
+creator_0540,15896,443,17,37,13500,fashion,Chandigarh,False,61.2,7,simulated_catalog
+creator_0541,99315,1798,51,24,24000,beauty,Delhi NCR,False,27.4,15,simulated_catalog
+creator_0542,4013,103,3,68,9500,skincare,Chandigarh,False,42.1,8,simulated_catalog
+creator_0543,648227,5218,228,49,247000,college_life,Delhi NCR,True,28.7,12,simulated_catalog
+creator_0544,41898,946,24,66,55500,beauty,Delhi NCR,False,62.5,6,simulated_catalog
+creator_0545,7880,266,10,36,7000,college_life,Pune,False,26.5,13,simulated_catalog
+creator_0546,533620,4438,211,50,100500,personal_care,Jaipur,False,46.3,3,simulated_catalog
+creator_0547,75935,2086,68,76,32500,tech,Bengaluru,False,33.0,9,simulated_catalog
+creator_0548,5574,269,10,96,7500,skincare,Pune,False,42.7,7,simulated_catalog
+creator_0549,56591,887,19,41,44000,college_life,Hyderabad,False,53.6,12,simulated_catalog
+creator_0550,9968,404,21,68,3500,beauty,Mumbai,False,39.9,3,simulated_catalog
+creator_0551,31998,765,33,41,55500,skincare,Bengaluru,False,43.9,9,simulated_catalog
+creator_0552,84401,1119,63,47,26500,lifestyle,Hyderabad,False,38.7,3,simulated_catalog
+creator_0553,50431,1585,81,86,30500,skincare,Bengaluru,False,57.6,11,simulated_catalog
+creator_0554,722069,4785,223,23,120500,skincare,Jaipur,True,49.8,14,simulated_catalog
+creator_0555,6339,346,18,92,5500,fitness,Jaipur,False,31.1,3,simulated_catalog
+creator_0556,3065,1180,0,103,5500,lifestyle,Delhi NCR,False,20.8,2,simulated_catalog
+creator_0557,51759,1242,69,11,16000,tech,Chandigarh,False,64.4,6,simulated_catalog
+creator_0558,8527,323,8,67,6000,personal_care,Bengaluru,False,22.1,2,simulated_catalog
+creator_0559,17707,469,20,28,44000,lifestyle,Mumbai,False,28.5,13,simulated_catalog
+creator_0560,42296,595,13,32,41000,skincare,Pan-India,False,54.2,6,simulated_catalog
+creator_0561,756355,10809,615,34,135000,fitness,Jaipur,True,33.8,5,simulated_catalog
+creator_0562,4969,172,9,40,9500,fashion,Pan-India,False,26.2,2,simulated_catalog
+creator_0563,21309,447,21,117,29500,beauty,Mumbai,False,40.1,15,simulated_catalog
+creator_0564,560587,6564,222,10,72500,tech,Chandigarh,False,64.3,12,simulated_catalog
+creator_0565,89570,2040,84,91,50500,tech,Pune,False,31.5,8,simulated_catalog
+creator_0566,58432,1284,31,6,27000,beauty,Pan-India,False,25.5,12,simulated_catalog
+creator_0567,2061,87,4,99,9500,skincare,Hyderabad,False,60.5,15,simulated_catalog
+creator_0568,99082,1344,35,42,45000,tech,Chandigarh,False,55.7,2,simulated_catalog
+creator_0569,38025,996,42,29,13000,beauty,Hyderabad,False,57.7,9,simulated_catalog
+creator_0570,77404,1437,45,111,18500,tech,Chandigarh,False,56.1,6,simulated_catalog
+creator_0571,70020,2184,57,49,19500,tech,Delhi NCR,False,58.5,14,simulated_catalog
+creator_0572,5838,258,10,25,3500,lifestyle,Mumbai,False,64.5,9,simulated_catalog
+creator_0573,10175,3654,0,115,60000,fitness,Pan-India,False,50.6,2,simulated_catalog
+creator_0574,92013,2302,105,76,46500,tech,Hyderabad,False,60.5,2,simulated_catalog
+creator_0575,76587,1770,75,53,40500,lifestyle,Jaipur,False,49.6,2,simulated_catalog
+creator_0576,18456,226,12,35,36500,fitness,Jaipur,False,29.0,12,simulated_catalog
+creator_0577,143640,955,24,100,69500,college_life,Delhi NCR,False,30.6,9,simulated_catalog
+creator_0578,8146,260,13,27,6500,college_life,Jaipur,False,31.3,7,simulated_catalog
+creator_0579,4997,240,13,90,10500,skincare,Mumbai,False,33.7,6,simulated_catalog
+creator_0580,22762,7431,0,107,55000,skincare,Pan-India,False,15.4,5,simulated_catalog
+creator_0581,610380,6663,382,92,183000,college_life,Pan-India,False,41.7,13,simulated_catalog
+creator_0582,8852,279,7,5,9500,skincare,Hyderabad,False,37.2,2,simulated_catalog
+creator_0583,50727,893,46,16,31500,personal_care,Hyderabad,False,18.9,10,simulated_catalog
+creator_0584,3350,88,2,101,8000,college_life,Pan-India,False,53.3,4,simulated_catalog
+creator_0585,4106,182,5,40,3500,tech,Bengaluru,False,24.4,8,simulated_catalog
+creator_0586,32870,761,32,80,49000,college_life,Chandigarh,False,42.8,13,simulated_catalog
+creator_0587,3050,71,3,96,4500,beauty,Jaipur,False,27.7,14,simulated_catalog
+creator_0588,18137,316,12,66,47000,college_life,Delhi NCR,False,36.7,12,simulated_catalog
+creator_0589,5920,197,11,115,4500,personal_care,Pune,False,64.2,12,simulated_catalog
+creator_0590,3854,129,5,34,10500,fashion,Mumbai,False,41.6,12,simulated_catalog
+creator_0591,57680,975,26,8,30000,personal_care,Jaipur,False,46.1,3,simulated_catalog
+creator_0592,44943,1258,52,32,20500,fitness,Mumbai,False,26.1,7,simulated_catalog
+creator_0593,85182,1323,50,52,60000,lifestyle,Jaipur,False,34.4,13,simulated_catalog
+creator_0594,6023,194,10,87,4500,fitness,Chandigarh,False,60.4,9,simulated_catalog
+creator_0595,9007,460,18,99,7500,lifestyle,Pan-India,False,16.0,10,simulated_catalog
+creator_0596,4350,108,4,102,3500,lifestyle,Delhi NCR,False,21.8,6,simulated_catalog
+creator_0597,17888,5293,0,71,57500,skincare,Pan-India,False,42.2,12,simulated_catalog
+creator_0598,19937,6997,0,59,59500,skincare,Hyderabad,False,34.7,15,simulated_catalog
+creator_0599,3879,145,8,114,4000,tech,Chandigarh,False,54.2,10,simulated_catalog
+creator_0600,7777,172,9,75,3500,lifestyle,Delhi NCR,False,40.1,4,simulated_catalog
+creator_0601,3513,97,4,83,5500,fashion,Jaipur,False,16.3,8,simulated_catalog
+creator_0602,46853,889,35,81,19500,fashion,Mumbai,False,57.2,5,simulated_catalog
+creator_0603,23041,235,12,16,49000,skincare,Delhi NCR,False,18.5,6,simulated_catalog
+creator_0604,40802,758,25,68,37000,fashion,Hyderabad,False,28.0,8,simulated_catalog
+creator_0605,78885,1724,74,96,55000,fitness,Mumbai,False,44.5,8,simulated_catalog
+creator_0606,29296,651,35,97,51000,lifestyle,Mumbai,False,44.0,3,simulated_catalog
+creator_0607,8657,413,23,87,4000,tech,Bengaluru,False,21.8,2,simulated_catalog
+creator_0608,5576,190,9,50,5000,fashion,Chandigarh,False,39.3,10,simulated_catalog
+creator_0609,43565,459,21,73,33500,lifestyle,Mumbai,False,18.5,10,simulated_catalog
+creator_0610,32218,703,35,45,16000,fitness,Mumbai,False,54.4,2,simulated_catalog
+creator_0611,35102,583,21,119,48000,college_life,Hyderabad,False,53.5,2,simulated_catalog
+creator_0612,4073,111,5,63,4500,fitness,Jaipur,False,58.1,12,simulated_catalog
+creator_0613,71570,1557,83,49,28500,fashion,Pan-India,False,56.4,11,simulated_catalog
+creator_0614,64005,1508,48,28,18000,beauty,Jaipur,False,62.9,2,simulated_catalog
+creator_0615,5726,304,12,22,12000,fashion,Hyderabad,False,47.2,5,simulated_catalog
+creator_0616,459902,4107,196,83,133000,lifestyle,Pan-India,True,62.5,8,simulated_catalog
+creator_0617,15533,259,10,92,50000,fitness,Jaipur,False,62.3,15,simulated_catalog
+creator_0618,9401,450,17,44,7000,fitness,Jaipur,False,12.7,6,simulated_catalog
+creator_0619,23254,328,7,30,41000,skincare,Mumbai,False,12.4,15,simulated_catalog
+creator_0620,6756,347,11,16,4500,beauty,Hyderabad,False,37.8,15,simulated_catalog
+creator_0621,73150,1684,61,103,51000,skincare,Delhi NCR,False,36.7,8,simulated_catalog
+creator_0622,287823,3151,146,54,224000,skincare,Hyderabad,False,27.9,12,simulated_catalog
+creator_0623,725407,4879,187,48,80000,beauty,Jaipur,False,14.6,4,simulated_catalog
+creator_0624,250912,1905,46,33,78000,personal_care,Pan-India,False,38.6,9,simulated_catalog
+creator_0625,8311,309,9,74,6500,fashion,Delhi NCR,False,27.5,15,simulated_catalog
+creator_0626,64426,1578,37,29,16500,fitness,Bengaluru,False,45.2,3,simulated_catalog
+creator_0627,368798,4124,212,44,91000,lifestyle,Pune,False,14.3,8,simulated_catalog
+creator_0628,98131,25896,2,16,36500,lifestyle,Pune,False,13.5,3,simulated_catalog
+creator_0629,13854,398,19,24,60000,tech,Jaipur,False,34.7,2,simulated_catalog
+creator_0630,67213,1634,46,77,28500,tech,Jaipur,False,43.1,8,simulated_catalog
+creator_0631,65829,1530,42,88,55000,beauty,Chandigarh,False,30.2,9,simulated_catalog
+creator_0632,75919,67,3,48,37500,fitness,Bengaluru,False,43.1,9,simulated_catalog
+creator_0633,88021,32233,1,17,60000,fitness,Chandigarh,False,35.8,14,simulated_catalog
+creator_0634,10732,232,10,88,59500,lifestyle,Delhi NCR,False,26.2,2,simulated_catalog
+creator_0635,9875,478,12,117,9500,personal_care,Hyderabad,False,50.3,13,simulated_catalog
+creator_0636,37171,913,50,117,55000,tech,Hyderabad,False,42.3,7,simulated_catalog
+creator_0637,21081,389,17,38,57000,fitness,Mumbai,False,22.6,13,simulated_catalog
+creator_0638,8502,380,11,42,8000,skincare,Jaipur,False,40.0,6,simulated_catalog
+creator_0639,4988,1789,1,108,9000,tech,Pune,False,20.8,12,simulated_catalog
+creator_0640,19492,528,22,52,19500,tech,Pune,True,13.4,9,simulated_catalog
+creator_0641,2881,118,7,24,3500,lifestyle,Mumbai,False,35.0,10,simulated_catalog
+creator_0642,78413,1873,40,9,24500,lifestyle,Bengaluru,False,54.2,6,simulated_catalog
+creator_0643,18788,194,12,87,16500,college_life,Mumbai,False,24.2,5,simulated_catalog
+creator_0644,2530,91,5,6,6000,fashion,Jaipur,False,58.6,13,simulated_catalog
+creator_0645,24634,447,24,39,43000,beauty,Chandigarh,False,38.4,4,simulated_catalog
+creator_0646,206336,1631,78,79,134000,fashion,Hyderabad,True,57.1,3,simulated_catalog
+creator_0647,81510,824,48,10,23000,tech,Jaipur,False,48.9,10,simulated_catalog
+creator_0648,25741,451,12,8,36000,beauty,Delhi NCR,False,53.9,7,simulated_catalog
+creator_0649,2980,852,1,67,11000,tech,Delhi NCR,False,30.0,2,simulated_catalog
+creator_0650,518955,198972,1,36,245500,lifestyle,Bengaluru,False,58.0,11,simulated_catalog
+creator_0651,6947,1924,1,25,12000,beauty,Pan-India,False,56.0,11,simulated_catalog
+creator_0652,72059,1545,48,5,46000,skincare,Pune,False,35.8,4,simulated_catalog
+creator_0653,87829,1976,94,15,27500,beauty,Hyderabad,False,51.4,7,simulated_catalog
+creator_0654,80286,2344,66,6,31500,fashion,Hyderabad,False,57.2,3,simulated_catalog
+creator_0655,87888,1665,74,117,30500,fitness,Jaipur,False,31.1,8,simulated_catalog
+creator_0656,3974,128,6,38,10000,lifestyle,Pune,False,19.4,14,simulated_catalog
+creator_0657,51398,816,34,85,29500,fashion,Pan-India,False,27.3,2,simulated_catalog
+creator_0658,70425,1192,57,33,60000,skincare,Chandigarh,False,47.4,2,simulated_catalog
+creator_0659,15566,453,16,105,41000,personal_care,Bengaluru,False,23.6,11,simulated_catalog
+creator_0660,70627,1866,86,64,56500,tech,Bengaluru,False,29.5,8,simulated_catalog
+creator_0661,95969,2549,72,41,29000,fitness,Mumbai,False,63.9,7,simulated_catalog
+creator_0662,2907,146,3,66,10000,college_life,Jaipur,False,17.0,12,simulated_catalog
+creator_0663,77783,965,38,11,54000,personal_care,Bengaluru,False,63.5,8,simulated_catalog
+creator_0664,86048,1397,58,29,15000,tech,Pune,False,42.4,14,simulated_catalog
+creator_0665,359478,2987,178,25,193000,beauty,Chandigarh,True,13.4,11,simulated_catalog
+creator_0666,575877,5632,215,45,96500,fashion,Mumbai,True,59.8,5,simulated_catalog
+creator_0667,9756,224,11,98,10500,college_life,Bengaluru,False,43.9,3,simulated_catalog
+creator_0668,68912,1175,55,65,45500,skincare,Chandigarh,False,28.7,9,simulated_catalog
+creator_0669,21797,553,16,70,27500,college_life,Pan-India,False,60.5,14,simulated_catalog
+creator_0670,50825,818,42,63,38000,beauty,Pune,False,60.2,12,simulated_catalog
+creator_0671,644862,8395,494,37,159500,college_life,Delhi NCR,True,59.0,12,simulated_catalog
+creator_0672,554024,5255,123,98,64000,tech,Jaipur,True,22.4,4,simulated_catalog
+creator_0673,86866,1596,42,90,14500,fashion,Jaipur,False,39.3,3,simulated_catalog
+creator_0674,6454,303,8,84,5500,fashion,Pan-India,False,33.0,14,simulated_catalog
+creator_0675,9373,395,22,71,11500,beauty,Pune,False,23.1,10,simulated_catalog
+creator_0676,68961,1286,69,64,42000,beauty,Pune,False,20.1,12,simulated_catalog
+creator_0677,30838,462,15,94,35500,fitness,Pune,False,48.9,14,simulated_catalog
+creator_0678,7957,276,9,17,6000,college_life,Chandigarh,False,41.7,15,simulated_catalog
+creator_0679,2817,73,3,52,8000,personal_care,Hyderabad,False,38.2,11,simulated_catalog
+creator_0680,678161,5984,247,34,197500,fitness,Mumbai,True,49.2,10,simulated_catalog
+creator_0681,16452,210,12,92,13000,fashion,Delhi NCR,False,58.7,6,simulated_catalog
+creator_0682,51159,898,40,43,21000,lifestyle,Bengaluru,False,38.9,13,simulated_catalog
+creator_0683,5294,179,9,9,8500,lifestyle,Hyderabad,False,54.9,15,simulated_catalog
+creator_0684,80665,1363,50,17,41000,college_life,Delhi NCR,False,56.9,2,simulated_catalog
+creator_0685,6967,192,11,34,10000,fitness,Bengaluru,False,64.8,15,simulated_catalog
+creator_0686,88811,2637,59,16,35000,college_life,Delhi NCR,False,37.3,5,simulated_catalog
+creator_0687,27481,7433,1,23,20500,tech,Pune,False,36.6,14,simulated_catalog
+creator_0688,6071,248,14,72,9000,skincare,Chandigarh,False,59.8,5,simulated_catalog
+creator_0689,751430,2969,93,87,213500,personal_care,Pan-India,True,12.6,4,simulated_catalog
+creator_0690,58144,899,30,51,28500,skincare,Jaipur,False,41.2,9,simulated_catalog
+creator_0691,48399,1219,55,40,40000,college_life,Chandigarh,False,14.6,13,simulated_catalog
+creator_0692,63086,1835,110,109,57500,fashion,Pune,False,39.6,11,simulated_catalog
+creator_0693,180741,2634,56,53,182500,fashion,Jaipur,True,39.1,8,simulated_catalog
+creator_0694,71689,806,40,96,22000,personal_care,Pan-India,False,47.3,5,simulated_catalog
+creator_0695,46198,938,22,49,39000,fashion,Delhi NCR,False,12.1,4,simulated_catalog
+creator_0696,313100,3875,112,18,133000,fitness,Pune,False,54.5,4,simulated_catalog
+creator_0697,77646,1728,100,99,57000,lifestyle,Chandigarh,False,48.3,13,simulated_catalog
+creator_0698,57749,1460,61,50,22000,skincare,Pan-India,False,17.3,7,simulated_catalog
+creator_0699,86998,2378,139,44,30000,fashion,Pune,False,45.1,12,simulated_catalog
+creator_0700,55399,1410,70,5,45500,skincare,Chandigarh,False,27.4,5,simulated_catalog
+creator_0701,32871,634,22,27,51000,lifestyle,Delhi NCR,False,33.4,8,simulated_catalog
+creator_0702,4202,1479,2,103,7500,lifestyle,Delhi NCR,False,38.1,14,simulated_catalog
+creator_0703,42519,1165,30,80,43000,beauty,Chandigarh,False,18.2,13,simulated_catalog
+creator_0704,87724,1042,30,66,34500,lifestyle,Delhi NCR,False,62.6,5,simulated_catalog
+creator_0705,65801,1411,81,93,59500,fitness,Bengaluru,False,52.0,14,simulated_catalog
+creator_0706,29441,684,37,27,24500,lifestyle,Chandigarh,False,30.8,13,simulated_catalog
+creator_0707,4346,222,6,107,9500,fitness,Chandigarh,False,20.3,9,simulated_catalog
+creator_0708,5508,265,8,101,12000,beauty,Mumbai,False,46.3,2,simulated_catalog
+creator_0709,36068,565,26,90,23500,lifestyle,Bengaluru,False,46.0,7,simulated_catalog
+creator_0710,18417,206,5,90,37000,college_life,Bengaluru,False,23.8,14,simulated_catalog
+creator_0711,42215,894,34,106,26500,college_life,Jaipur,False,15.8,10,simulated_catalog
+creator_0712,9148,318,15,106,3500,tech,Bengaluru,False,46.2,5,simulated_catalog
+creator_0713,95180,2575,101,90,45500,college_life,Delhi NCR,False,51.7,6,simulated_catalog
+creator_0714,7758,380,12,71,5000,beauty,Bengaluru,False,28.2,6,simulated_catalog
+creator_0715,350098,252,9,59,163000,college_life,Pune,True,28.0,3,simulated_catalog
+creator_0716,549889,4838,277,104,131000,lifestyle,Delhi NCR,True,30.7,15,simulated_catalog
+creator_0717,98884,2907,145,73,46500,fitness,Chandigarh,False,32.9,10,simulated_catalog
+creator_0718,48407,1258,58,11,16000,tech,Mumbai,False,40.6,2,simulated_catalog
+creator_0719,539246,3290,143,76,161500,fitness,Hyderabad,False,56.4,2,simulated_catalog
+creator_0720,326242,4591,263,8,202000,skincare,Hyderabad,False,38.8,9,simulated_catalog
+creator_0721,30207,591,21,44,55500,college_life,Pan-India,False,59.4,4,simulated_catalog
+creator_0722,2416,74,3,66,7500,fashion,Mumbai,False,62.2,12,simulated_catalog
+creator_0723,11918,231,8,41,39500,fashion,Chandigarh,False,57.7,3,simulated_catalog
+creator_0724,9747,525,25,111,5500,personal_care,Pan-India,False,60.9,11,simulated_catalog
+creator_0725,6246,247,8,34,3500,fitness,Pune,False,44.8,11,simulated_catalog
+creator_0726,9767,201,11,62,8000,college_life,Bengaluru,False,57.9,12,simulated_catalog
+creator_0727,5929,116,6,59,9500,skincare,Bengaluru,False,41.1,6,simulated_catalog
+creator_0728,63079,1430,44,86,42500,fashion,Jaipur,False,36.2,9,simulated_catalog
+creator_0729,59661,1033,35,36,17000,beauty,Pune,False,27.6,3,simulated_catalog
+creator_0730,46392,1201,37,18,45000,fashion,Chandigarh,False,42.5,13,simulated_catalog
+creator_0731,97376,2943,102,35,22500,tech,Delhi NCR,False,48.2,6,simulated_catalog
+creator_0732,582467,6853,194,116,132000,lifestyle,Chandigarh,True,34.9,3,simulated_catalog
+creator_0733,20249,358,15,46,55000,college_life,Hyderabad,False,23.1,9,simulated_catalog
+creator_0734,82849,2504,147,71,38000,tech,Jaipur,False,13.2,10,simulated_catalog
+creator_0735,8485,433,21,104,8500,tech,Pan-India,False,14.1,4,simulated_catalog
+creator_0736,6046,138,5,115,5000,fashion,Mumbai,False,56.3,11,simulated_catalog
+creator_0737,83999,867,25,58,36000,beauty,Mumbai,False,57.8,3,simulated_catalog
+creator_0738,17461,440,20,108,14500,personal_care,Hyderabad,False,59.9,15,simulated_catalog
+creator_0739,5661,132,5,115,8500,tech,Jaipur,False,35.7,5,simulated_catalog
+creator_0740,48964,1041,28,63,54000,fashion,Mumbai,False,25.4,14,simulated_catalog
+creator_0741,27140,713,31,111,55500,fitness,Bengaluru,False,32.4,6,simulated_catalog
+creator_0742,7036,175,10,41,6500,tech,Pan-India,False,54.4,12,simulated_catalog
+creator_0743,448149,4025,165,62,112000,skincare,Hyderabad,True,30.4,13,simulated_catalog
+creator_0744,371169,2862,75,29,207500,skincare,Chandigarh,True,45.6,2,simulated_catalog
+creator_0745,2421,57,3,39,10000,beauty,Pune,False,29.1,10,simulated_catalog
+creator_0746,6203,347,19,41,11500,lifestyle,Delhi NCR,False,49.2,10,simulated_catalog
+creator_0747,27525,296,17,37,35000,lifestyle,Pune,False,32.8,12,simulated_catalog
+creator_0748,752366,3025,70,60,65000,personal_care,Mumbai,True,41.9,11,simulated_catalog
+creator_0749,682500,7832,238,76,100500,beauty,Pune,True,44.0,13,simulated_catalog
+creator_0750,48992,1453,55,73,51500,college_life,Hyderabad,False,14.9,2,simulated_catalog
+creator_0751,52802,553,19,80,32000,skincare,Delhi NCR,False,42.9,8,simulated_catalog
+creator_0752,620595,6736,359,85,101500,lifestyle,Chandigarh,False,26.7,14,simulated_catalog
+creator_0753,7507,263,12,35,3000,tech,Delhi NCR,False,52.4,13,simulated_catalog
+creator_0754,90034,1972,108,99,31000,skincare,Jaipur,False,25.9,7,simulated_catalog
+creator_0755,313295,3962,213,10,108500,fitness,Jaipur,True,35.5,15,simulated_catalog
+creator_0756,163607,1027,38,17,115500,fitness,Pan-India,True,28.2,5,simulated_catalog
+creator_0757,161113,2369,142,46,133000,lifestyle,Bengaluru,True,38.4,2,simulated_catalog
+creator_0758,550578,5918,307,69,175500,lifestyle,Mumbai,False,61.4,8,simulated_catalog
+creator_0759,4144,100,4,87,10500,fitness,Bengaluru,False,12.0,12,simulated_catalog
+creator_0760,60566,16,0,45,25500,college_life,Chandigarh,False,41.1,12,simulated_catalog
+creator_0761,34146,18,1,7,28000,fitness,Bengaluru,False,47.1,4,simulated_catalog
+creator_0762,12701,321,19,51,48500,fashion,Chandigarh,False,15.4,9,simulated_catalog
+creator_0763,8337,217,8,110,11500,tech,Bengaluru,False,23.1,9,simulated_catalog
+creator_0764,7787,386,10,9,5000,personal_care,Mumbai,False,15.6,14,simulated_catalog
+creator_0765,94341,1146,44,109,36000,personal_care,Hyderabad,False,17.3,14,simulated_catalog
+creator_0766,8572,425,10,39,7000,lifestyle,Jaipur,False,34.3,10,simulated_catalog
+creator_0767,9886,3550,2,75,5500,fashion,Mumbai,False,44.4,3,simulated_catalog
+creator_0768,59936,840,46,11,25500,beauty,Pune,False,26.4,9,simulated_catalog
+creator_0769,80593,841,32,22,48000,fitness,Pune,False,15.2,5,simulated_catalog
+creator_0770,40974,1009,32,98,35500,fitness,Chandigarh,False,19.4,7,simulated_catalog
+creator_0771,45272,1143,65,46,41000,tech,Mumbai,True,35.6,8,simulated_catalog
+creator_0772,791447,7750,262,81,224000,lifestyle,Chandigarh,False,50.6,7,simulated_catalog
+creator_0773,7413,215,12,92,7000,fashion,Pan-India,False,37.7,5,simulated_catalog
+creator_0774,64236,1570,85,55,36000,personal_care,Bengaluru,False,57.0,10,simulated_catalog
+creator_0775,9557,336,10,90,9000,skincare,Chandigarh,False,35.8,12,simulated_catalog
+creator_0776,8628,171,7,100,11500,personal_care,Pan-India,False,58.4,11,simulated_catalog
+creator_0777,8127,262,14,105,9000,personal_care,Jaipur,False,29.9,15,simulated_catalog
+creator_0778,2054,101,4,99,10500,college_life,Mumbai,False,43.6,5,simulated_catalog
+creator_0779,87578,2358,48,29,16000,fitness,Jaipur,False,37.5,11,simulated_catalog
+creator_0780,83083,2340,137,29,44500,fitness,Pan-India,False,56.3,3,simulated_catalog
+creator_0781,244651,3481,181,19,113000,beauty,Pune,True,41.9,2,simulated_catalog
+creator_0782,8938,395,14,86,8500,fitness,Delhi NCR,False,37.5,7,simulated_catalog
+creator_0783,3857,180,7,43,12000,fitness,Mumbai,False,62.5,3,simulated_catalog
+creator_0784,5680,156,6,87,7000,skincare,Hyderabad,False,64.7,15,simulated_catalog
+creator_0785,3009,154,4,60,8000,tech,Chandigarh,False,18.2,13,simulated_catalog
+creator_0786,7333,291,13,101,6500,skincare,Jaipur,False,62.5,15,simulated_catalog
+creator_0787,8307,446,14,28,6000,personal_care,Jaipur,False,42.5,15,simulated_catalog
+creator_0788,7842,387,14,8,3500,fashion,Jaipur,False,58.8,7,simulated_catalog
+creator_0789,62441,1149,51,119,21000,fitness,Bengaluru,True,33.0,2,simulated_catalog
+creator_0790,4571,208,6,44,9500,skincare,Delhi NCR,False,46.0,15,simulated_catalog
+creator_0791,4017,188,11,119,11000,tech,Jaipur,False,49.0,4,simulated_catalog
+creator_0792,21938,264,9,62,30000,fitness,Hyderabad,False,61.8,13,simulated_catalog
+creator_0793,8885,330,10,14,5500,college_life,Mumbai,False,55.8,5,simulated_catalog
+creator_0794,94586,2849,119,116,42000,college_life,Delhi NCR,False,52.3,11,simulated_catalog
+creator_0795,78559,2167,69,25,36500,beauty,Pan-India,False,57.2,14,simulated_catalog
+creator_0796,61725,1295,29,30,24500,fitness,Pune,False,60.6,9,simulated_catalog
+creator_0797,29403,847,22,54,15500,tech,Bengaluru,False,47.7,10,simulated_catalog
+creator_0798,9996,453,10,111,8000,personal_care,Bengaluru,False,38.5,11,simulated_catalog
+creator_0799,83024,1327,76,17,44500,college_life,Chandigarh,False,58.4,10,simulated_catalog
+creator_0800,659450,5363,253,68,231000,skincare,Hyderabad,True,21.2,11,simulated_catalog
+creator_0801,2916,142,6,58,6000,lifestyle,Delhi NCR,False,64.0,6,simulated_catalog
+creator_0802,9045,245,7,96,10000,personal_care,Pune,False,51.6,4,simulated_catalog
+creator_0803,33227,888,19,9,28000,fashion,Pune,False,64.9,11,simulated_catalog
+creator_0804,2552,120,4,28,11000,fashion,Hyderabad,False,35.6,13,simulated_catalog
+creator_0805,7352,339,20,10,7500,beauty,Mumbai,False,13.9,13,simulated_catalog
+creator_0806,39790,871,36,53,17000,beauty,Bengaluru,False,59.7,3,simulated_catalog
+creator_0807,17489,397,17,43,16000,personal_care,Hyderabad,True,27.7,11,simulated_catalog
+creator_0808,96629,35410,0,105,35500,lifestyle,Bengaluru,False,64.1,2,simulated_catalog
+creator_0809,364757,122,4,52,157500,fashion,Jaipur,False,16.3,10,simulated_catalog
+creator_0810,682731,212,6,67,131500,college_life,Jaipur,True,21.7,7,simulated_catalog
+creator_0811,5896,221,9,9,10000,skincare,Pune,False,24.4,11,simulated_catalog
+creator_0812,20254,535,12,19,43000,personal_care,Pan-India,False,42.9,4,simulated_catalog
+creator_0813,11128,246,7,99,50000,beauty,Jaipur,False,57.3,5,simulated_catalog
+creator_0814,8519,176,5,104,11000,fitness,Bengaluru,False,32.0,10,simulated_catalog
+creator_0815,87734,1515,51,24,56500,college_life,Bengaluru,False,12.0,7,simulated_catalog
+creator_0816,682571,6134,314,78,117000,lifestyle,Mumbai,True,25.1,9,simulated_catalog
+creator_0817,305337,2997,65,14,215000,fashion,Chandigarh,True,34.5,15,simulated_catalog
+creator_0818,236830,1151,46,65,246500,beauty,Mumbai,True,17.2,12,simulated_catalog
+creator_0819,68055,1033,48,59,51000,beauty,Hyderabad,False,45.2,15,simulated_catalog
+creator_0820,21793,549,20,102,56000,college_life,Mumbai,True,26.7,13,simulated_catalog
+creator_0821,7872,209,6,66,11000,personal_care,Pan-India,False,40.1,9,simulated_catalog
+creator_0822,5031,182,11,40,5500,beauty,Mumbai,False,12.2,12,simulated_catalog
+creator_0823,9235,342,20,33,8000,fashion,Hyderabad,False,39.7,7,simulated_catalog
+creator_0824,44267,1067,63,77,18500,fashion,Bengaluru,False,34.8,3,simulated_catalog
+creator_0825,5890,220,9,11,3000,personal_care,Mumbai,False,48.1,15,simulated_catalog
+creator_0826,719159,541,16,8,176000,fashion,Pune,True,40.1,2,simulated_catalog
+creator_0827,780348,3336,120,32,108500,fashion,Bengaluru,True,46.5,13,simulated_catalog
+creator_0828,60854,969,31,79,54000,lifestyle,Chandigarh,False,17.6,10,simulated_catalog
+creator_0829,163618,1323,59,24,130500,skincare,Pune,False,61.3,12,simulated_catalog
+creator_0830,7342,312,11,92,4500,fashion,Pune,False,37.1,14,simulated_catalog
+creator_0831,9700,219,11,117,9500,skincare,Hyderabad,False,34.8,10,simulated_catalog
+creator_0832,40081,750,45,29,14500,personal_care,Mumbai,False,42.5,9,simulated_catalog
+creator_0833,9285,324,15,66,8000,tech,Mumbai,False,31.5,15,simulated_catalog
+creator_0834,85251,1925,101,88,32000,fitness,Delhi NCR,False,48.6,2,simulated_catalog
+creator_0835,3680,109,4,28,4500,college_life,Jaipur,False,43.2,3,simulated_catalog
+creator_0836,18411,541,29,54,37000,skincare,Pune,False,31.6,15,simulated_catalog
+creator_0837,57942,744,20,16,39000,skincare,Pan-India,False,56.2,3,simulated_catalog
+creator_0838,47728,17581,2,26,60000,beauty,Hyderabad,False,60.9,8,simulated_catalog
+creator_0839,443947,3892,149,65,174500,personal_care,Pune,True,15.1,10,simulated_catalog
+creator_0840,42686,868,51,62,34000,lifestyle,Mumbai,False,57.1,8,simulated_catalog
+creator_0841,699810,4442,230,80,209000,lifestyle,Pune,False,36.7,9,simulated_catalog
+creator_0842,8304,467,19,40,5000,tech,Hyderabad,False,62.1,3,simulated_catalog
+creator_0843,9289,345,14,51,12000,fashion,Mumbai,False,34.2,5,simulated_catalog
+creator_0844,567193,6693,337,20,74500,fashion,Chandigarh,True,63.0,13,simulated_catalog
+creator_0845,5651,223,6,54,5000,fashion,Hyderabad,False,35.3,6,simulated_catalog
+creator_0846,3422,68,4,16,5500,beauty,Jaipur,False,44.4,11,simulated_catalog
+creator_0847,5463,118,3,97,6000,skincare,Mumbai,False,20.5,3,simulated_catalog
+creator_0848,47799,1392,80,108,57000,fitness,Pan-India,False,22.6,10,simulated_catalog
+creator_0849,5446,228,5,90,7000,beauty,Mumbai,False,34.9,7,simulated_catalog
+creator_0850,227044,69,2,41,188000,skincare,Jaipur,True,18.2,12,simulated_catalog
+creator_0851,27633,466,25,103,56000,college_life,Pune,False,45.9,9,simulated_catalog
+creator_0852,5634,181,7,6,4500,skincare,Pune,False,37.6,9,simulated_catalog
+creator_0853,69280,1213,60,34,48000,beauty,Delhi NCR,False,49.8,7,simulated_catalog
+creator_0854,595475,5525,276,118,208500,lifestyle,Hyderabad,True,54.1,4,simulated_catalog
+creator_0855,4590,133,4,84,8000,skincare,Bengaluru,False,24.1,9,simulated_catalog
+creator_0856,7449,2967,2,11,4000,fashion,Bengaluru,False,57.0,10,simulated_catalog
+creator_0857,42263,1264,32,97,59500,fashion,Hyderabad,False,17.8,4,simulated_catalog
+creator_0858,106226,828,20,88,219500,beauty,Delhi NCR,False,17.6,7,simulated_catalog
+creator_0859,221585,1914,112,107,168500,personal_care,Pan-India,False,41.2,15,simulated_catalog
+creator_0860,713343,8911,201,38,217500,fitness,Bengaluru,True,20.3,11,simulated_catalog
+creator_0861,6063,251,13,81,4500,lifestyle,Mumbai,False,47.5,5,simulated_catalog
+creator_0862,13394,422,19,78,50000,fitness,Hyderabad,False,42.3,11,simulated_catalog
+creator_0863,3669,133,4,118,7500,tech,Mumbai,False,27.4,6,simulated_catalog
+creator_0864,88816,1683,35,101,60000,beauty,Mumbai,False,34.3,15,simulated_catalog
+creator_0865,5557,222,8,112,5500,fashion,Delhi NCR,False,16.2,10,simulated_catalog
+creator_0866,2420,77,2,102,3000,beauty,Mumbai,False,34.2,9,simulated_catalog
+creator_0867,321863,3920,117,48,220000,fashion,Pan-India,False,16.2,9,simulated_catalog
+creator_0868,272392,2669,74,118,104500,fashion,Mumbai,True,53.1,9,simulated_catalog
+creator_0869,95926,2266,111,109,43500,skincare,Chandigarh,False,45.0,9,simulated_catalog
+creator_0870,44657,1199,41,56,41500,skincare,Pune,False,33.5,13,simulated_catalog
+creator_0871,85143,2133,85,37,57500,lifestyle,Pune,False,54.6,11,simulated_catalog
+creator_0872,32967,488,27,28,43500,college_life,Chandigarh,False,62.9,8,simulated_catalog
+creator_0873,99873,2326,81,88,12000,skincare,Bengaluru,False,39.8,8,simulated_catalog
+creator_0874,6842,333,16,33,6500,skincare,Bengaluru,False,47.8,2,simulated_catalog
+creator_0875,75554,783,25,45,48000,fashion,Mumbai,False,45.6,10,simulated_catalog
+creator_0876,80329,42,2,70,37000,lifestyle,Jaipur,False,43.2,10,simulated_catalog
+creator_0877,61534,652,18,27,18000,college_life,Bengaluru,False,41.5,5,simulated_catalog
+creator_0878,6937,215,7,54,11500,lifestyle,Delhi NCR,False,61.6,10,simulated_catalog
+creator_0879,7048,166,6,58,9500,personal_care,Chandigarh,False,16.5,13,simulated_catalog
+creator_0880,71155,23519,0,66,27500,college_life,Pan-India,False,31.0,13,simulated_catalog
+creator_0881,7995,357,12,49,7000,fashion,Chandigarh,False,48.9,10,simulated_catalog
+creator_0882,80079,982,39,36,51000,beauty,Delhi NCR,False,62.4,2,simulated_catalog
+creator_0883,6437,149,8,17,11500,skincare,Hyderabad,False,61.0,14,simulated_catalog
+creator_0884,348687,4521,188,112,80000,lifestyle,Bengaluru,True,31.1,11,simulated_catalog
+creator_0885,5187,111,5,110,6000,skincare,Delhi NCR,False,56.8,14,simulated_catalog
+creator_0886,7515,284,17,31,6000,beauty,Mumbai,False,38.2,6,simulated_catalog
+creator_0887,27057,390,9,100,14000,fitness,Jaipur,False,60.8,6,simulated_catalog
+creator_0888,48696,23,1,69,40500,personal_care,Hyderabad,False,56.0,9,simulated_catalog
+creator_0889,441014,6161,294,80,172000,lifestyle,Jaipur,False,17.9,12,simulated_catalog
+creator_0890,94972,1811,58,9,29500,lifestyle,Delhi NCR,False,28.6,8,simulated_catalog
+creator_0891,7557,275,8,107,7500,beauty,Pan-India,False,26.4,2,simulated_catalog
+creator_0892,99251,2417,94,100,31000,skincare,Pune,False,33.5,7,simulated_catalog
+creator_0893,84296,59,3,108,20000,college_life,Hyderabad,False,23.2,13,simulated_catalog
+creator_0894,316060,4108,237,107,179500,skincare,Pune,True,57.1,9,simulated_catalog
+creator_0895,3349,88,5,106,6500,skincare,Pune,False,34.7,10,simulated_catalog
+creator_0896,8262,216,11,34,10500,personal_care,Delhi NCR,False,31.8,7,simulated_catalog
+creator_0897,514978,6840,382,68,140000,fitness,Mumbai,True,43.5,8,simulated_catalog
+creator_0898,50297,15,1,86,22500,personal_care,Hyderabad,True,47.1,6,simulated_catalog
+creator_0899,88565,2061,57,57,34500,beauty,Hyderabad,False,42.9,11,simulated_catalog
+creator_0900,540592,476,18,44,67500,fashion,Pune,False,17.3,4,simulated_catalog
+creator_0901,283279,3511,125,31,171000,skincare,Pan-India,True,42.3,5,simulated_catalog
+creator_0902,48241,17073,1,25,26500,fashion,Pune,False,47.9,15,simulated_catalog
+creator_0903,9417,490,22,105,10500,fitness,Jaipur,False,36.5,6,simulated_catalog
+creator_0904,40442,1005,24,64,23000,beauty,Hyderabad,False,57.3,12,simulated_catalog
+creator_0905,7286,249,6,32,10500,personal_care,Delhi NCR,False,12.7,6,simulated_catalog
+creator_0906,16071,320,16,98,40500,skincare,Hyderabad,False,29.3,13,simulated_catalog
+creator_0907,80763,1569,47,101,40000,personal_care,Mumbai,False,59.1,15,simulated_catalog
+creator_0908,98910,1290,70,86,35500,fashion,Bengaluru,False,54.2,13,simulated_catalog
+creator_0909,189425,55412,0,59,152500,fashion,Delhi NCR,True,57.7,8,simulated_catalog
+creator_0910,56142,1182,69,27,29000,tech,Chandigarh,False,34.2,2,simulated_catalog
+creator_0911,558973,3022,122,16,209000,fashion,Jaipur,True,25.4,9,simulated_catalog
+creator_0912,7031,212,12,53,6000,beauty,Chandigarh,False,39.9,10,simulated_catalog
+creator_0913,57960,605,21,113,39000,fashion,Mumbai,False,44.6,13,simulated_catalog
+creator_0914,8831,392,12,115,4000,personal_care,Hyderabad,False,39.8,7,simulated_catalog
+creator_0915,76541,1676,63,108,55000,fitness,Pune,False,30.0,15,simulated_catalog
+creator_0916,444469,2330,120,54,149000,tech,Pune,True,14.2,13,simulated_catalog
+creator_0917,2383,45,1,56,9000,lifestyle,Pune,False,57.8,3,simulated_catalog
+creator_0918,47821,1349,53,8,28500,skincare,Pan-India,False,35.0,14,simulated_catalog
+creator_0919,16258,403,22,37,60000,beauty,Pune,False,12.1,7,simulated_catalog
+creator_0920,7859,299,8,75,10000,lifestyle,Delhi NCR,False,55.6,15,simulated_catalog
+creator_0921,227624,2517,90,106,68000,personal_care,Pan-India,True,27.0,8,simulated_catalog
+creator_0922,7560,398,22,93,8500,fitness,Delhi NCR,False,47.6,8,simulated_catalog
+creator_0923,69829,742,27,81,28500,fitness,Pune,True,26.8,9,simulated_catalog
+creator_0924,4787,136,6,14,3500,beauty,Delhi NCR,False,62.9,6,simulated_catalog
+creator_0925,99144,1533,91,63,49000,beauty,Pune,False,41.7,10,simulated_catalog
+creator_0926,29946,560,25,111,16000,fashion,Pune,False,38.8,3,simulated_catalog
+creator_0927,57228,22789,0,108,29500,fashion,Mumbai,False,60.2,7,simulated_catalog
+creator_0928,5266,1685,1,60,5500,fashion,Hyderabad,False,63.7,14,simulated_catalog
+creator_0929,45727,986,50,12,32500,beauty,Hyderabad,True,50.1,12,simulated_catalog
+creator_0930,38145,562,27,91,52000,tech,Mumbai,False,43.4,4,simulated_catalog
+creator_0931,544255,3645,196,120,243000,college_life,Pan-India,False,54.3,4,simulated_catalog
+creator_0932,170302,776,20,32,204000,tech,Pan-India,False,51.3,4,simulated_catalog
+creator_0933,81022,2447,73,64,58000,college_life,Jaipur,False,13.1,5,simulated_catalog
+creator_0934,5824,134,6,14,10500,beauty,Jaipur,False,51.3,9,simulated_catalog
+creator_0935,9985,469,25,56,11500,college_life,Pune,False,36.8,15,simulated_catalog
+creator_0936,5013,254,10,45,4500,lifestyle,Pune,False,56.4,6,simulated_catalog
+creator_0937,331556,5135,144,89,156500,lifestyle,Chandigarh,False,16.6,8,simulated_catalog
+creator_0938,68835,1227,31,66,24500,tech,Pan-India,False,22.7,5,simulated_catalog
+creator_0939,84677,1345,63,83,14000,lifestyle,Pan-India,False,24.4,10,simulated_catalog
+creator_0940,6766,2528,2,75,11000,fitness,Pan-India,False,24.1,12,simulated_catalog
+creator_0941,116855,88,5,58,114500,tech,Pan-India,True,55.6,3,simulated_catalog
+creator_0942,74455,897,35,16,22500,beauty,Jaipur,False,37.2,10,simulated_catalog
+creator_0943,8151,327,11,52,6500,personal_care,Chandigarh,False,51.0,6,simulated_catalog
+creator_0944,63687,1033,62,78,31000,tech,Pan-India,False,39.7,6,simulated_catalog
+creator_0945,41223,428,21,65,46500,tech,Hyderabad,False,27.0,15,simulated_catalog
+creator_0946,99698,2707,155,45,13500,college_life,Delhi NCR,False,30.3,3,simulated_catalog
+creator_0947,3530,122,5,56,8500,fashion,Jaipur,False,20.8,15,simulated_catalog
+creator_0948,8550,462,18,102,10500,personal_care,Chandigarh,False,12.8,4,simulated_catalog
+creator_0949,328505,3405,188,72,212500,beauty,Mumbai,True,42.5,11,simulated_catalog
+creator_0950,572948,3258,160,5,71000,beauty,Pune,True,14.3,5,simulated_catalog
+creator_0951,399442,4830,221,73,99000,college_life,Chandigarh,False,40.7,11,simulated_catalog
+creator_0952,500656,6454,252,28,189500,tech,Pan-India,True,14.1,7,simulated_catalog
+creator_0953,3529,173,9,74,3000,personal_care,Jaipur,False,62.3,13,simulated_catalog
+creator_0954,90600,1287,68,61,54000,college_life,Chandigarh,False,28.4,5,simulated_catalog
+creator_0955,66320,1492,60,77,27500,tech,Delhi NCR,False,20.5,9,simulated_catalog
+creator_0956,56957,1608,56,46,39500,fitness,Pune,False,41.1,15,simulated_catalog
+creator_0957,3196,71,2,35,4500,personal_care,Mumbai,False,13.2,15,simulated_catalog
+creator_0958,61157,956,33,44,22000,beauty,Hyderabad,False,35.1,15,simulated_catalog
+creator_0959,476004,6822,276,87,237500,skincare,Jaipur,True,41.0,5,simulated_catalog
+creator_0960,51551,1448,41,116,38000,lifestyle,Bengaluru,False,28.2,8,simulated_catalog
+creator_0961,83717,1440,43,86,48500,lifestyle,Bengaluru,False,47.6,2,simulated_catalog
+creator_0962,18508,255,11,55,60000,college_life,Mumbai,False,54.6,8,simulated_catalog
+creator_0963,4241,80,4,39,8000,skincare,Bengaluru,False,52.4,5,simulated_catalog
+creator_0964,6912,149,7,24,4000,skincare,Hyderabad,False,41.1,12,simulated_catalog
+creator_0965,21329,564,25,9,46500,lifestyle,Bengaluru,False,25.4,2,simulated_catalog
+creator_0966,732216,10807,331,15,164500,beauty,Delhi NCR,True,31.9,3,simulated_catalog
+creator_0967,88316,2523,81,109,33000,tech,Pan-India,False,22.6,6,simulated_catalog
+creator_0968,8062,294,17,105,9500,tech,Pune,False,37.0,15,simulated_catalog
+creator_0969,28768,823,21,86,26500,skincare,Hyderabad,False,59.3,8,simulated_catalog
+creator_0970,44074,862,48,29,32000,tech,Chandigarh,False,22.1,5,simulated_catalog
+creator_0971,4031,156,5,11,8500,beauty,Hyderabad,False,20.3,6,simulated_catalog
+creator_0972,597616,250,15,92,232500,skincare,Delhi NCR,False,31.7,8,simulated_catalog
+creator_0973,6350,295,11,15,7500,college_life,Bengaluru,False,40.6,15,simulated_catalog
+creator_0974,9829,360,19,59,11000,college_life,Jaipur,False,58.7,8,simulated_catalog
+creator_0975,40119,23,1,49,30000,skincare,Pan-India,False,15.6,3,simulated_catalog
+creator_0976,2654,56,2,71,10500,tech,Hyderabad,False,12.2,2,simulated_catalog
+creator_0977,7001,194,11,38,11000,beauty,Delhi NCR,False,22.4,9,simulated_catalog
+creator_0978,467447,3109,160,110,158500,personal_care,Pune,False,24.9,8,simulated_catalog
+creator_0979,9065,224,13,12,8000,beauty,Jaipur,False,28.8,5,simulated_catalog
+creator_0980,142990,1377,53,18,184000,fitness,Mumbai,False,21.3,4,simulated_catalog
+creator_0981,7305,292,6,53,9000,fitness,Jaipur,False,30.0,7,simulated_catalog
+creator_0982,84304,2000,73,69,37000,lifestyle,Pan-India,False,33.0,3,simulated_catalog
+creator_0983,80642,1116,33,64,22500,fitness,Hyderabad,False,24.5,9,simulated_catalog
+creator_0984,433513,3030,179,24,201500,fitness,Pan-India,True,19.4,15,simulated_catalog
+creator_0985,366444,1771,60,38,250000,personal_care,Bengaluru,True,40.2,11,simulated_catalog
+creator_0986,91614,2218,93,55,40500,skincare,Bengaluru,False,64.7,7,simulated_catalog
+creator_0987,2531,115,6,114,12000,tech,Pan-India,False,52.3,11,simulated_catalog
+creator_0988,33098,943,29,20,43500,skincare,Delhi NCR,False,61.6,3,simulated_catalog
+creator_0989,73986,1002,40,48,37500,fitness,Delhi NCR,False,23.3,10,simulated_catalog
+creator_0990,8570,206,10,88,4000,skincare,Hyderabad,False,37.8,12,simulated_catalog
+creator_0991,5879,246,10,10,11000,fashion,Chandigarh,False,13.3,10,simulated_catalog
+creator_0992,8455,454,16,20,11000,skincare,Chandigarh,False,62.4,15,simulated_catalog
+creator_0993,6036,258,9,10,8500,tech,Pan-India,False,62.4,13,simulated_catalog
+creator_0994,22827,384,12,44,52000,personal_care,Chandigarh,False,17.1,7,simulated_catalog
+creator_0995,30503,847,38,96,20000,fitness,Mumbai,False,14.2,6,simulated_catalog
+creator_0996,2902,96,3,69,5000,fitness,Jaipur,False,37.8,7,simulated_catalog
+creator_0997,9194,219,7,19,4500,college_life,Pan-India,False,51.3,4,simulated_catalog
+creator_0998,393461,3201,178,39,149000,beauty,Bengaluru,True,30.5,5,simulated_catalog
+creator_0999,38441,24,1,106,15500,lifestyle,Pan-India,False,37.5,2,simulated_catalog
+creator_1000,30492,673,14,58,25000,tech,Pune,False,41.2,6,simulated_catalog
+creator_1001,25460,496,28,107,33500,tech,Jaipur,False,62.2,14,simulated_catalog
+creator_1002,715224,5115,121,80,72000,beauty,Bengaluru,True,42.9,3,simulated_catalog
+creator_1003,21086,229,13,7,23500,tech,Pan-India,False,32.5,5,simulated_catalog
+creator_1004,775007,5051,275,9,105000,tech,Delhi NCR,True,36.6,6,simulated_catalog
+creator_1005,6970,341,9,87,10500,fitness,Hyderabad,False,36.7,5,simulated_catalog
+creator_1006,81823,909,51,66,25000,lifestyle,Jaipur,False,46.4,6,simulated_catalog
+creator_1007,3447,99,3,41,6500,personal_care,Chandigarh,False,17.1,4,simulated_catalog
+creator_1008,3631,139,7,108,11500,beauty,Pune,False,46.1,3,simulated_catalog
+creator_1009,24499,9339,2,100,27500,personal_care,Mumbai,False,33.1,5,simulated_catalog
+creator_1010,8886,197,4,98,8500,personal_care,Delhi NCR,False,53.1,4,simulated_catalog
+creator_1011,22869,568,26,74,56500,lifestyle,Pan-India,False,61.0,4,simulated_catalog
+creator_1012,8765,179,8,81,9000,tech,Bengaluru,False,46.0,12,simulated_catalog
+creator_1013,89704,1862,44,89,39500,personal_care,Pune,False,28.3,10,simulated_catalog
+creator_1014,46303,1187,38,21,59000,personal_care,Delhi NCR,False,35.1,4,simulated_catalog
+creator_1015,70843,868,21,108,28500,lifestyle,Pune,False,20.4,12,simulated_catalog
+creator_1016,92043,1351,42,39,24000,fitness,Hyderabad,False,35.4,4,simulated_catalog
+creator_1017,5707,245,7,116,10000,tech,Delhi NCR,False,37.2,14,simulated_catalog
+creator_1018,656491,4988,130,75,168500,beauty,Pan-India,True,19.9,3,simulated_catalog
+creator_1019,133068,1329,74,84,211500,college_life,Chandigarh,False,19.8,13,simulated_catalog
+creator_1020,5837,252,14,5,6500,lifestyle,Mumbai,False,42.1,10,simulated_catalog
+creator_1021,42330,676,21,82,37500,skincare,Pan-India,False,60.3,5,simulated_catalog
+creator_1022,3682,179,10,68,11500,fashion,Pune,False,47.5,4,simulated_catalog
+creator_1023,6679,248,9,77,7000,personal_care,Delhi NCR,False,58.1,15,simulated_catalog
+creator_1024,663559,6175,218,59,99000,skincare,Hyderabad,True,22.5,9,simulated_catalog
+creator_1025,519153,7335,317,70,73500,fitness,Delhi NCR,True,33.0,13,simulated_catalog
+creator_1026,56622,1481,68,96,31500,college_life,Hyderabad,False,45.2,7,simulated_catalog
+creator_1027,6155,264,13,103,6500,lifestyle,Pune,False,55.7,2,simulated_catalog
+creator_1028,713630,6573,176,115,150500,tech,Delhi NCR,True,52.1,8,simulated_catalog
+creator_1029,2344,76,2,31,4000,beauty,Jaipur,False,31.8,14,simulated_catalog
+creator_1030,3434,182,7,81,10500,college_life,Pan-India,False,33.5,11,simulated_catalog
+creator_1031,52999,729,36,75,45500,lifestyle,Hyderabad,False,26.7,2,simulated_catalog
+creator_1032,73141,1240,60,69,47500,fashion,Hyderabad,False,32.8,13,simulated_catalog
+creator_1033,9019,383,20,67,6000,fashion,Chandigarh,False,52.0,12,simulated_catalog
+creator_1034,501823,4649,209,22,193500,tech,Jaipur,False,24.0,3,simulated_catalog
+creator_1035,7109,183,11,96,6000,tech,Mumbai,False,30.2,12,simulated_catalog
+creator_1036,34051,783,29,82,53500,tech,Bengaluru,False,54.3,10,simulated_catalog
+creator_1037,27737,463,22,78,28500,skincare,Pan-India,False,21.9,10,simulated_catalog
+creator_1038,95537,2852,66,115,30000,fashion,Jaipur,False,12.8,11,simulated_catalog
+creator_1039,71977,812,38,106,39500,beauty,Chandigarh,False,35.2,10,simulated_catalog
+creator_1040,687435,10085,285,35,205500,fashion,Jaipur,True,55.3,9,simulated_catalog
+creator_1041,25483,597,15,68,26500,fashion,Delhi NCR,False,13.3,5,simulated_catalog
+creator_1042,612375,221610,2,30,250000,college_life,Chandigarh,True,31.0,7,simulated_catalog
+creator_1043,492399,6702,261,61,134500,college_life,Delhi NCR,False,54.1,6,simulated_catalog
+creator_1044,649578,4487,177,72,112500,personal_care,Jaipur,True,56.4,3,simulated_catalog
+creator_1045,9653,346,18,6,6000,fashion,Bengaluru,False,22.1,7,simulated_catalog
+creator_1046,69472,1124,54,103,37000,tech,Delhi NCR,False,30.8,12,simulated_catalog
+creator_1047,3893,196,9,115,9500,college_life,Mumbai,False,19.4,15,simulated_catalog
+creator_1048,14184,301,16,97,52000,fitness,Delhi NCR,False,58.8,6,simulated_catalog
+creator_1049,3782,178,4,31,6500,fitness,Hyderabad,False,30.9,8,simulated_catalog
+creator_1050,92814,2000,88,18,33000,tech,Pan-India,False,37.1,15,simulated_catalog
+creator_1051,22318,285,8,120,54000,fitness,Hyderabad,False,19.5,9,simulated_catalog
+creator_1052,648628,3950,200,77,93000,personal_care,Chandigarh,False,14.6,3,simulated_catalog
+creator_1053,6489,292,14,11,4500,college_life,Chandigarh,False,45.8,11,simulated_catalog
+creator_1054,90955,1142,50,41,15500,fashion,Jaipur,False,17.2,10,simulated_catalog
+creator_1055,77797,2032,58,28,27000,beauty,Jaipur,False,19.2,10,simulated_catalog
+creator_1056,9359,244,14,35,9500,tech,Bengaluru,False,44.6,2,simulated_catalog
+creator_1057,3798,1387,0,84,4000,college_life,Jaipur,False,59.6,15,simulated_catalog
+creator_1058,89474,1171,39,108,38500,tech,Bengaluru,False,58.0,11,simulated_catalog
+creator_1059,521245,173890,1,26,157500,tech,Mumbai,False,12.2,5,simulated_catalog
+creator_1060,31568,414,15,119,21500,personal_care,Chandigarh,False,27.0,5,simulated_catalog
+creator_1061,74213,2071,113,110,49500,lifestyle,Jaipur,False,12.9,12,simulated_catalog
+creator_1062,2364,49,2,57,10500,fitness,Pan-India,False,25.6,7,simulated_catalog
+creator_1063,37449,1097,57,14,55000,fashion,Hyderabad,False,43.1,6,simulated_catalog
+creator_1064,73778,992,26,89,18000,beauty,Chandigarh,True,40.8,3,simulated_catalog
+creator_1065,201252,1319,31,51,121000,personal_care,Pune,False,15.4,14,simulated_catalog
+creator_1066,8457,354,19,78,5500,beauty,Pune,False,13.1,10,simulated_catalog
+creator_1067,6218,250,6,92,5000,beauty,Chandigarh,False,35.0,13,simulated_catalog
+creator_1068,90823,1587,58,31,17000,fashion,Pan-India,False,53.8,10,simulated_catalog
+creator_1069,88105,1154,25,55,41000,college_life,Pune,False,18.7,7,simulated_catalog
+creator_1070,31575,968,42,26,26500,fashion,Jaipur,False,23.9,14,simulated_catalog
+creator_1071,63548,1003,45,88,50500,college_life,Pune,False,20.0,9,simulated_catalog
+creator_1072,7195,322,7,36,7500,fashion,Chandigarh,False,41.6,6,simulated_catalog
+creator_1073,2865,64,2,21,9000,skincare,Mumbai,False,20.0,2,simulated_catalog
+creator_1074,93243,2533,150,45,24500,tech,Hyderabad,False,63.1,2,simulated_catalog
+creator_1075,75047,2222,85,17,37000,college_life,Mumbai,True,21.6,9,simulated_catalog
+creator_1076,560180,5779,190,81,234000,personal_care,Chandigarh,True,38.9,15,simulated_catalog
+creator_1077,3893,148,7,91,9500,personal_care,Mumbai,False,64.7,3,simulated_catalog
+creator_1078,3979,93,5,52,4500,personal_care,Bengaluru,False,32.4,10,simulated_catalog
+creator_1079,3829,179,5,93,11000,personal_care,Mumbai,False,16.9,7,simulated_catalog
+creator_1080,6199,347,12,52,3500,fitness,Delhi NCR,False,30.4,3,simulated_catalog
+creator_1081,71473,1513,80,59,35500,fashion,Jaipur,False,50.1,11,simulated_catalog
+creator_1082,10241,303,10,80,59000,college_life,Chandigarh,False,24.6,10,simulated_catalog
+creator_1083,21535,608,27,14,37500,lifestyle,Pune,False,52.4,9,simulated_catalog
+creator_1084,61519,663,28,61,37500,college_life,Jaipur,False,38.5,15,simulated_catalog
+creator_1085,7221,355,12,64,10500,lifestyle,Chandigarh,False,43.2,13,simulated_catalog
+creator_1086,296799,2973,162,106,145500,lifestyle,Delhi NCR,False,51.3,2,simulated_catalog
+creator_1087,7340,421,16,120,6500,beauty,Pan-India,False,61.5,4,simulated_catalog
+creator_1088,22413,299,7,86,26000,tech,Pan-India,False,19.3,12,simulated_catalog
+creator_1089,22288,330,8,24,53000,fashion,Jaipur,False,17.0,2,simulated_catalog
+creator_1090,22568,382,14,59,45500,fashion,Delhi NCR,False,26.1,6,simulated_catalog
+creator_1091,5263,177,7,34,12000,fashion,Mumbai,False,51.4,14,simulated_catalog
+creator_1092,38923,1031,44,91,46500,skincare,Bengaluru,False,37.2,14,simulated_catalog
+creator_1093,781285,8701,215,85,87000,beauty,Jaipur,True,39.1,4,simulated_catalog
+creator_1094,445545,4648,149,70,235500,personal_care,Hyderabad,False,22.9,14,simulated_catalog
+creator_1095,206607,853,22,97,236000,college_life,Chandigarh,False,31.2,9,simulated_catalog
+creator_1096,6419,169,9,47,6000,personal_care,Pan-India,False,64.2,4,simulated_catalog
+creator_1097,694893,220684,1,59,97500,tech,Delhi NCR,True,46.8,3,simulated_catalog
+creator_1098,77157,1555,45,17,17000,lifestyle,Mumbai,False,20.8,14,simulated_catalog
+creator_1099,8540,218,5,27,5500,fitness,Chandigarh,False,60.6,8,simulated_catalog
+creator_1100,5563,122,7,108,7500,beauty,Mumbai,False,25.2,7,simulated_catalog
+creator_1101,14692,242,14,116,13500,college_life,Bengaluru,False,14.5,8,simulated_catalog
+creator_1102,6720,252,6,16,6000,tech,Mumbai,False,30.4,12,simulated_catalog
+creator_1103,9241,3427,0,6,4000,tech,Jaipur,False,64.9,11,simulated_catalog
+creator_1104,69703,30,2,47,16500,fashion,Mumbai,False,58.7,7,simulated_catalog
+creator_1105,8180,204,9,117,11500,personal_care,Chandigarh,False,56.8,13,simulated_catalog
+creator_1106,6992,274,12,118,4000,tech,Chandigarh,False,34.9,8,simulated_catalog
+creator_1107,770942,11220,650,96,165500,college_life,Pune,True,20.7,12,simulated_catalog
+creator_1108,66358,1510,70,88,53000,skincare,Chandigarh,False,52.0,4,simulated_catalog
+creator_1109,96028,1293,72,15,37500,college_life,Jaipur,False,12.2,15,simulated_catalog
+creator_1110,442774,3717,214,23,181500,lifestyle,Jaipur,False,40.7,13,simulated_catalog
+creator_1111,34962,533,26,110,56500,personal_care,Jaipur,False,28.1,10,simulated_catalog
+creator_1112,43935,776,27,9,15500,beauty,Pan-India,False,14.7,13,simulated_catalog
+creator_1113,39644,767,39,67,35500,personal_care,Jaipur,False,53.1,6,simulated_catalog
+creator_1114,52780,1233,44,119,46500,tech,Hyderabad,False,54.1,11,simulated_catalog
+creator_1115,97799,1820,97,92,55500,fitness,Chandigarh,False,20.6,8,simulated_catalog
+creator_1116,29502,797,25,110,53500,skincare,Chandigarh,False,39.6,7,simulated_catalog
+creator_1117,3567,158,7,115,9000,college_life,Hyderabad,False,38.4,15,simulated_catalog
+creator_1118,77493,28830,2,49,60000,fashion,Pune,False,42.0,3,simulated_catalog
+creator_1119,3517,117,4,8,4000,fashion,Pune,False,16.7,15,simulated_catalog
+creator_1120,2787,140,6,23,12000,skincare,Jaipur,False,26.0,7,simulated_catalog
+creator_1121,167711,62652,1,72,90000,skincare,Pan-India,False,13.6,9,simulated_catalog
+creator_1122,45091,856,35,85,30000,tech,Bengaluru,False,34.2,13,simulated_catalog
+creator_1123,135384,898,33,92,232000,fitness,Hyderabad,True,61.3,9,simulated_catalog
+creator_1124,34788,653,26,91,25500,lifestyle,Pan-India,False,56.8,10,simulated_catalog
+creator_1125,5544,300,6,105,7500,fashion,Jaipur,False,39.5,9,simulated_catalog
+creator_1126,93772,2553,123,25,39500,fashion,Hyderabad,False,62.4,3,simulated_catalog
+creator_1127,373986,4047,165,56,118000,personal_care,Chandigarh,False,48.8,13,simulated_catalog
+creator_1128,29914,870,32,81,15000,fitness,Pune,False,44.6,2,simulated_catalog
+creator_1129,15954,252,6,98,29500,lifestyle,Pune,False,47.0,5,simulated_catalog
+creator_1130,15680,372,12,35,26500,fashion,Hyderabad,False,45.0,12,simulated_catalog
+creator_1131,85763,971,44,118,24500,lifestyle,Bengaluru,False,55.1,11,simulated_catalog
+creator_1132,43967,14234,0,29,60000,beauty,Bengaluru,False,35.7,2,simulated_catalog
+creator_1133,2685,111,4,42,4000,fitness,Pune,False,16.7,8,simulated_catalog
+creator_1134,31068,537,16,25,38000,personal_care,Mumbai,False,37.9,14,simulated_catalog
+creator_1135,56622,1160,33,68,15000,fitness,Pune,False,25.7,12,simulated_catalog
+creator_1136,29698,320,10,59,57000,fashion,Jaipur,False,63.0,9,simulated_catalog
+creator_1137,323964,123,5,67,194000,skincare,Pan-India,False,27.5,3,simulated_catalog
+creator_1138,85232,885,53,47,24500,skincare,Chandigarh,False,12.2,8,simulated_catalog
+creator_1139,97443,2979,163,21,37500,personal_care,Chandigarh,False,21.0,2,simulated_catalog
+creator_1140,71474,18749,2,82,22000,tech,Bengaluru,False,64.9,15,simulated_catalog
+creator_1141,172658,2255,73,15,219000,lifestyle,Pune,False,48.3,7,simulated_catalog
+creator_1142,791352,5054,127,105,77000,beauty,Chandigarh,True,41.4,15,simulated_catalog
+creator_1143,659399,9468,374,60,72500,personal_care,Hyderabad,True,55.4,5,simulated_catalog
+creator_1144,9561,196,7,41,7500,beauty,Mumbai,False,26.9,14,simulated_catalog
+creator_1145,6580,302,11,23,9000,tech,Jaipur,False,34.3,10,simulated_catalog
+creator_1146,7487,226,12,103,5500,skincare,Jaipur,False,56.1,11,simulated_catalog
+creator_1147,80618,1917,61,50,46000,beauty,Hyderabad,False,60.7,15,simulated_catalog
+creator_1148,87304,1376,39,13,47000,beauty,Delhi NCR,False,51.4,6,simulated_catalog
+creator_1149,66033,832,20,75,46000,lifestyle,Bengaluru,False,51.1,13,simulated_catalog
+creator_1150,21503,378,10,102,20500,fitness,Pune,False,46.0,10,simulated_catalog
+creator_1151,791327,6674,345,42,161000,college_life,Pune,True,30.3,2,simulated_catalog
+creator_1152,8183,370,17,22,12000,fitness,Pan-India,False,57.1,15,simulated_catalog
+creator_1153,98698,1120,47,103,48500,personal_care,Hyderabad,False,30.1,7,simulated_catalog
+creator_1154,2853,72,2,56,9000,personal_care,Delhi NCR,False,30.5,14,simulated_catalog
+creator_1155,90357,1164,67,8,24000,skincare,Chandigarh,False,45.5,4,simulated_catalog
+creator_1156,612215,358,17,96,186000,college_life,Bengaluru,True,49.2,2,simulated_catalog
+creator_1157,93083,2263,80,50,14500,lifestyle,Pan-India,False,54.6,8,simulated_catalog
+creator_1158,6180,147,8,59,3000,fashion,Jaipur,False,41.2,6,simulated_catalog
+creator_1159,4358,186,9,119,7000,lifestyle,Pune,False,36.0,5,simulated_catalog
+creator_1160,277296,3610,140,110,193000,fitness,Jaipur,True,40.4,3,simulated_catalog
+creator_1161,28817,503,24,115,53000,beauty,Hyderabad,False,49.0,3,simulated_catalog
+creator_1162,84972,1811,72,5,58500,college_life,Hyderabad,False,49.3,15,simulated_catalog
+creator_1163,9229,380,20,25,9000,skincare,Pan-India,False,28.0,3,simulated_catalog
+creator_1164,73008,1860,42,62,54500,lifestyle,Pune,False,30.8,13,simulated_catalog
+creator_1165,98952,1321,73,49,48500,personal_care,Chandigarh,False,31.0,9,simulated_catalog
+creator_1166,7311,200,12,115,10000,lifestyle,Delhi NCR,False,28.1,6,simulated_catalog
+creator_1167,4582,1765,1,54,12000,beauty,Mumbai,False,40.7,9,simulated_catalog
+creator_1168,92687,2728,126,83,37500,fitness,Hyderabad,False,34.1,14,simulated_catalog
+creator_1169,316187,2929,154,41,191500,beauty,Bengaluru,False,54.5,4,simulated_catalog
+creator_1170,445505,3966,165,114,173500,skincare,Delhi NCR,False,36.9,14,simulated_catalog
+creator_1171,91285,1552,42,58,37500,skincare,Mumbai,False,13.7,9,simulated_catalog
+creator_1172,69740,1003,44,93,36500,tech,Pune,False,25.9,13,simulated_catalog
+creator_1173,423456,305,8,74,207000,fitness,Chandigarh,False,59.2,7,simulated_catalog
+creator_1174,44156,15,1,18,25000,fashion,Pan-India,False,47.8,9,simulated_catalog
+creator_1175,229793,2763,155,32,230000,tech,Pune,True,49.8,9,simulated_catalog
+creator_1176,7617,261,9,15,8500,tech,Pan-India,False,33.9,2,simulated_catalog
+creator_1177,19213,558,26,19,54000,college_life,Delhi NCR,False,38.6,14,simulated_catalog
+creator_1178,5228,261,9,41,10500,college_life,Pan-India,False,29.2,6,simulated_catalog
+creator_1179,691259,5541,237,60,64500,lifestyle,Pune,False,25.8,3,simulated_catalog
+creator_1180,2618,108,6,116,6000,personal_care,Delhi NCR,False,53.8,8,simulated_catalog
+creator_1181,56413,1627,34,73,41000,beauty,Chandigarh,False,25.6,3,simulated_catalog
+creator_1182,5109,238,13,21,9500,lifestyle,Jaipur,False,21.4,14,simulated_catalog
+creator_1183,70211,27943,1,39,59000,personal_care,Chandigarh,True,30.7,13,simulated_catalog
+creator_1184,698473,189124,2,13,245000,college_life,Jaipur,False,34.5,15,simulated_catalog
+creator_1185,7109,199,7,82,5000,college_life,Jaipur,False,48.9,2,simulated_catalog
+creator_1186,5565,249,10,113,7500,tech,Bengaluru,False,58.7,9,simulated_catalog
+creator_1187,9402,448,22,93,9000,lifestyle,Pune,False,41.1,15,simulated_catalog
+creator_1188,781482,264052,2,93,212000,tech,Chandigarh,True,33.5,5,simulated_catalog
+creator_1189,2032,59,2,24,7500,beauty,Jaipur,False,17.8,6,simulated_catalog
+creator_1190,7532,245,8,93,9500,college_life,Pune,False,40.4,7,simulated_catalog
+creator_1191,107636,1435,45,88,207500,personal_care,Pan-India,True,16.6,6,simulated_catalog
+creator_1192,61214,1290,41,68,40500,fashion,Mumbai,False,62.4,13,simulated_catalog
+creator_1193,3800,107,4,86,6500,college_life,Pune,False,19.7,15,simulated_catalog
+creator_1194,39380,502,19,28,58000,fashion,Hyderabad,False,27.1,12,simulated_catalog
+creator_1195,9431,344,20,26,10000,fitness,Bengaluru,False,63.6,9,simulated_catalog
+creator_1196,598217,9093,290,116,125000,personal_care,Mumbai,False,52.0,13,simulated_catalog
+creator_1197,169544,1978,74,49,250000,lifestyle,Delhi NCR,False,43.5,8,simulated_catalog
+creator_1198,6579,184,11,7,11500,beauty,Pune,False,35.9,2,simulated_catalog
+creator_1199,17483,504,14,45,26000,tech,Jaipur,False,14.5,13,simulated_catalog
+creator_1200,265050,2412,74,116,186000,lifestyle,Delhi NCR,False,12.3,8,simulated_catalog
+creator_1201,3493,949,1,76,6000,lifestyle,Jaipur,False,42.9,11,simulated_catalog
+creator_1202,6137,156,5,73,11000,tech,Pune,False,20.1,4,simulated_catalog
+creator_1203,3731,101,4,88,5500,beauty,Pan-India,False,23.7,14,simulated_catalog
+creator_1204,2101,106,4,44,8500,college_life,Hyderabad,False,17.1,10,simulated_catalog
+creator_1205,702893,6474,173,7,123000,personal_care,Pan-India,True,53.5,13,simulated_catalog
+creator_1206,67487,1355,68,97,39000,college_life,Hyderabad,False,18.5,11,simulated_catalog
+creator_1207,27067,780,23,38,27500,beauty,Chandigarh,False,58.9,12,simulated_catalog
+creator_1208,3362,115,4,86,9500,beauty,Jaipur,False,44.9,10,simulated_catalog
+creator_1209,80565,1766,84,77,14000,skincare,Delhi NCR,False,63.4,15,simulated_catalog
+creator_1210,3468,82,4,57,4000,personal_care,Delhi NCR,False,35.4,2,simulated_catalog
+creator_1211,581888,7704,243,94,221000,tech,Delhi NCR,False,23.6,10,simulated_catalog
+creator_1212,5099,251,12,60,5500,fashion,Hyderabad,False,53.9,11,simulated_catalog
+creator_1213,65788,1929,65,114,17000,lifestyle,Pan-India,False,24.9,11,simulated_catalog
+creator_1214,7089,249,12,66,7000,lifestyle,Jaipur,False,42.0,14,simulated_catalog
+creator_1215,59079,1776,62,44,60000,fitness,Hyderabad,False,58.4,10,simulated_catalog
+creator_1216,6313,153,8,75,4500,fitness,Mumbai,False,33.1,9,simulated_catalog
+creator_1217,83810,2160,102,53,34500,beauty,Mumbai,False,35.6,3,simulated_catalog
+creator_1218,140280,896,43,8,60000,fitness,Pan-India,True,23.8,5,simulated_catalog
+creator_1219,471966,5153,173,92,245500,college_life,Mumbai,False,56.0,9,simulated_catalog
+creator_1220,29523,615,32,83,22000,lifestyle,Chandigarh,False,41.5,11,simulated_catalog
+creator_1221,9043,436,22,92,8500,skincare,Hyderabad,False,14.1,8,simulated_catalog
+creator_1222,3235,153,8,76,10000,skincare,Bengaluru,False,38.0,13,simulated_catalog
+creator_1223,44716,1109,62,51,55000,skincare,Delhi NCR,False,48.3,5,simulated_catalog
+creator_1224,5717,181,7,20,5500,personal_care,Delhi NCR,False,39.4,8,simulated_catalog
+creator_1225,54172,1509,64,105,32000,fitness,Jaipur,False,55.9,5,simulated_catalog
+creator_1226,232419,1699,84,79,71500,college_life,Pune,True,56.5,3,simulated_catalog
+creator_1227,71973,1578,44,21,54000,skincare,Hyderabad,False,32.2,9,simulated_catalog
+creator_1228,231680,2968,64,9,152500,skincare,Pan-India,False,51.6,6,simulated_catalog
+creator_1229,7621,2603,0,93,12000,tech,Mumbai,False,32.4,4,simulated_catalog
+creator_1230,468438,2859,121,24,219500,fitness,Bengaluru,True,50.2,7,simulated_catalog
+creator_1231,9458,326,10,113,3000,beauty,Mumbai,False,56.7,4,simulated_catalog
+creator_1232,6529,258,5,48,11000,beauty,Hyderabad,False,62.5,12,simulated_catalog
+creator_1233,30558,439,11,12,38000,fitness,Hyderabad,False,22.2,11,simulated_catalog
+creator_1234,210658,2189,120,102,246500,fitness,Hyderabad,False,61.9,7,simulated_catalog
+creator_1235,50657,807,40,53,40500,beauty,Pune,False,16.1,7,simulated_catalog
+creator_1236,71753,1656,70,120,47000,personal_care,Pan-India,False,26.4,3,simulated_catalog
+creator_1237,7401,295,10,24,7500,beauty,Mumbai,False,34.5,8,simulated_catalog
+creator_1238,6727,300,12,53,10500,tech,Pan-India,False,46.1,5,simulated_catalog
+creator_1239,15671,321,17,79,20000,tech,Bengaluru,False,12.1,11,simulated_catalog
+creator_1240,333231,2328,90,14,225500,college_life,Delhi NCR,True,34.7,10,simulated_catalog
+creator_1241,15899,249,14,116,53000,lifestyle,Hyderabad,False,22.5,15,simulated_catalog
+creator_1242,44863,933,22,12,27500,fitness,Hyderabad,False,46.1,7,simulated_catalog
+creator_1243,71480,1278,67,31,33000,fitness,Pune,False,50.3,11,simulated_catalog
+creator_1244,358684,5160,207,63,100000,skincare,Bengaluru,True,53.6,5,simulated_catalog
+creator_1245,3154,83,2,17,4000,skincare,Hyderabad,False,20.2,14,simulated_catalog
+creator_1246,4786,1341,0,49,12000,tech,Pan-India,False,12.4,4,simulated_catalog
+creator_1247,9306,456,11,30,10000,skincare,Delhi NCR,False,12.3,9,simulated_catalog
+creator_1248,6463,128,4,86,11000,personal_care,Bengaluru,False,25.3,10,simulated_catalog
+creator_1249,57749,731,38,116,34500,fashion,Pan-India,False,58.5,3,simulated_catalog
+creator_1250,696773,3318,79,32,104500,college_life,Hyderabad,False,25.4,5,simulated_catalog
+creator_1251,76194,2380,62,30,55000,skincare,Hyderabad,False,52.0,14,simulated_catalog
+creator_1252,13558,342,8,112,32500,tech,Bengaluru,False,17.6,8,simulated_catalog
+creator_1253,332184,4885,98,26,93500,tech,Pune,True,30.1,4,simulated_catalog
+creator_1254,460747,3759,195,47,121500,fashion,Bengaluru,True,57.5,13,simulated_catalog
+creator_1255,88627,1809,61,39,12500,fitness,Bengaluru,True,35.6,9,simulated_catalog
+creator_1256,7251,209,6,83,9500,beauty,Delhi NCR,False,20.6,6,simulated_catalog
+creator_1257,80561,2089,54,45,51000,skincare,Hyderabad,False,60.0,13,simulated_catalog
+creator_1258,21875,243,10,80,35000,college_life,Mumbai,False,39.9,6,simulated_catalog
+creator_1259,40213,1085,57,55,42500,fitness,Bengaluru,False,12.6,2,simulated_catalog
+creator_1260,89634,1478,83,118,39500,college_life,Hyderabad,False,33.8,15,simulated_catalog
+creator_1261,27416,575,21,91,24500,lifestyle,Chandigarh,False,58.5,14,simulated_catalog
+creator_1262,71948,1566,71,107,24000,college_life,Mumbai,False,22.9,2,simulated_catalog
+creator_1263,317193,4642,214,73,145000,personal_care,Jaipur,True,37.1,15,simulated_catalog
+creator_1264,756329,7455,334,67,183500,college_life,Pune,True,28.7,9,simulated_catalog
+creator_1265,48960,728,44,50,55000,tech,Pune,False,49.1,4,simulated_catalog
+creator_1266,89306,2319,112,41,52500,beauty,Delhi NCR,False,22.5,13,simulated_catalog
+creator_1267,48437,985,53,37,28500,skincare,Hyderabad,False,31.9,5,simulated_catalog
+creator_1268,33025,329,20,50,31500,personal_care,Jaipur,False,36.2,8,simulated_catalog
+creator_1269,724659,195359,1,41,86500,skincare,Chandigarh,False,45.6,13,simulated_catalog
+creator_1270,2216,56,1,16,9500,fitness,Bengaluru,False,46.0,8,simulated_catalog
+creator_1271,2726,95,2,24,12000,fashion,Hyderabad,False,60.6,11,simulated_catalog
+creator_1272,37580,719,38,46,53500,lifestyle,Mumbai,False,44.4,9,simulated_catalog
+creator_1273,98064,1621,55,53,38500,lifestyle,Chandigarh,False,46.8,11,simulated_catalog
+creator_1274,7785,190,6,62,9000,beauty,Jaipur,False,52.5,15,simulated_catalog
+creator_1275,3868,92,4,66,10000,tech,Hyderabad,False,52.0,13,simulated_catalog
+creator_1276,572730,5632,237,40,118500,fitness,Hyderabad,True,35.1,12,simulated_catalog
+creator_1277,2114,78,3,38,11000,college_life,Hyderabad,False,20.1,13,simulated_catalog
+creator_1278,527224,3979,108,24,62500,beauty,Mumbai,True,31.0,9,simulated_catalog
+creator_1279,74216,1857,85,20,24500,beauty,Delhi NCR,False,59.1,9,simulated_catalog
+creator_1280,536613,5886,170,11,75000,fashion,Chandigarh,False,12.3,11,simulated_catalog
+creator_1281,81893,1406,63,16,54000,personal_care,Chandigarh,False,23.3,3,simulated_catalog
+creator_1282,8582,316,18,112,9500,college_life,Mumbai,False,12.3,14,simulated_catalog
+creator_1283,2214,80,3,69,7000,fashion,Chandigarh,False,36.1,4,simulated_catalog
+creator_1284,9089,260,13,92,11000,personal_care,Chandigarh,False,41.2,14,simulated_catalog
+creator_1285,541257,4265,255,63,188000,skincare,Hyderabad,True,55.8,6,simulated_catalog
+creator_1286,8892,211,6,81,10000,beauty,Delhi NCR,False,36.6,15,simulated_catalog
+creator_1287,65059,1361,63,29,26000,fitness,Bengaluru,True,20.0,14,simulated_catalog
+creator_1288,23342,224,8,56,22000,fitness,Bengaluru,False,52.0,2,simulated_catalog
+creator_1289,682430,9403,272,58,72000,personal_care,Pan-India,False,59.3,14,simulated_catalog
+creator_1290,10999,2982,2,49,50000,college_life,Mumbai,False,31.2,6,simulated_catalog
+creator_1291,65136,1392,63,81,52000,college_life,Delhi NCR,False,12.3,14,simulated_catalog
+creator_1292,252395,2906,149,117,232500,beauty,Mumbai,False,22.2,7,simulated_catalog
+creator_1293,8725,433,9,10,5500,fitness,Delhi NCR,False,28.4,7,simulated_catalog
+creator_1294,81958,1314,33,75,50500,skincare,Bengaluru,False,25.6,13,simulated_catalog
+creator_1295,22081,694,31,97,25000,personal_care,Pune,False,47.7,13,simulated_catalog
+creator_1296,2738,75,4,32,11000,tech,Pan-India,False,23.4,4,simulated_catalog
+creator_1297,3710,77,2,50,9500,tech,Delhi NCR,False,28.0,15,simulated_catalog
+creator_1298,207217,2328,85,49,73500,fitness,Pune,True,41.4,2,simulated_catalog
+creator_1299,619713,4228,148,30,78000,skincare,Pan-India,False,56.3,8,simulated_catalog
+creator_1300,91253,1481,82,26,14000,lifestyle,Chandigarh,False,44.3,5,simulated_catalog
+creator_1301,6168,314,13,95,10000,college_life,Pune,False,16.8,14,simulated_catalog
+creator_1302,701879,9896,219,22,115500,fitness,Bengaluru,False,12.7,4,simulated_catalog
+creator_1303,92542,2047,121,97,37500,tech,Chandigarh,False,43.4,4,simulated_catalog
+creator_1304,8131,402,21,34,8000,college_life,Mumbai,False,43.8,13,simulated_catalog
+creator_1305,40614,916,50,59,27000,skincare,Pan-India,False,48.1,6,simulated_catalog
+creator_1306,6581,291,8,61,9000,lifestyle,Mumbai,False,13.0,2,simulated_catalog
+creator_1307,705818,4746,158,32,200000,college_life,Pune,True,29.8,3,simulated_catalog
+creator_1308,3774,89,4,87,6000,tech,Delhi NCR,False,57.4,4,simulated_catalog
+creator_1309,42853,795,44,12,18000,college_life,Pune,False,25.5,7,simulated_catalog
+creator_1310,542624,4845,133,56,188500,tech,Bengaluru,True,31.6,8,simulated_catalog
+creator_1311,304301,4318,243,73,213000,lifestyle,Bengaluru,False,33.7,5,simulated_catalog
+creator_1312,712501,5828,188,109,153500,fitness,Pune,False,63.1,11,simulated_catalog
+creator_1313,66133,1576,44,99,19000,beauty,Mumbai,False,44.7,9,simulated_catalog
+creator_1314,74504,1021,28,55,33000,lifestyle,Mumbai,False,44.1,13,simulated_catalog
+creator_1315,7468,2176,2,18,7000,skincare,Pune,False,44.7,4,simulated_catalog
+creator_1316,379948,1537,65,79,183000,fashion,Chandigarh,True,25.5,4,simulated_catalog
+creator_1317,4284,114,7,91,6500,beauty,Pan-India,False,59.9,10,simulated_catalog
+creator_1318,265000,3151,165,64,140000,college_life,Pan-India,False,56.6,14,simulated_catalog
+creator_1319,2645,75,4,15,10500,college_life,Pan-India,False,62.5,2,simulated_catalog
+creator_1320,5042,1602,2,82,6500,fashion,Pan-India,False,37.2,13,simulated_catalog
+creator_1321,59974,892,37,9,48500,fitness,Chandigarh,False,63.9,13,simulated_catalog
+creator_1322,426264,4867,220,11,136500,college_life,Jaipur,False,50.1,3,simulated_catalog
+creator_1323,27800,593,29,39,43500,college_life,Hyderabad,False,60.6,5,simulated_catalog
+creator_1324,49200,40,1,117,22500,skincare,Mumbai,False,47.7,10,simulated_catalog
+creator_1325,57775,1474,37,54,32000,lifestyle,Chandigarh,False,58.4,13,simulated_catalog
+creator_1326,5706,172,6,68,5000,skincare,Pune,False,49.0,11,simulated_catalog
+creator_1327,4828,187,8,56,5500,college_life,Bengaluru,False,51.3,5,simulated_catalog
+creator_1328,9677,409,24,84,6000,skincare,Mumbai,False,19.7,14,simulated_catalog
+creator_1329,55534,904,31,47,60000,college_life,Jaipur,False,16.1,15,simulated_catalog
+creator_1330,4659,179,11,32,9000,lifestyle,Hyderabad,False,32.0,13,simulated_catalog
+creator_1331,12542,339,12,62,34500,fashion,Jaipur,False,52.2,12,simulated_catalog
+creator_1332,8511,335,12,38,11000,skincare,Delhi NCR,False,31.7,8,simulated_catalog
+creator_1333,69278,698,29,75,13000,lifestyle,Mumbai,True,29.2,5,simulated_catalog
+creator_1334,4893,117,6,34,5500,lifestyle,Chandigarh,False,27.0,3,simulated_catalog
+creator_1335,368918,3633,109,22,100000,lifestyle,Pune,True,55.9,3,simulated_catalog
+creator_1336,8584,298,14,102,5500,beauty,Jaipur,False,48.0,7,simulated_catalog
+creator_1337,373820,1625,96,10,66500,college_life,Mumbai,False,34.2,5,simulated_catalog
+creator_1338,88974,1428,55,41,19500,college_life,Pune,False,56.3,12,simulated_catalog
+creator_1339,25263,8668,1,34,60000,college_life,Delhi NCR,False,60.3,8,simulated_catalog
+creator_1340,5176,229,5,62,9000,tech,Jaipur,False,28.2,2,simulated_catalog
+creator_1341,78411,2059,54,98,30500,beauty,Pan-India,False,57.2,5,simulated_catalog
+creator_1342,76080,1171,45,28,31000,fitness,Jaipur,False,12.4,10,simulated_catalog
+creator_1343,255073,2209,125,45,235500,personal_care,Hyderabad,False,58.2,6,simulated_catalog
+creator_1344,247600,1618,42,20,221000,personal_care,Pune,True,18.4,14,simulated_catalog
+creator_1345,91927,2217,126,48,54500,personal_care,Pune,True,59.8,10,simulated_catalog
+creator_1346,517814,2175,72,118,82500,fashion,Bengaluru,False,15.7,11,simulated_catalog
+creator_1347,162707,1860,79,37,182500,fashion,Pune,True,57.6,11,simulated_catalog
+creator_1348,9351,295,10,9,8500,personal_care,Bengaluru,False,37.6,9,simulated_catalog
+creator_1349,3320,139,7,74,5000,lifestyle,Bengaluru,False,55.3,6,simulated_catalog
+creator_1350,5804,250,8,84,5000,fitness,Delhi NCR,False,32.1,4,simulated_catalog
+creator_1351,7183,172,10,79,9000,fashion,Bengaluru,False,43.8,9,simulated_catalog
+creator_1352,26093,316,9,62,48500,skincare,Hyderabad,False,32.4,15,simulated_catalog
+creator_1353,2044,51,2,117,10000,fashion,Hyderabad,False,53.2,6,simulated_catalog
+creator_1354,27698,307,12,86,43000,tech,Pune,True,27.6,11,simulated_catalog
+creator_1355,2582,114,5,41,6500,lifestyle,Delhi NCR,False,64.0,15,simulated_catalog
+creator_1356,97784,1329,62,68,13500,fashion,Pune,False,17.2,15,simulated_catalog
+creator_1357,341381,2505,145,120,100000,lifestyle,Hyderabad,False,40.9,2,simulated_catalog
+creator_1358,19123,207,6,113,44000,college_life,Mumbai,False,55.0,13,simulated_catalog
+creator_1359,38394,979,50,22,29000,beauty,Pan-India,False,26.2,10,simulated_catalog
+creator_1360,4553,116,6,16,4500,skincare,Chandigarh,False,63.1,15,simulated_catalog
+creator_1361,9966,502,19,67,9500,college_life,Pan-India,False,28.2,6,simulated_catalog
+creator_1362,8541,214,8,26,8500,personal_care,Pan-India,False,37.3,2,simulated_catalog
+creator_1363,21682,607,30,59,58000,tech,Hyderabad,False,56.7,3,simulated_catalog
+creator_1364,2610,102,4,35,10500,fitness,Hyderabad,False,33.2,3,simulated_catalog
+creator_1365,4804,164,4,5,9000,skincare,Delhi NCR,False,47.8,9,simulated_catalog
+creator_1366,38265,614,36,47,36500,beauty,Delhi NCR,False,21.8,14,simulated_catalog
+creator_1367,2162,97,3,36,9500,college_life,Pan-India,False,32.2,7,simulated_catalog
+creator_1368,614340,5676,167,110,74500,college_life,Mumbai,True,64.3,15,simulated_catalog
+creator_1369,756138,3867,99,108,237500,lifestyle,Bengaluru,False,27.3,3,simulated_catalog
+creator_1370,52069,1049,27,27,50500,skincare,Pune,False,51.2,2,simulated_catalog
+creator_1371,3523,109,4,108,11000,tech,Chandigarh,False,24.3,5,simulated_catalog
+creator_1372,7366,183,5,14,11500,lifestyle,Jaipur,False,43.2,6,simulated_catalog
+creator_1373,31181,639,17,90,60000,beauty,Hyderabad,False,62.2,11,simulated_catalog
+creator_1374,2695,116,5,108,10500,skincare,Mumbai,False,50.3,11,simulated_catalog
+creator_1375,5291,145,7,95,8500,fitness,Hyderabad,False,50.2,6,simulated_catalog
+creator_1376,79920,1266,46,8,44500,skincare,Chandigarh,False,37.1,2,simulated_catalog
+creator_1377,378349,3709,206,113,68000,beauty,Bengaluru,False,40.4,15,simulated_catalog
+creator_1378,2737,933,0,31,9000,personal_care,Mumbai,False,56.5,9,simulated_catalog
+creator_1379,2706,120,6,31,6500,lifestyle,Pune,False,42.9,14,simulated_catalog
+creator_1380,85425,1717,89,7,59000,skincare,Pune,False,36.0,3,simulated_catalog
+creator_1381,713369,8161,389,107,97000,fitness,Hyderabad,True,17.4,5,simulated_catalog
+creator_1382,79052,21583,1,19,25500,lifestyle,Jaipur,False,49.4,5,simulated_catalog
+creator_1383,151862,727,33,112,201000,tech,Delhi NCR,False,39.4,5,simulated_catalog
+creator_1384,45718,732,23,64,12000,fashion,Pune,False,58.4,6,simulated_catalog
+creator_1385,95848,1746,86,71,49500,college_life,Pan-India,False,30.0,14,simulated_catalog
+creator_1386,477503,4117,166,41,112000,personal_care,Jaipur,False,56.2,8,simulated_catalog
+creator_1387,92786,42,1,47,31500,college_life,Chandigarh,False,44.6,11,simulated_catalog
+creator_1388,5504,136,4,12,4500,beauty,Mumbai,False,25.9,10,simulated_catalog
+creator_1389,18482,5544,0,19,48500,personal_care,Jaipur,False,43.7,4,simulated_catalog
+creator_1390,10574,238,12,49,31000,fitness,Mumbai,False,14.9,12,simulated_catalog
+creator_1391,95107,2726,139,63,12500,tech,Pan-India,False,43.3,11,simulated_catalog
+creator_1392,56149,983,37,19,47500,fashion,Pan-India,False,39.1,4,simulated_catalog
+creator_1393,646835,7676,271,15,133500,skincare,Chandigarh,False,34.9,13,simulated_catalog
+creator_1394,19143,242,13,101,21000,fitness,Bengaluru,False,25.6,9,simulated_catalog
+creator_1395,9455,207,8,68,11000,personal_care,Pune,False,21.7,10,simulated_catalog
+creator_1396,621067,9294,276,79,174000,beauty,Bengaluru,False,57.0,15,simulated_catalog
+creator_1397,59915,1345,73,25,42000,fitness,Chandigarh,False,36.0,10,simulated_catalog
+creator_1398,8970,263,6,23,11000,tech,Mumbai,False,43.5,12,simulated_catalog
+creator_1399,6477,142,3,82,3500,fitness,Pune,False,39.5,5,simulated_catalog
+creator_1400,5324,187,10,35,6000,lifestyle,Chandigarh,False,58.0,10,simulated_catalog
+creator_1401,3610,132,4,103,9000,college_life,Hyderabad,False,18.6,13,simulated_catalog
+creator_1402,783994,5864,237,119,224500,college_life,Delhi NCR,True,37.9,7,simulated_catalog
+creator_1403,8699,416,19,21,4000,beauty,Hyderabad,False,35.2,10,simulated_catalog
+creator_1404,79840,2095,85,24,37500,personal_care,Delhi NCR,False,47.8,6,simulated_catalog
+creator_1405,7783,269,15,53,6500,beauty,Pan-India,False,26.2,10,simulated_catalog
+creator_1406,69487,2037,108,111,22500,tech,Mumbai,False,44.1,3,simulated_catalog
+creator_1407,536269,3167,188,28,200500,fashion,Bengaluru,True,32.7,2,simulated_catalog
+creator_1408,89376,1817,103,89,50500,fitness,Delhi NCR,False,54.2,10,simulated_catalog
+creator_1409,72492,835,45,45,22500,college_life,Mumbai,False,58.7,8,simulated_catalog
+creator_1410,27799,9141,1,68,19500,fitness,Hyderabad,False,13.2,7,simulated_catalog
+creator_1411,515296,6968,181,20,123000,fitness,Bengaluru,False,18.5,10,simulated_catalog
+creator_1412,78909,1312,72,35,29000,lifestyle,Pan-India,False,38.8,14,simulated_catalog
+creator_1413,50401,996,21,111,20500,beauty,Mumbai,False,55.6,2,simulated_catalog
+creator_1414,55018,1485,50,27,23500,tech,Delhi NCR,False,27.8,15,simulated_catalog
+creator_1415,2401,128,6,45,12000,tech,Bengaluru,False,35.8,13,simulated_catalog
+creator_1416,68012,937,56,103,35000,tech,Delhi NCR,False,60.2,14,simulated_catalog
+creator_1417,6035,133,4,13,9500,fitness,Jaipur,False,50.9,13,simulated_catalog
+creator_1418,135277,1452,57,118,139000,college_life,Mumbai,True,55.2,7,simulated_catalog
+creator_1419,288695,82452,0,56,250000,fashion,Delhi NCR,True,34.8,8,simulated_catalog
+creator_1420,58894,1048,31,95,35500,beauty,Chandigarh,False,57.7,6,simulated_catalog
+creator_1421,10377,167,8,54,43000,lifestyle,Mumbai,False,27.8,2,simulated_catalog
+creator_1422,44928,576,16,56,29000,skincare,Jaipur,False,45.3,6,simulated_catalog
+creator_1423,5542,222,6,10,7500,college_life,Chandigarh,False,20.9,13,simulated_catalog
+creator_1424,48915,705,32,83,27000,college_life,Delhi NCR,False,24.9,11,simulated_catalog
+creator_1425,7129,201,4,91,6500,tech,Chandigarh,False,48.6,12,simulated_catalog
+creator_1426,25809,698,26,90,15500,beauty,Pune,True,62.1,8,simulated_catalog
+creator_1427,73827,1161,39,27,30500,beauty,Bengaluru,False,46.2,15,simulated_catalog
+creator_1428,318280,1381,39,39,151500,lifestyle,Jaipur,True,34.4,13,simulated_catalog
+creator_1429,4255,156,7,33,6000,fashion,Bengaluru,False,35.2,12,simulated_catalog
+creator_1430,9317,423,24,113,5500,fashion,Chandigarh,False,59.5,4,simulated_catalog
+creator_1431,243092,1480,62,117,163000,college_life,Bengaluru,True,36.7,3,simulated_catalog
+creator_1432,13649,261,8,14,33500,fitness,Mumbai,False,64.1,5,simulated_catalog
+creator_1433,85675,2158,73,5,18500,beauty,Jaipur,False,50.9,9,simulated_catalog
+creator_1434,63244,710,36,47,22000,beauty,Pune,False,15.2,2,simulated_catalog
+creator_1435,30319,669,40,85,21500,skincare,Pune,False,41.2,2,simulated_catalog
+creator_1436,69802,1235,41,95,59000,fashion,Bengaluru,False,21.6,8,simulated_catalog
+creator_1437,82086,951,48,12,26000,fitness,Chandigarh,False,57.6,13,simulated_catalog
+creator_1438,591109,3290,90,41,139000,tech,Delhi NCR,False,16.1,9,simulated_catalog
+creator_1439,55596,646,22,113,58500,fashion,Pune,False,21.8,13,simulated_catalog
+creator_1440,3461,90,5,90,3000,fashion,Bengaluru,False,45.5,10,simulated_catalog
+creator_1441,3128,108,4,103,10000,fashion,Hyderabad,False,38.3,11,simulated_catalog
+creator_1442,222886,2970,76,36,213500,skincare,Jaipur,False,53.4,9,simulated_catalog
+creator_1443,8668,401,12,66,9000,personal_care,Mumbai,False,28.2,8,simulated_catalog
+creator_1444,64631,965,21,26,53500,fashion,Chandigarh,False,52.1,7,simulated_catalog
+creator_1445,69337,745,29,69,36000,skincare,Delhi NCR,False,41.1,9,simulated_catalog
+creator_1446,26056,607,21,56,40500,lifestyle,Chandigarh,False,29.3,11,simulated_catalog
+creator_1447,95593,1422,71,84,38000,skincare,Mumbai,False,34.0,3,simulated_catalog
+creator_1448,738764,4436,166,79,85500,lifestyle,Mumbai,True,14.8,9,simulated_catalog
+creator_1449,305526,4227,106,12,152500,skincare,Pan-India,False,15.0,9,simulated_catalog
+creator_1450,35149,763,18,52,50000,tech,Jaipur,False,19.0,7,simulated_catalog
+creator_1451,97075,995,55,98,13000,skincare,Pune,False,50.7,11,simulated_catalog
+creator_1452,2784,112,3,68,3500,fashion,Pune,False,25.6,2,simulated_catalog
+creator_1453,4165,155,9,66,8500,fitness,Hyderabad,False,37.9,15,simulated_catalog
+creator_1454,197364,2725,84,67,187500,tech,Pan-India,False,46.6,9,simulated_catalog
+creator_1455,9397,479,25,32,3500,beauty,Pune,False,63.9,11,simulated_catalog
+creator_1456,9186,251,14,95,11500,fashion,Jaipur,False,40.9,2,simulated_catalog
+creator_1457,456626,4377,93,80,112000,skincare,Pune,False,45.0,4,simulated_catalog
+creator_1458,84021,789,30,48,47000,personal_care,Bengaluru,False,64.6,9,simulated_catalog
+creator_1459,686881,7169,339,87,245000,beauty,Pan-India,False,63.5,7,simulated_catalog
+creator_1460,301837,4031,223,104,218500,tech,Jaipur,True,43.6,5,simulated_catalog
+creator_1461,75864,1753,50,56,16500,tech,Pune,False,19.8,2,simulated_catalog
+creator_1462,6031,159,7,19,10000,personal_care,Chandigarh,False,26.5,13,simulated_catalog
+creator_1463,53903,17,0,36,21500,personal_care,Jaipur,False,55.6,12,simulated_catalog
+creator_1464,29212,462,14,17,50000,college_life,Mumbai,False,40.3,11,simulated_catalog
+creator_1465,262113,3419,118,79,108500,college_life,Jaipur,True,23.7,14,simulated_catalog
+creator_1466,39245,601,33,13,26500,tech,Mumbai,False,59.6,7,simulated_catalog
+creator_1467,359553,3607,185,51,223500,fashion,Pan-India,True,62.1,5,simulated_catalog
+creator_1468,360345,193,6,89,81000,lifestyle,Jaipur,False,39.5,4,simulated_catalog
+creator_1469,56351,968,29,63,44000,fashion,Jaipur,False,48.4,3,simulated_catalog
+creator_1470,85818,1930,104,101,13500,college_life,Mumbai,False,37.8,5,simulated_catalog
+creator_1471,46554,1038,61,14,26500,lifestyle,Jaipur,False,49.2,11,simulated_catalog
+creator_1472,40403,1123,62,26,22000,lifestyle,Bengaluru,False,24.5,5,simulated_catalog
+creator_1473,46647,1301,27,75,43000,college_life,Jaipur,False,32.0,14,simulated_catalog
+creator_1474,456603,5680,334,73,239500,lifestyle,Delhi NCR,True,56.7,7,simulated_catalog
+creator_1475,2466,121,6,50,11500,tech,Hyderabad,False,36.7,9,simulated_catalog
+creator_1476,49850,1443,81,49,60000,fashion,Chandigarh,True,47.4,2,simulated_catalog
+creator_1477,3632,94,5,19,10500,fashion,Mumbai,False,18.9,6,simulated_catalog
+creator_1478,3804,192,9,29,6000,beauty,Bengaluru,False,24.1,15,simulated_catalog
+creator_1479,8343,402,23,21,7000,personal_care,Delhi NCR,False,55.0,5,simulated_catalog
+creator_1480,3272,116,5,73,3500,college_life,Jaipur,False,61.5,4,simulated_catalog
+creator_1481,31187,394,11,95,26000,tech,Pan-India,False,45.5,6,simulated_catalog
+creator_1482,39628,1014,27,101,30500,lifestyle,Pan-India,False,18.2,14,simulated_catalog
+creator_1483,4021,226,10,61,6000,fashion,Bengaluru,False,57.4,8,simulated_catalog
+creator_1484,58215,1539,87,61,34000,college_life,Pune,False,52.3,9,simulated_catalog
+creator_1485,94646,1712,65,51,53500,beauty,Delhi NCR,False,61.5,4,simulated_catalog
+creator_1486,42414,921,42,85,23500,personal_care,Chandigarh,False,32.1,10,simulated_catalog
+creator_1487,81193,1406,37,80,12500,college_life,Pune,False,59.9,2,simulated_catalog
+creator_1488,706770,6200,323,55,75000,lifestyle,Mumbai,True,51.4,9,simulated_catalog
+creator_1489,2448,75,2,19,6500,skincare,Mumbai,False,40.2,6,simulated_catalog
+creator_1490,68273,1917,54,37,13500,beauty,Hyderabad,False,59.2,13,simulated_catalog
+creator_1491,44260,833,32,42,21000,tech,Chandigarh,False,41.0,12,simulated_catalog
+creator_1492,39184,891,45,76,54000,personal_care,Chandigarh,False,59.3,4,simulated_catalog
+creator_1493,128879,505,20,15,172000,skincare,Delhi NCR,True,24.0,3,simulated_catalog
+creator_1494,42222,1176,40,32,15000,tech,Delhi NCR,False,28.4,5,simulated_catalog
+creator_1495,75498,59,2,56,21000,fitness,Hyderabad,False,41.0,10,simulated_catalog
+creator_1496,153374,1745,97,79,178000,skincare,Delhi NCR,False,55.1,8,simulated_catalog
+creator_1497,6117,137,6,43,10500,fitness,Pune,False,44.9,8,simulated_catalog
+creator_1498,5024,233,6,84,7000,tech,Chandigarh,False,54.2,11,simulated_catalog
+creator_1499,6652,198,11,85,6500,skincare,Hyderabad,False,36.7,5,simulated_catalog
+creator_1500,6089,263,13,85,7500,personal_care,Bengaluru,False,16.7,9,simulated_catalog
