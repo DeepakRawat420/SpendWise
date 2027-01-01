@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPENDWISE — Experimental AI/ML Workbench</title>
+  <title>SPENDWISE — Spend It Right</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0f17;
-      --panel: #131a26;
-      --panel-alt: #192233;
-      --border: #273248;
-      --text: #e6edf7;
-      --muted: #93a4bd;
+      --bg: #090d14;
+      --panel: #111824;
+      --panel-alt: #161f2e;
+      --border: #253147;
+      --text: #e9eff8;
+      --muted: #94a5be;
       --accent: #4f8cff;
-      --accent-hover: #6ba0ff;
+      --accent-hover: #6aa0ff;
       --ok: #22c55e;
       --warn: #f59e0b;
       --risk: #ef4444;
@@ -29,436 +29,585 @@
     }
     header {
       border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--panel);
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    header h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.04em; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.04em; }
+    .brand .sub { font-size: 0.8rem; color: var(--muted); }
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(79, 140, 255, 0.15);
+      background: rgba(79, 140, 255, 0.14);
       color: var(--accent);
       border: 1px solid rgba(79, 140, 255, 0.35);
     }
-    main { max-width: 1200px; margin: 0 auto; padding: 24px; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-    .tab-btn {
-      padding: 10px 16px;
-      border-radius: 8px;
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+
+    /* Goal-First Front Door */
+    .goal-hero {
+      background: linear-gradient(180deg, rgba(79,140,255,0.08), rgba(17,24,36,0.95));
       border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      cursor: pointer;
-      font-weight: 600;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel);
+    .goal-hero h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .goal-hero p { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; }
+    .goal-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .goal-bar input {
+      flex: 1;
+      min-width: 260px;
+      padding: 12px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-    .card h2 { margin: 0 0 14px; font-size: 1rem; color: #fff; }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-alt);
+      background: var(--bg);
       color: var(--text);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
+      font-size: 0.98rem;
     }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     button.primary {
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
+      font-size: 0.92rem;
     }
     button.primary:hover { background: var(--accent-hover); }
     button.secondary {
       background: var(--panel-alt);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+
+    /* Mode & Pushback Bar */
+    .controls-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .pill.low { background: rgba(34, 197, 94, 0.15); color: var(--ok); }
-    .pill.moderate { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
-    .pill.elevated { background: rgba(239, 68, 68, 0.15); color: var(--risk); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .kpi { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .kpi .label { font-size: 0.75rem; color: var(--muted); }
-    .kpi .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    .hidden { display: none; }
-    ul.compact { margin: 6px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--muted); }
-    .toolbar { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
-    .toolbar .count-box { width: 140px; }
-    .toolbar .count-box input { margin-bottom: 0; }
-    .creator-list { display: flex; flex-direction: column; gap: 12px; max-height: 460px; overflow-y: auto; padding-right: 4px; }
-    .creator-item {
-      background: var(--panel-alt);
+    .mode-toggle {
+      display: inline-flex;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 3px;
     }
-    .creator-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .creator-head strong { font-size: 0.85rem; color: var(--accent); }
-    .creator-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .creator-grid input { margin-bottom: 0; padding: 6px 8px; font-size: 0.82rem; }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      color: var(--risk);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.75rem;
+    .mode-btn {
+      padding: 7px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
       cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pushback-bar { display: flex; gap: 8px; margin-bottom: 18px; }
+    .pushback-bar input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* Banners & Cards */
+    .honest-banner {
+      background: rgba(79, 140, 255, 0.08);
+      border: 1px solid rgba(79, 140, 255, 0.3);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      color: #cfe0ff;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 12px; font-size: 0.98rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+    .kpi { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .label { font-size: 0.74rem; color: var(--muted); }
+    .kpi .value { font-size: 1.2rem; font-weight: 700; margin-top: 3px; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    /* Diff Summary */
+    .diff-card {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+    .diff-card h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--warn); }
+    .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+    /* Creator Pick Cards */
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .pick-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pick-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pick-title { font-weight: 700; font-size: 0.96rem; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill.ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); }
+    .pill.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+    .pill.risk { background: rgba(239, 68, 68, 0.15); color: var(--risk); }
+    .pill.muted { background: rgba(148, 165, 190, 0.15); color: var(--muted); }
+
+    .pick-metrics { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); }
+    .pick-metrics strong { color: var(--text); }
+
+    /* 80% Visual Range Bar */
+    .range-wrap { font-size: 0.76rem; color: var(--muted); }
+    .range-track {
+      position: relative;
+      height: 8px;
+      background: #0c121c;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin: 5px 0;
+      overflow: hidden;
+    }
+    .range-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(79,140,255,0.45), rgba(79,140,255,0.85));
+      border-radius: 999px;
+    }
+    .range-med {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 3px;
+      background: #fff;
+    }
+    .range-labels { display: flex; justify-content: space-between; }
+
+    .reason-line { font-size: 0.82rem; color: var(--text); }
+    .wrong-line {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* Drawers & Panels */
+    details.drawer {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    details.drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .drawer-body { margin-top: 14px; }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .row-2 { grid-template-columns: 1fr; } }
+    select, textarea {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+    textarea { width: 100%; min-height: 140px; font-family: ui-monospace, monospace; }
+    .wave2-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .wave2-box input {
+      width: 180px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>SPENDWISE — Experimental AI/ML Workbench</h1>
-    <span class="badge" id="model-badge">influencer-intel-v2 · scipy-milp-v1</span>
+    <div class="brand">
+      <h1>SPENDWISE</h1>
+      <span class="sub">Spend It Right · EnCode × Live2.ai</span>
+    </div>
+    <span class="badge">influencer-intel-v2 · campaign_auditor_v1 · scipy-milp-v1</span>
   </header>
 
   <main>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('planner', this)">Campaign Planner (3 Agents + MILP)</button>
-      <button class="tab-btn" onclick="switchTab('predictor', this)">Single Post Predictor</button>
+    <!-- 1. GOAL-FIRST AI-NATIVE FRONT DOOR -->
+    <section class="goal-hero">
+      <h2>What is your campaign goal?</h2>
+      <p>Describe your product, audience, and budget. SpendWise pulls the masked creator pool from the server, runs all 3 agents, and optimizes your allocation.</p>
+      <div class="goal-bar">
+        <input id="goal-input" value="Sunscreen for college students, ₹10 lakh." />
+        <button class="primary" onclick="submitGoal()">Plan Campaign</button>
+      </div>
+    </section>
+
+    <!-- 2. MODE TOGGLE & QUICK PUSHBACK CHIPS -->
+    <div class="controls-strip">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-live" onclick="setMode('live')">Live Plan</button>
+        <button class="mode-btn" id="btn-tm" onclick="setMode('timemachine')">Time Machine (Simulation)</button>
+      </div>
+
+      <div class="chips">
+        <span class="muted">Pushback:</span>
+        <button class="chip" onclick="applyChip('Cut to ₹6 lakh')">Cut to ₹6 lakh</button>
+        <button class="chip" onclick="applyChip('Why not Creator C?')">Why not Creator C?</button>
+        <button class="chip" onclick="openWave2()">Wave-2 reallocation</button>
+        <button class="chip" onclick="setMode('timemachine')">Time Machine</button>
+      </div>
     </div>
 
-    <!-- TAB 1: CAMPAIGN PLANNER -->
-    <section id="tab-planner">
-      <div class="grid">
-        <div class="card">
-          <h2>1. Campaign Requirements</h2>
-          <div class="row-2">
-            <div><label>Category</label><input id="c-category" value="skincare" /></div>
-            <div><label>Objective</label><input id="c-objective" value="conversions" /></div>
-          </div>
-          <div class="row-2">
-            <div><label>Target Audience</label><input id="c-audience" value="college students" /></div>
-            <div><label>Location</label><input id="c-location" value="India" /></div>
-          </div>
-          <div class="row-2">
-            <div><label>Budget (₹)</label><input id="c-budget" type="number" value="100000" /></div>
-            <div><label>Max Creator Share (0–1)</label><input id="c-share" type="number" step="0.05" value="0.60" /></div>
-          </div>
-          <button class="primary" onclick="runPlan()">Run AI Campaign Plan</button>
-        </div>
+    <div class="pushback-bar">
+      <input id="pushback-input" placeholder="Push back or ask a counterfactual (e.g. 'Cut to ₹6 lakh', 'Cap at 30%', 'Why not Creator C?')..." />
+      <button class="secondary" onclick="submitPushback()">Apply Pushback</button>
+    </div>
 
-        <div class="card">
-          <h2>2. Candidate Influencers</h2>
-          <div class="toolbar">
-            <div class="count-box">
-              <label for="creator-count">Number of Influencers</label>
-              <input id="creator-count" type="number" min="1" max="20" value="4" onchange="setCreatorCount(this.value)" />
-            </div>
-            <button class="secondary" type="button" onclick="addCreator()">+ Add Influencer</button>
-            <button class="secondary" type="button" onclick="resetCreators()">Reset Sample Creators</button>
-          </div>
-          <div id="creator-list" class="creator-list"></div>
+    <!-- TRANSPARENCY BANNER -->
+    <div class="honest-banner">
+      <strong>Simulation & Privacy Notice:</strong> Campaign totals are <strong>jointly simulated</strong> (not naively summed from individual bounds). Creator prices, follower tiers (where absent from Reels data), and Wave-2 scenarios are <strong>simulated</strong>. All creator names/handles are <strong>hidden</strong> behind neutral IDs (Creator A, Creator B, …).
+    </div>
+
+    <!-- COUNTERFACTUAL DIFF SUMMARY (ON UPDATES) -->
+    <div id="diff-box" class="diff-card hidden"></div>
+
+    <!-- TIME MACHINE PANEL -->
+    <section id="timemachine-panel" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h3 style="margin:0;">Time Machine (Simulation) — SpendWise vs. Most-Followed Creators</h3>
+        <div>
+          <label class="muted" style="margin-right:6px;">Price Preset:</label>
+          <select id="price-preset" onchange="submitGoal()">
+            <option value="standard">Standard Market Preset (Simulated)</option>
+            <option value="lean">Lean / Micro-First (-25%, Simulated)</option>
+            <option value="premium">Peak Season (+30%, Simulated)</option>
+          </select>
         </div>
       </div>
-
-      <div id="plan-output" class="hidden">
-        <div class="card">
-          <h2>Deterministic Budget & Expected Outcomes</h2>
-          <div class="kpi-grid" id="plan-kpis"></div>
-          <p class="muted" id="alt-scenario"></p>
-        </div>
-
-        <div class="card">
-          <h2>Selected Creators</h2>
-          <table>
-            <thead>
-              <tr><th>Creator</th><th>Allocated</th><th>Pred. Likes</th><th>Pred. Comments</th><th>Risk</th><th>Reason</th></tr>
-            </thead>
-            <tbody id="selected-body"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h2>Rejected Creators & Auditor Evidence</h2>
-          <table>
-            <thead>
-              <tr><th>Creator</th><th>Cost</th><th>Risk</th><th>Rejection Reason</th></tr>
-            </thead>
-            <tbody id="rejected-body"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h2>Trend Scout Report</h2>
-          <div id="trend-output" class="muted"></div>
-        </div>
-      </div>
+      <div id="timemachine-body" class="kpi-grid"></div>
     </section>
 
-    <!-- TAB 2: SINGLE POST PREDICTOR -->
-    <section id="tab-predictor" class="hidden">
-      <div class="grid">
-        <div class="card">
-          <h2>Post & Creator Inputs</h2>
-          <div class="row-2">
-            <div><label>Followers</label><input id="p-followers" type="number" value="50000" /></div>
-            <div><label>Prior Post Count</label><input id="p-prior" type="number" value="10" /></div>
-          </div>
-          <div class="row-2">
-            <div><label>Historical Avg Likes</label><input id="p-likes" type="number" value="1200" /></div>
-            <div><label>Historical Avg Comments</label><input id="p-comments" type="number" value="45" /></div>
-          </div>
-          <div class="row-2">
-            <div><label>Reel Length (sec)</label><input id="p-length" type="number" value="30" /></div>
-            <div><label>Hashtag Count</label><input id="p-hashtags" type="number" value="6" /></div>
-          </div>
-          <div class="row-2">
-            <div>
-              <label>Sponsored?</label>
-              <select id="p-sponsored"><option value="true">Yes</option><option value="false">No</option></select>
-            </div>
-            <div>
-              <label>Verified?</label>
-              <select id="p-verified"><option value="false">No</option><option value="true">Yes</option></select>
-            </div>
-          </div>
-          <button class="primary" onclick="runPredict()">Predict Post Performance</button>
-        </div>
+    <!-- WAVE-2 RESERVE CHECK-IN PANEL -->
+    <section id="wave2-panel" class="card hidden">
+      <h3>Wave-2 Reserve Check-in</h3>
+      <p class="muted" style="margin-top:0;">Compare observed Wave-1 likes against the jointly simulated 80% campaign range:</p>
+      <div class="wave2-box">
+        <input id="wave2-likes" type="number" min="0" placeholder="Observed Wave-1 likes" />
+        <button class="primary" onclick="runWave2Checkin()">Check Wave-2 Action</button>
+        <button class="secondary" onclick="testWave2Preset('low')">Test Below Lower</button>
+        <button class="secondary" onclick="testWave2Preset('mid')">Test Inside Range</button>
+        <button class="secondary" onclick="testWave2Preset('high')">Test Above Upper</button>
+      </div>
+      <div id="wave2-result" style="margin-top:12px; font-size:0.86rem;"></div>
+    </section>
 
-        <div class="card">
-          <h2>Prediction Output</h2>
-          <div id="predict-output" class="muted">Click "Predict Post Performance" to run the model.</div>
+    <!-- CAMPAIGN SUMMARY KPIs -->
+    <section id="summary-card" class="card hidden">
+      <h3>Jointly Simulated Campaign Summary</h3>
+      <div class="kpi-grid" id="summary-kpis"></div>
+    </section>
+
+    <!-- CREATOR PICK CARDS -->
+    <section id="picks-section" class="hidden">
+      <h3 style="margin:0 0 12px;">Recommended Creator Picks</h3>
+      <div id="picks-grid" class="pick-grid"></div>
+    </section>
+
+    <!-- NOT SELECTED / REVIEW-FLAGGED DRAWER -->
+    <details id="rejected-drawer" class="drawer hidden" style="margin-top:18px;">
+      <summary>Excluded &amp; Non-Selected Creators (with Auditor Evidence &amp; Recovery Paths)</summary>
+      <div id="rejected-grid" class="pick-grid drawer-body"></div>
+    </details>
+
+    <!-- TREND SCOUT & LIMITATIONS DRAWER -->
+    <details id="agent-drawer" class="drawer hidden" open>
+      <summary>Agent Notes &amp; Honest Data Limitations (Trend Scout + Auditor)</summary>
+      <div id="agent-notes" class="drawer-body muted"></div>
+    </details>
+
+    <!-- ADVANCED: OVERRIDE SAMPLE POOL (DEBUG ONLY) -->
+    <details class="drawer">
+      <summary>Advanced: Override sample pool (debug only)</summary>
+      <div class="drawer-body">
+        <p class="muted">Server-side masked pool is loaded automatically from <code>ml/data/processed/reels_clean.csv</code>. Edit JSON below only to override the pool for debugging.</p>
+        <textarea id="override-json" placeholder="Leave empty to use automatic server pool..."></textarea>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button class="secondary" onclick="loadServerPoolIntoDebug()">Load Current Server Pool</button>
+          <button class="secondary" onclick="clearDebugOverride()">Clear Override (Use Server Pool)</button>
         </div>
       </div>
-    </section>
+    </details>
   </main>
 
   <script>
-    const SAMPLE_CREATORS = [
-      { creator_id: "skincare_maya", followers: 45000, historical_avg_likes: 900, historical_avg_comments: 35, prior_post_count: 12, cost: 40000, category: "skincare beauty" },
-      { creator_id: "fashion_riya", followers: 80000, historical_avg_likes: 1400, historical_avg_comments: 50, prior_post_count: 8, cost: 55000, category: "fashion lifestyle" },
-      { creator_id: "college_arjun", followers: 22000, historical_avg_likes: 450, historical_avg_comments: 18, prior_post_count: 15, cost: 25000, category: "skincare college" },
-      { creator_id: "bot_suspect", followers: 20000, historical_avg_likes: 15000, historical_avg_comments: 0, prior_post_count: 5, cost: 20000, category: "skincare" }
-    ];
+    let currentPlan = null;
+    let currentMode = "live";
 
-    let creatorsState = [];
-
-    function escapeAttr(val) {
-      return String(val ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("btn-live").classList.toggle("active", mode === "live");
+      document.getElementById("btn-tm").classList.toggle("active", mode === "timemachine");
+      document.getElementById("timemachine-panel").classList.toggle("hidden", mode !== "timemachine");
     }
 
-    function renderCreators() {
-      document.getElementById("creator-count").value = creatorsState.length;
-      const list = document.getElementById("creator-list");
-      list.innerHTML = creatorsState.map((c, idx) => `
-        <div class="creator-item">
-          <div class="creator-head">
-            <strong>Influencer #${idx + 1}</strong>
-            ${creatorsState.length > 1 ? `<button class="btn-danger" type="button" onclick="removeCreator(${idx})">Remove</button>` : ""}
-          </div>
-          <div class="creator-grid">
-            <div><label>Handle / ID</label><input value="${escapeAttr(c.creator_id)}" oninput="updateCreator(${idx}, 'creator_id', this.value)" /></div>
-            <div><label>Followers</label><input type="number" min="0" value="${c.followers}" oninput="updateCreator(${idx}, 'followers', Number(this.value))" /></div>
-            <div><label>Cost (₹)</label><input type="number" min="1" value="${c.cost}" oninput="updateCreator(${idx}, 'cost', Number(this.value))" /></div>
-            <div><label>Avg Likes</label><input type="number" min="0" value="${c.historical_avg_likes ?? ''}" oninput="updateCreator(${idx}, 'historical_avg_likes', this.value === '' ? null : Number(this.value))" /></div>
-            <div><label>Avg Comments</label><input type="number" min="0" value="${c.historical_avg_comments ?? ''}" oninput="updateCreator(${idx}, 'historical_avg_comments', this.value === '' ? null : Number(this.value))" /></div>
-            <div><label>Prior Posts</label><input type="number" min="0" value="${c.prior_post_count}" oninput="updateCreator(${idx}, 'prior_post_count', Number(this.value))" /></div>
-          </div>
-          <div style="margin-top:8px;">
-            <label>Category / Niche</label>
-            <input style="margin-bottom:0;" value="${escapeAttr(c.category)}" oninput="updateCreator(${idx}, 'category', this.value)" />
-          </div>
-        </div>
-      `).join("");
+    function openWave2() {
+      const el = document.getElementById("wave2-panel");
+      el.classList.remove("hidden");
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function updateCreator(idx, field, value) {
-      creatorsState[idx][field] = value;
+    function applyChip(text) {
+      document.getElementById("pushback-input").value = text;
+      submitPushback();
     }
 
-    function defaultNewCreator(num) {
-      return {
-        creator_id: `creator_${num}`,
-        followers: 25000,
-        historical_avg_likes: 500,
-        historical_avg_comments: 20,
-        prior_post_count: 10,
-        cost: 25000,
-        category: document.getElementById("c-category")?.value || "skincare"
-      };
-    }
-
-    function setCreatorCount(rawVal) {
-      const target = Math.max(1, Math.min(20, parseInt(rawVal || "1", 10)));
-      while (creatorsState.length < target) {
-        creatorsState.push(defaultNewCreator(creatorsState.length + 1));
+    function getOverrideCreators() {
+      const raw = document.getElementById("override-json").value.trim();
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+      } catch (e) {
+        alert("Invalid JSON in debug override drawer.");
+        throw e;
       }
-      if (creatorsState.length > target) {
-        creatorsState = creatorsState.slice(0, target);
-      }
-      renderCreators();
     }
 
-    function addCreator() {
-      if (creatorsState.length >= 20) return;
-      creatorsState.push(defaultNewCreator(creatorsState.length + 1));
-      renderCreators();
-    }
+    async function fetchGoalPlan(pushback = null, wave2Likes = null) {
+      const goalText = document.getElementById("goal-input").value.trim();
+      if (!goalText) { alert("Please enter a campaign goal."); return; }
 
-    function removeCreator(idx) {
-      if (creatorsState.length <= 1) return;
-      creatorsState.splice(idx, 1);
-      renderCreators();
-    }
-
-    function resetCreators() {
-      creatorsState = SAMPLE_CREATORS.map(c => ({ ...c }));
-      renderCreators();
-    }
-    resetCreators();
-
-    function switchTab(name, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-planner").classList.toggle("hidden", name !== "planner");
-      document.getElementById("tab-predictor").classList.toggle("hidden", name !== "predictor");
-    }
-
-    async function runPlan() {
-      for (const c of creatorsState) {
-        if (!String(c.creator_id || "").trim()) {
-          alert("Each influencer must have a Handle / ID.");
-          return;
-        }
-        if (!c.cost || Number(c.cost) <= 0) {
-          alert(`Cost for '${c.creator_id}' must be greater than 0.`);
-          return;
-        }
-      }
       const payload = {
-        campaign: {
-          category: document.getElementById("c-category").value,
-          objective: document.getElementById("c-objective").value,
-          target_audience: document.getElementById("c-audience").value,
-          location: document.getElementById("c-location").value,
-          budget: Number(document.getElementById("c-budget").value),
-          max_creator_share: Number(document.getElementById("c-share").value)
-        },
-        creators: creatorsState
+        goal_text: goalText,
+        pushback_text: pushback,
+        price_preset: document.getElementById("price-preset").value,
+        wave2_observed_likes: wave2Likes,
+        previous_plan: pushback ? currentPlan : null,
+        override_creators: getOverrideCreators()
       };
 
-      const res = await fetch("/api/plan", {
+      const res = await fetch("/api/goal-plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (!res.ok) { alert(data.detail || "Error running plan"); return; }
+      if (!res.ok) { alert(data.detail || "Error planning campaign"); return; }
 
+      currentPlan = data;
+      renderPlan(data);
+    }
+
+    function submitGoal() {
+      fetchGoalPlan(null, null);
+    }
+
+    function submitPushback() {
+      const pb = document.getElementById("pushback-input").value.trim();
+      if (!pb) return;
+      fetchGoalPlan(pb, null);
+    }
+
+    function runWave2Checkin() {
+      const val = document.getElementById("wave2-likes").value;
+      if (val === "") return;
+      fetchGoalPlan(null, Number(val));
+    }
+
+    function testWave2Preset(kind) {
+      if (!currentPlan) return;
+      const jr = currentPlan.decision.expected_campaign_performance.joint_uncertainty_range;
+      let val = Math.round((jr.likes_lower + jr.likes_upper) / 2);
+      if (kind === "low") val = Math.max(0, Math.round(jr.likes_lower * 0.7));
+      if (kind === "high") val = Math.round(jr.likes_upper * 1.25);
+      document.getElementById("wave2-likes").value = val;
+      fetchGoalPlan(null, val);
+    }
+
+    function rangeBarHtml(lo, med, hi) {
+      const maxVal = Math.max(hi * 1.1, 1);
+      const leftPct = Math.min(100, Math.max(0, (lo / maxVal) * 100));
+      const widthPct = Math.max(4, Math.min(100 - leftPct, ((hi - lo) / maxVal) * 100));
+      const medPct = Math.min(98, Math.max(2, (med / maxVal) * 100));
+      return `
+        <div class="range-wrap">
+          <div class="range-labels"><span>80% Range: ${lo.toLocaleString()}</span><span>Est: ${med.toLocaleString()}</span><span>${hi.toLocaleString()}</span></div>
+          <div class="range-track">
+            <div class="range-fill" style="left:${leftPct}%; width:${widthPct}%;"></div>
+            <div class="range-med" style="left:${medPct}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlan(data) {
       const d = data.decision;
       const perf = d.expected_campaign_performance;
-      document.getElementById("plan-output").classList.remove("hidden");
-      document.getElementById("plan-kpis").innerHTML = `
-        <div class="kpi"><div class="label">Total Budget</div><div class="value">₹${d.total_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Allocated</div><div class="value">₹${d.allocated_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Remaining</div><div class="value">₹${d.remaining_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Expected Likes</div><div class="value">${perf.expected_total_likes.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Expected Comments</div><div class="value">${perf.expected_total_comments.toLocaleString()}</div></div>
+      const jr = perf.joint_uncertainty_range;
+
+      // Diff summary
+      const diffBox = document.getElementById("diff-box");
+      if (data.diff_summary) {
+        const ds = data.diff_summary;
+        diffBox.classList.remove("hidden");
+        diffBox.innerHTML = `
+          <h3>Counterfactual Diff</h3>
+          <div class="diff-grid">
+            <div><strong>What changed:</strong> ${ds.what_changed}</div>
+            <div><strong>Dropped / given up:</strong> ${ds.what_dropped}</div>
+            <div><strong>Risk &amp; range shift:</strong> ${ds.risk_shift}</div>
+          </div>
+          ${ds.spotlight_counterfactual ? `<div style="margin-top:8px;"><strong>${ds.spotlight_counterfactual.creator_id} (${ds.spotlight_counterfactual.status}):</strong> ${ds.spotlight_counterfactual.recovery_path}</div>` : ""}
+        `;
+      } else {
+        diffBox.classList.add("hidden");
+      }
+
+      // Summary KPIs
+      document.getElementById("summary-card").classList.remove("hidden");
+      document.getElementById("summary-kpis").innerHTML = `
+        <div class="kpi"><div class="label">Campaign Goal Budget</div><div class="value">₹${d.total_budget.toLocaleString()}</div><div class="sub">${data.campaign.category} · ${data.campaign.target_audience}</div></div>
+        <div class="kpi"><div class="label">Allocated Spend</div><div class="value">₹${d.allocated_budget.toLocaleString()}</div><div class="sub">Remaining: ₹${d.remaining_budget.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Expected Likes (Joint)</div><div class="value">${perf.expected_total_likes.toLocaleString()}</div><div class="sub">Joint 80% CI: ${jr.likes_lower.toLocaleString()} – ${jr.likes_upper.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Expected Comments</div><div class="value">${perf.expected_total_comments.toLocaleString()}</div><div class="sub">Joint 80% CI: ${jr.comments_lower.toLocaleString()} – ${jr.comments_upper.toLocaleString()}</div></div>
       `;
-      const alt = d.alternative_scenarios[0];
-      document.getElementById("alt-scenario").textContent =
-        `Alternative (80% conservative cap ₹${alt.budget_cap.toLocaleString()}): allocates ₹${alt.allocated_budget.toLocaleString()} across ${alt.selected_count} creator(s), expected ${alt.expected_total_likes.toLocaleString()} likes.`;
 
-      document.getElementById("selected-body").innerHTML = d.selected_creators.map(c => `
-        <tr>
-          <td><strong>${c.creator_id}</strong></td>
-          <td>₹${c.allocated_budget.toLocaleString()}</td>
-          <td>${c.predicted_likes}</td>
-          <td>${c.predicted_comments}</td>
-          <td><span class="pill ${c.risk_level}">${c.risk_level}</span></td>
-          <td class="muted">${c.selection_reason}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="6" class="muted">No creators selected within constraints.</td></tr>`;
-
-      document.getElementById("rejected-body").innerHTML = d.rejected_creators.map(c => `
-        <tr>
-          <td><strong>${c.creator_id}</strong></td>
-          <td>₹${c.cost.toLocaleString()}</td>
-          <td><span class="pill ${c.risk_level}">${c.risk_level}</span></td>
-          <td class="muted">${c.rejection_reason}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="4" class="muted">None rejected.</td></tr>`;
-
-      const ts = data.trend_scout;
-      document.getElementById("trend-output").innerHTML = `
-        <div><strong>Status:</strong> ${ts.status} | <strong>Keywords:</strong> ${ts.keywords_used.join(", ") || "none"}</div>
-        <ul class="compact">${ts.evidence.map(e => `<li>${e}</li>`).join("")}</ul>
-        <ul class="compact">${ts.limitations.map(l => `<li><em>Limitation:</em> ${l}</li>`).join("")}</ul>
-      `;
-    }
-
-    async function runPredict() {
-      const payload = {
-        followers: Number(document.getElementById("p-followers").value),
-        prior_post_count: Number(document.getElementById("p-prior").value),
-        historical_avg_likes: Number(document.getElementById("p-likes").value),
-        historical_avg_comments: Number(document.getElementById("p-comments").value),
-        length_sec: Number(document.getElementById("p-length").value),
-        hashtag_count: Number(document.getElementById("p-hashtags").value),
-        is_sponsored: document.getElementById("p-sponsored").value === "true",
-        is_verified: document.getElementById("p-verified").value === "true"
-      };
-      const res = await fetch("/api/predict", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) { alert(data.detail || "Prediction error"); return; }
-
-      const u = data.uncertainty;
-      document.getElementById("predict-output").innerHTML = `
-        <div class="kpi-grid">
-          <div class="kpi"><div class="label">Predicted Likes</div><div class="value">${data.predicted_likes}</div><div class="muted">80% CI: ${u.likes_lower} – ${u.likes_upper}</div></div>
-          <div class="kpi"><div class="label">Predicted Comments</div><div class="value">${data.predicted_comments}</div><div class="muted">80% CI: ${u.comments_lower} – ${u.comments_upper}</div></div>
-          <div class="kpi"><div class="label">Predicted Views (Exp.)</div><div class="value">${data.predicted_views}</div><div class="muted">80% CI: ${u.views_lower} – ${u.views_upper}</div></div>
-          <div class="kpi"><div class="label">Engagement Rate</div><div class="value">${(data.predicted_engagement_rate * 100).toFixed(2)}%</div><div class="muted">Quality: ${data.input_quality}</div></div>
+      // Creator Pick Cards
+      document.getElementById("picks-section").classList.remove("hidden");
+      document.getElementById("picks-grid").innerHTML = d.selected_creators.map(c => `
+        <div class="pick-card">
+          <div class="pick-head">
+            <span class="pick-title">${c.creator_id}</span>
+            <span class="pill ${c.tension_badge.tone}" title="${c.tension_badge.detail}">${c.tension_badge.label}</span>
+          </div>
+          <div class="pick-metrics">
+            <span>Spend: <strong>₹${c.allocated_budget.toLocaleString()}</strong></span>
+            <span>Likes: <strong>${c.predicted_likes.toLocaleString()}</strong></span>
+            <span>Comments: <strong>${c.predicted_comments.toLocaleString()}</strong></span>
+          </div>
+          ${rangeBarHtml(c.uncertainty.likes_lower, c.predicted_likes, c.uncertainty.likes_upper)}
+          <div class="reason-line">${c.one_line_reason}</div>
+          <div class="wrong-line"><strong>What could prove this wrong:</strong> ${c.what_could_prove_wrong}</div>
         </div>
-        <div><strong>Top Factors:</strong> ${data.explanation_features.join(", ")}</div>
-        <ul class="compact">${data.limitations.map(l => `<li><em>Limitation:</em> ${l}</li>`).join("")}</ul>
+      `).join("") || `<p class="muted">No creators selected within current constraints.</p>`;
+
+      // Rejected / Excluded Drawer
+      const rejDrawer = document.getElementById("rejected-drawer");
+      rejDrawer.classList.remove("hidden");
+      const cfMap = Object.fromEntries((data.counterfactuals || []).map(cf => [cf.creator_id, cf.recovery_path]));
+      document.getElementById("rejected-grid").innerHTML = d.rejected_creators.map(c => `
+        <div class="pick-card">
+          <div class="pick-head">
+            <span class="pick-title">${c.creator_id}</span>
+            <span class="pill ${c.tension_badge.tone}">${c.tension_badge.label}</span>
+          </div>
+          <div class="pick-metrics">
+            <span>Sim. Fee: <strong>₹${c.cost.toLocaleString()}</strong></span>
+            <span>Pred. Likes: <strong>${(c.predicted_likes || 0).toLocaleString()}</strong></span>
+          </div>
+          <div class="reason-line muted">${c.rejection_reason}</div>
+          <div class="wrong-line"><strong>How to bring back:</strong> ${cfMap[c.creator_id] || "Adjust budget or risk profile."}</div>
+        </div>
+      `).join("") || `<p class="muted">All candidate creators were selected.</p>`;
+
+      // Time Machine comparison
+      const tm = data.time_machine;
+      document.getElementById("timemachine-body").innerHTML = `
+        <div class="kpi"><div class="label">SpendWise MILP Picks</div><div class="value">${perf.expected_total_likes.toLocaleString()} likes</div><div class="sub">${d.selected_creators.length} creators · ₹${d.allocated_budget.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">${tm.strategy}</div><div class="value">${tm.expected_total_likes.toLocaleString()} likes</div><div class="sub">${tm.selected_count} creators · ₹${tm.allocated_budget.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Baseline Risk Exposure</div><div class="value">${tm.flagged_or_moderate_count} flagged</div><div class="sub">Moderate/elevated picks in follower-only baseline</div></div>
+      `;
+
+      // Wave-2 check-in
+      const w2 = data.wave2_checkin;
+      document.getElementById("wave2-result").innerHTML = `
+        <span class="pill ${w2.action === 'Hold' ? 'ok' : 'warn'}">${w2.action}</span>
+        <span style="margin-left:8px;">${w2.message}</span>
+      `;
+
+      // Agent notes & Trend Scout limitations
+      const ts = data.trend_scout;
+      document.getElementById("agent-drawer").classList.remove("hidden");
+      document.getElementById("agent-notes").innerHTML = `
+        <div><strong>Trend Scout Status:</strong> ${ts.status} · <strong>Keywords:</strong> ${ts.keywords_used.join(", ") || "none"}</div>
+        <ul>${ts.evidence.map(e => `<li>${e}</li>`).join("")}</ul>
+        <ul>${ts.limitations.map(l => `<li><em>Limitation:</em> ${l}</li>`).join("")}</ul>
       `;
     }
+
+    async function loadServerPoolIntoDebug() {
+      const preset = document.getElementById("price-preset").value;
+      const res = await fetch(`/api/sample-pool?price_preset=${encodeURIComponent(preset)}`);
+      const data = await res.json();
+      document.getElementById("override-json").value = JSON.stringify(data.creators, null, 2);
+    }
+
+    function clearDebugOverride() {
+      document.getElementById("override-json").value = "";
+      submitGoal();
+    }
+
+    // Auto-run initial goal on load
+    submitGoal();
   </script>
 </body>
 </html>

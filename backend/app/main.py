@@ -10,6 +10,8 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from backend.app.orchestrator.pipeline import run_campaign_plan
+from backend.app.services.creator_pool import get_server_creator_pool
+from backend.app.services.goal_planner import run_goal_plan
 from ml.src.predict import SUPPORTED_MODEL_VERSION, predict_post_performance
 
 FRONTEND_HTML = Path("frontend/index.html")
@@ -54,6 +56,15 @@ class PlanRequest(BaseModel):
     creators: list[CreatorInput]
 
 
+class GoalPlanRequest(BaseModel):
+    goal_text: str = Field(..., min_length=1)
+    pushback_text: str | None = None
+    price_preset: str = "standard"
+    wave2_observed_likes: float | None = Field(default=None, ge=0)
+    previous_plan: dict[str, Any] | None = None
+    override_creators: list[CreatorInput] | None = None
+
+
 @app.get("/", response_class=HTMLResponse)
 def serve_frontend() -> str:
     if not FRONTEND_HTML.exists():
@@ -81,6 +92,27 @@ def api_plan(req: PlanRequest) -> dict[str, Any]:
         return run_campaign_plan(
             campaign=req.campaign.model_dump(),
             creators=[c.model_dump() for c in req.creators],
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/sample-pool")
+def api_sample_pool(price_preset: str = "standard") -> dict[str, Any]:
+    return {"creators": get_server_creator_pool(price_preset=price_preset)}
+
+
+@app.post("/api/goal-plan")
+def api_goal_plan(req: GoalPlanRequest) -> dict[str, Any]:
+    try:
+        overrides = [c.model_dump() for c in req.override_creators] if req.override_creators else None
+        return run_goal_plan(
+            goal_text=req.goal_text,
+            pushback_text=req.pushback_text,
+            price_preset=req.price_preset,
+            wave2_observed_likes=req.wave2_observed_likes,
+            previous_plan=req.previous_plan,
+            override_creators=overrides,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
