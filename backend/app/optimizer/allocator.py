@@ -45,32 +45,52 @@ def _solve_milp_selection(
     n = len(eligible_indices)
     costs = np.array([float(candidates[i]["cost"]) for i in eligible_indices], dtype=float)
 
-    # Objective: maximize expected engagement weighted by trend relevance and risk penalty
+    # Objective: maximize expected engagement weighted by trend relevance, risk penalty,
+    # and a modest uncertainty-width penalty (Width_i / E[Result_i]).
+    UNCERTAINTY_PENALTY_WEIGHT = 0.06
     values = np.zeros(n, dtype=float)
     for k, orig_idx in enumerate(eligible_indices):
         c = candidates[orig_idx]
         pred = c["prediction"]
         likes = float(pred.get("predicted_likes") or 0.0)
         comments = float(pred.get("predicted_comments") or 0.0)
+        unc = pred.get("uncertainty") or {}
+        likes_lo = float(unc.get("likes_lower") or likes)
+        likes_hi = float(unc.get("likes_upper") or likes)
+        rel_width = max(0.0, likes_hi - likes_lo) / max(likes, 1.0)
+        uncertainty_mult = 1.0 / (1.0 + UNCERTAINTY_PENALTY_WEIGHT * min(rel_width, 10.0))
+
         trend_score = float(c.get("trend_relevance_score") or 0.3)
         risk = c["audit"]["risk_level"]
         risk_mult = {"low": 1.0, "moderate": 0.80, "unknown": 0.70, "elevated": 0.40}.get(risk, 0.70)
         # Weight comments higher as deeper engagement signal
         raw_eng = likes + 5.0 * comments
-        values[k] = raw_eng * (0.5 + 0.5 * trend_score) * risk_mult
+        values[k] = raw_eng * (0.5 + 0.5 * trend_score) * risk_mult * uncertainty_mult
 
     # Guard against all-zero values
     if np.all(values <= 0):
         values = np.ones(n, dtype=float)
 
+    # Filter out extremely poor-efficiency leftover creators so unused budget stays
+    # in the Wave-2 Reserve instead of buying low-value fillers.
+    efficiencies = values / np.maximum(costs, 1.0)
+    median_eff = float(np.median(efficiencies)) if len(efficiencies) > 0 else 0.0
+    min_eff_floor = median_eff * 0.45 if n >= 4 else 0.0
+
     # Enforce concentration cap when multiple creators can fit, else relax to budget
     effective_cap = budget * max_creator_share
     can_respect_cap = any(costs <= effective_cap)
     ub_vec = np.ones(n, dtype=float)
+    low_eff_set: set[int] = set()
     if can_respect_cap and n > 1:
         for k in range(n):
             if costs[k] > effective_cap:
                 ub_vec[k] = 0.0
+    if min_eff_floor > 0.0:
+        for k in range(n):
+            if ub_vec[k] > 0.0 and efficiencies[k] < min_eff_floor:
+                ub_vec[k] = 0.0
+                low_eff_set.add(k)
 
     res = milp(
         c=-values,
@@ -86,7 +106,11 @@ def _solve_milp_selection(
             if val > 0.5:
                 selected_orig.append(orig_idx)
             else:
-                if ub_vec[k] == 0.0:
+                if k in low_eff_set:
+                    rejection_reasons[orig_idx] = (
+                        "Held out for Wave-2 Reserve (risk-adjusted efficiency well below pool median)."
+                    )
+                elif ub_vec[k] == 0.0:
                     rejection_reasons[orig_idx] = (
                         f"Creator cost ({costs[k]:.2f}) exceeds {int(max_creator_share * 100)}% "
                         "concentration-risk cap."
@@ -155,6 +179,9 @@ def optimize_campaign(
         else:
             entry_base["rejection_reason"] = rejection_reasons.get(idx, "Not selected.")
             rejected_creators.append(entry_base)
+
+    # Sort selected creators by expected likes descending (strongest picks first)
+    selected_creators.sort(key=lambda c: int(c.get("predicted_likes") or 0), reverse=True)
 
     # Alternative scenario: 80% budget conservative plan
     alt_indices, _ = _solve_milp_selection(

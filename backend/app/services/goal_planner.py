@@ -127,18 +127,84 @@ def _compute_tension_badge(
     }
 
 
-def _build_what_could_prove_wrong(assessment: dict[str, Any], is_simulated_pool: bool) -> str:
+def _build_reason_picked(
+    creator: dict[str, Any],
+    assessment: dict[str, Any],
+    cost_per_like_median: float,
+) -> str:
+    """Build a concise, creator-specific reason why this creator was selected."""
     pred = assessment["prediction"]
     audit = assessment["audit"]
+    likes = max(1, int(pred.get("predicted_likes") or 0))
+    comments = int(pred.get("predicted_comments") or 0)
+    cost = float(creator.get("allocated_budget") or creator.get("cost") or 0.0)
+    cpl = cost / likes
+    risk = audit.get("risk_level", "unknown")
+    trend_score = float(assessment.get("trend_relevance_score") or 0.0)
+
+    parts: list[str] = []
+    if cpl <= cost_per_like_median * 0.85:
+        parts.append(f"strong efficiency (₹{cpl:.1f}/like)")
+    elif cpl <= cost_per_like_median * 1.15:
+        parts.append(f"balanced cost (₹{cpl:.1f}/like)")
+    else:
+        parts.append(f"high reach ({likes:,} likes)")
+
+    if comments >= max(30, likes * 0.03):
+        parts.append(f"deep comment ratio ({comments:,} est. comments)")
+    elif trend_score >= 0.60:
+        parts.append("high niche trend fit")
+    elif risk == "low":
+        parts.append("clean tier engagement")
+
+    if risk == "moderate":
+        parts.append("held with risk penalty")
+
+    return "; ".join(parts[:2]).capitalize() + "."
+
+
+def _build_what_could_prove_wrong(
+    creator: dict[str, Any],
+    assessment: dict[str, Any],
+) -> str:
+    """Return a creator-specific watchout (global disclaimers live in header/notes drawer)."""
+    pred = assessment["prediction"]
+    audit = assessment["audit"]
+    unc = pred.get("uncertainty") or {}
     notes: list[str] = []
-    if is_simulated_pool:
-        notes.append("Creator fee and follower tier are simulated from sample engagement")
-    if pred.get("input_quality") != "good":
-        notes.append("Limited historical post depth")
-    if audit.get("risk_level") in {"moderate", "unknown"}:
-        notes.append("Engagement ratio is near tier boundary")
-    notes.append("No post-age timestamp or brand-specific creative fatigue data")
-    return "; ".join(notes) + "."
+
+    likes = max(1.0, float(pred.get("predicted_likes") or 0.0))
+    lo = float(unc.get("likes_lower") or likes)
+    hi = float(unc.get("likes_upper") or likes)
+    rel_width = (hi - lo) / likes
+    if rel_width >= 2.8:
+        notes.append(f"Wide 80% CI ({rel_width:.1f}× median); actuals could swing sharply")
+
+    prior_posts = int(creator.get("prior_post_count") or 0)
+    if prior_posts > 0 and prior_posts < 10:
+        notes.append(f"Limited history ({prior_posts} prior posts)")
+
+    risk = audit.get("risk_level")
+    if risk in {"moderate", "elevated"}:
+        notes.append("Engagement ratio near/above tier baseline — verify audience")
+    elif risk == "unknown":
+        notes.append("Incomplete engagement baseline")
+
+    trend_score = float(assessment.get("trend_relevance_score") or 0.0)
+    if trend_score < 0.45:
+        notes.append("Weak campaign hashtag overlap")
+
+    comments = float(pred.get("predicted_comments") or 0.0)
+    if likes >= 500 and (comments / likes) < 0.008:
+        notes.append("Low comment-to-like ratio vs. reach")
+
+    if not notes:
+        if pred.get("input_quality") != "good":
+            notes.append("Partial input features lower forecast confidence")
+        else:
+            notes.append("Audience overlap with other picks could trim incremental reach")
+
+    return "; ".join(notes[:2]) + "."
 
 
 def _compute_counterfactual_recovery(
@@ -376,10 +442,20 @@ def run_goal_plan(
     assessments_by_id = {a["creator_id"]: a for a in plan["creator_assessments"]}
     trend_status = plan["trend_scout"]["status"]
 
-    # Enrich selected & rejected creators with Tension Badges, ranges, and "what could prove wrong"
+    # Compute median INR/predicted_like across candidate pool for relative pick reasons
+    cpls: list[float] = []
+    for c in creators:
+        cid = c["creator_id"]
+        pl = max(1.0, float(assessments_by_id[cid]["prediction"].get("predicted_likes") or 0.0))
+        cpls.append(float(c.get("cost") or 0.0) / pl)
+    cost_per_like_median = float(np.median(cpls)) if cpls else 20.0
+    creators_by_id = {c["creator_id"]: c for c in creators}
+
+    # Enrich selected & rejected creators with Tension Badges, ranges, reason_picked, and creator-specific watchouts
     for c in plan["decision"]["selected_creators"]:
         cid = c["creator_id"]
         a = assessments_by_id[cid]
+        raw_c = {**creators_by_id.get(cid, {}), **c}
         unc = a["prediction"].get("uncertainty", {})
         c["uncertainty"] = {
             "likes_lower": unc.get("likes_lower", 0),
@@ -388,15 +464,15 @@ def run_goal_plan(
             "comments_upper": unc.get("comments_upper", 0),
         }
         c["tension_badge"] = _compute_tension_badge(a, trend_status)
-        c["one_line_reason"] = (
-            f"Strong risk-adjusted reach ({c['predicted_likes']:,} exp. likes for ₹{int(c['allocated_budget']):,}) "
-            f"with {c['risk_level']} audit risk."
-        )
-        c["what_could_prove_wrong"] = _build_what_could_prove_wrong(a, is_simulated_pool)
+        reason = _build_reason_picked(raw_c, a, cost_per_like_median)
+        c["reason_picked"] = reason
+        c["one_line_reason"] = reason
+        c["what_could_prove_wrong"] = _build_what_could_prove_wrong(raw_c, a)
 
     for c in plan["decision"]["rejected_creators"]:
         cid = c["creator_id"]
         a = assessments_by_id[cid]
+        raw_c = {**creators_by_id.get(cid, {}), **c}
         unc = a["prediction"].get("uncertainty", {})
         c["uncertainty"] = {
             "likes_lower": unc.get("likes_lower", 0),
@@ -404,7 +480,7 @@ def run_goal_plan(
         }
         c["tension_badge"] = _compute_tension_badge(a, trend_status)
         c["audit_evidence"] = a["audit"].get("evidence", [])
-        c["what_could_prove_wrong"] = _build_what_could_prove_wrong(a, is_simulated_pool)
+        c["what_could_prove_wrong"] = _build_what_could_prove_wrong(raw_c, a)
 
     joint_range = _jointly_simulate_campaign_range(
         plan["decision"]["selected_creators"],

@@ -107,6 +107,20 @@ def parse_goal_prompt(
     return campaign
 
 
+def estimate_simulated_fee_inr(followers: float, avg_likes: float) -> int:
+    """Estimate a realistic simulated Indian sponsored-Reel fee in INR.
+
+    Blends a sub-linear follower-tier component with an engagement-scaled
+    component so INR per predicted like stays consistent across tiers.
+    """
+    f = max(1_000.0, float(followers))
+    l = max(50.0, float(avg_likes))
+    follower_component = 3.2 * (f ** 0.78)
+    engagement_component = 19.0 * (l ** 0.96)
+    blended = 0.55 * follower_component + 0.45 * engagement_component
+    return max(4_000, int(round(blended / 1_000.0) * 1_000))
+
+
 @lru_cache(maxsize=2)
 def _load_reels_pool_records() -> list[dict[str, Any]]:
     """Load and summarize candidate creators from reels_clean.csv (handles masked)."""
@@ -118,7 +132,8 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
     df["comments_num"] = pd.to_numeric(df["num_comments"], errors="coerce").fillna(0.0)
     df["views_num"] = pd.to_numeric(df["views"], errors="coerce").fillna(0.0)
     df = df.dropna(subset=["likes_num"])
-    df = df[df["likes_num"] >= 10].copy()
+    # Filter out tiny posts so candidate pool reflects realistic paid creators
+    df = df[df["likes_num"] >= 250].copy()
 
     # Deterministic sample of diverse creators from the real dataset
     # Sort by likes_num to pick across tiers (nano, micro, mid, macro)
@@ -127,19 +142,19 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
     if n == 0:
         return []
 
-    # Pick 9 evenly spaced quantiles from the real dataset + 1 unusual engagement profile for auditor tension demo
-    indices = sorted({int(q * (n - 1)) for q in (0.15, 0.30, 0.45, 0.58, 0.68, 0.78, 0.86, 0.92, 0.97)})
+    # Pick 9 evenly spaced quantiles from the filtered real dataset
+    indices = sorted({int(q * (n - 1)) for q in (0.08, 0.22, 0.36, 0.50, 0.62, 0.74, 0.84, 0.91, 0.96)})
     records: list[dict[str, Any]] = []
-    # Simulated follower-to-likes ratio (~2.5% to 4.5% typical engagement) since reels_clean lacks followers
-    tier_eng_rates = [0.042, 0.038, 0.034, 0.030, 0.026, 0.022, 0.019, 0.016, 0.014]
+    # Simulated follower-to-likes ratio (~1.6% to 4.2% typical engagement) since reels_clean lacks followers
+    tier_eng_rates = [0.042, 0.038, 0.034, 0.030, 0.026, 0.023, 0.020, 0.018, 0.016]
 
     for i, idx in enumerate(indices):
         row = df.iloc[idx]
-        avg_likes = max(25.0, float(row["likes_num"]))
+        avg_likes = max(250.0, float(row["likes_num"]))
         avg_comments = max(1.0, float(row["comments_num"]))
         eng_rate = tier_eng_rates[i % len(tier_eng_rates)]
         est_followers = int(round(avg_likes / eng_rate / 100.0) * 100)
-        est_followers = max(5_000, min(2_500_000, est_followers))
+        est_followers = max(1_000, min(2_500_000, est_followers))
 
         desc = str(row.get("description") or "")
         tags = str(row.get("hashtags") or "")
@@ -162,8 +177,8 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
             ]
             cat = fallback_cats[i % len(fallback_cats)]
 
-        # Simulated creator fee in INR scaled sub-linearly with followers
-        sim_cost = int(round((18_000 + 2.2 * (est_followers ** 0.72)) / 1_000.0) * 1_000)
+        # Realistic simulated creator fee in INR scaled smoothly with followers and engagement
+        sim_cost = estimate_simulated_fee_inr(est_followers, avg_likes)
 
         records.append(
             {
@@ -179,6 +194,7 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
         )
 
     # Add 1 creator with unusual engagement pattern (high likes, 0 comments) to demonstrate Campaign Auditor review framing
+    # Priced at its 24k-follower tier (normal micro-creator rate card, not inflated suspicious likes)
     records.insert(
         2,
         {
@@ -186,7 +202,7 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
             "historical_avg_likes": 14_500.0,
             "historical_avg_comments": 0.0,
             "prior_post_count": 5,
-            "cost": 65_000,
+            "cost": estimate_simulated_fee_inr(24_000, 24_000 * 0.034),
             "category": "skincare sunscreen",
             "is_verified": False,
             "source": "synthetic_audit_edge_case",
@@ -194,6 +210,7 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
     )
 
     # Add 1 creator with high trend fit + moderate unusual pattern for "Hold & Cap" tension demo
+    # Priced at its 68k-follower tier instead of hardcoded ₹140,000
     records.insert(
         4,
         {
@@ -201,10 +218,10 @@ def _load_reels_pool_records() -> list[dict[str, Any]]:
             "historical_avg_likes": 6_900.0,
             "historical_avg_comments": 12.0,
             "prior_post_count": 11,
-            "cost": 140_000,
+            "cost": estimate_simulated_fee_inr(68_000, 68_000 * 0.028),
             "category": "skincare sunscreen college",
             "is_verified": False,
-            "source": "reels_clean.csv (simulated fee)",
+            "source": "synthetic_hold_and_cap_edge_case",
         },
     )
 

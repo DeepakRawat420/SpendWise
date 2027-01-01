@@ -194,7 +194,7 @@
           <button id="btn-tm" onclick="setMode('timemachine')">Time Machine</button>
         </div>
         <div class="row">
-          <button onclick="runPushback('Cut to ₹6 lakh')">Cut to ₹6L</button>
+          <button id="cut-budget-btn" onclick="runDynamicCut()">Cut to ₹6L</button>
           <button onclick="runPushback('Why not Creator C?')">Why not Creator C?</button>
           <button onclick="toggleWave2()">Wave-2 Check</button>
         </div>
@@ -224,7 +224,7 @@
     <section id="wave2-box" class="inline-box hidden">
       <div class="row">
         <strong>Wave-2 Check:</strong>
-        <input id="wave2-likes" type="number" min="0" placeholder="Observed Wave-1 likes" style="width:170px;" />
+        <input id="wave2-likes" type="number" min="0" placeholder="Wave-1 likes" style="width:185px;" />
         <button class="primary" onclick="checkWave2()">Check</button>
         <button onclick="testWave2('low')">Below Lower</button>
         <button onclick="testWave2('mid')">Inside Range</button>
@@ -323,6 +323,38 @@
       renderAll(data);
     }
 
+    function fmtINR(val) {
+      return `₹${Math.round(Number(val || 0)).toLocaleString("en-IN")}`;
+    }
+
+    function fmtNum(val) {
+      return Math.round(Number(val || 0)).toLocaleString("en-IN");
+    }
+
+    function shortBudgetLabel(amount) {
+      if (amount >= 100000) {
+        const lakhs = amount / 100000;
+        return `₹${Number.isInteger(lakhs) ? lakhs : lakhs.toFixed(1)}L`;
+      }
+      if (amount >= 1000) {
+        return `₹${Math.round(amount / 1000)}k`;
+      }
+      return fmtINR(amount);
+    }
+
+    function computeCutBudget(currentBudget) {
+      const target = currentBudget * 0.6;
+      if (target >= 100000) return Math.max(100000, Math.round(target / 50000) * 50000);
+      if (target >= 10000) return Math.round(target / 5000) * 5000;
+      return Math.max(1000, Math.round(target / 1000) * 1000);
+    }
+
+    function runDynamicCut() {
+      const activeBudget = currentPlan ? Number(currentPlan.decision.total_budget) : 1000000;
+      const cutTo = computeCutBudget(activeBudget);
+      runPushback(`Cut to ${fmtINR(cutTo)}`);
+    }
+
     function runGoalPlan() { callPlan(null, null); }
     function runPushback(text) { callPlan(text, null); }
 
@@ -360,6 +392,7 @@
         const maxV = Math.max(hi * 1.1, 1);
         const left = Math.min(100, (lo / maxV) * 100);
         const width = Math.max(5, Math.min(100 - left, ((hi - lo) / maxV) * 100));
+        const whyPicked = c.reason_picked || c.one_line_reason || "Strong risk-adjusted reach.";
         return `
           <div class="pick-card">
             <div class="pick-top">
@@ -367,11 +400,12 @@
               <span class="pill ${c.tension_badge.tone}">${shortBadge(c.tension_badge.label)}</span>
             </div>
             <div class="pick-metrics">
-              <span>Spend: <strong>₹${c.allocated_budget.toLocaleString()}</strong></span>
-              <span>Est. Likes: <strong>${c.predicted_likes.toLocaleString()}</strong></span>
+              <span>Spend: <strong>${fmtINR(c.allocated_budget)}</strong></span>
+              <span>Est. Likes: <strong>${fmtNum(c.predicted_likes)}</strong></span>
             </div>
             <div class="range-track"><div class="range-fill" style="left:${left}%;width:${width}%;"></div></div>
-            <div class="range-labels"><span>80% CI: ${lo.toLocaleString()}</span><span>${hi.toLocaleString()}</span></div>
+            <div class="range-labels"><span>80% CI: ${fmtNum(lo)}</span><span>${fmtNum(hi)}</span></div>
+            <div class="watchout"><strong>Why picked:</strong> ${whyPicked}</div>
             <div class="watchout"><strong>Risk / Watchout:</strong> ${c.what_could_prove_wrong}</div>
           </div>
         `;
@@ -383,13 +417,17 @@
       const perf = d.expected_campaign_performance;
       const jr = perf.joint_uncertainty_range;
 
+      // Update dynamic Cut button (~60% of current active budget)
+      const cutTarget = computeCutBudget(d.total_budget);
+      document.getElementById("cut-budget-btn").textContent = `Cut to ${shortBudgetLabel(cutTarget)}`;
+
       // 4 Summary Boxes
       document.getElementById("summary-strip").classList.remove("hidden");
       document.getElementById("summary-strip").innerHTML = `
-        <div class="kpi"><div class="label">Budget</div><div class="value">₹${d.total_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Allocated</div><div class="value">₹${d.allocated_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Wave-2 Reserve</div><div class="value">₹${d.remaining_budget.toLocaleString()}</div></div>
-        <div class="kpi"><div class="label">Expected Likes</div><div class="value">${perf.expected_total_likes.toLocaleString()}</div><div class="sub">80% CI: ${jr.likes_lower.toLocaleString()} – ${jr.likes_upper.toLocaleString()}</div></div>
+        <div class="kpi"><div class="label">Budget</div><div class="value">${fmtINR(d.total_budget)}</div></div>
+        <div class="kpi"><div class="label">Allocated</div><div class="value">${fmtINR(d.allocated_budget)}</div></div>
+        <div class="kpi"><div class="label">Wave-2 Reserve</div><div class="value">${fmtINR(d.remaining_budget)}</div></div>
+        <div class="kpi"><div class="label">Expected Likes</div><div class="value">${fmtNum(perf.expected_total_likes)}</div><div class="sub">80% CI: ${fmtNum(jr.likes_lower)} – ${fmtNum(jr.likes_upper)}</div></div>
       `;
 
       // Diff Box
@@ -406,7 +444,7 @@
       // Time Machine
       const tm = data.time_machine;
       document.getElementById("tm-body").innerHTML =
-        `SpendWise: <strong>${perf.expected_total_likes.toLocaleString()}</strong> likes (${d.selected_creators.length} creators) vs. Most-Followed Baseline: <strong>${tm.expected_total_likes.toLocaleString()}</strong> likes (${tm.selected_count} creators, ${tm.flagged_or_moderate_count} flagged).`;
+        `SpendWise: <strong>${fmtNum(perf.expected_total_likes)}</strong> likes (${d.selected_creators.length} creators) vs. Most-Followed Baseline: <strong>${fmtNum(tm.expected_total_likes)}</strong> likes (${tm.selected_count} creators, ${tm.flagged_or_moderate_count} flagged).`;
 
       // Wave-2
       const w2 = data.wave2_checkin;
@@ -420,12 +458,14 @@
       // Drawers
       const cfMap = Object.fromEntries((data.counterfactuals || []).map(cf => [cf.creator_id, cf.recovery_path]));
       document.getElementById("excluded-body").innerHTML = d.rejected_creators.map(c =>
-        `<div style="margin-bottom:6px;"><strong>${c.creator_id}</strong> (₹${c.cost.toLocaleString()}): ${c.rejection_reason} <em>(${cfMap[c.creator_id] || ""})</em></div>`
+        `<div style="margin-bottom:6px;"><strong>${c.creator_id}</strong> (${fmtINR(c.cost)}): ${c.rejection_reason} <em>(${cfMap[c.creator_id] || ""})</em></div>`
       ).join("") || "None excluded.";
 
+      const globalNotes = (data.disclaimers || []).join(" ");
       document.getElementById("notes-body").innerHTML =
         `<div><strong>Trend Scout (${data.trend_scout.status}):</strong> ${data.trend_scout.evidence.join(" ")}</div>` +
-        `<div style="margin-top:6px;"><strong>Limits:</strong> ${data.trend_scout.limitations.join(" ")}</div>`;
+        `<div style="margin-top:6px;"><strong>Limits:</strong> ${data.trend_scout.limitations.join(" ")} No post-age timestamps available.</div>` +
+        (globalNotes ? `<div style="margin-top:6px;"><strong>Simulation Notes:</strong> ${globalNotes}</div>` : "");
 
       // Raw JSON
       document.getElementById("raw-json").textContent = JSON.stringify(data, null, 2);
