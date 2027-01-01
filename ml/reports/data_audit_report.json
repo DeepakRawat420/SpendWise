@@ -1,0 +1,403 @@
+{
+  "reels": {
+    "source_file": "ml/data/raw/Instagram - Reels.csv",
+    "shape": {
+      "rows": 1000,
+      "columns": 27
+    },
+    "columns": {
+      "url": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "user_posted": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 987
+      },
+      "description": {
+        "dtype": "str",
+        "null_count": 44,
+        "null_pct": 4.4,
+        "nunique": 956
+      },
+      "hashtags": {
+        "dtype": "str",
+        "null_count": 315,
+        "null_pct": 31.5,
+        "nunique": 683
+      },
+      "num_comments": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 183
+      },
+      "date_posted": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "likes": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 590
+      },
+      "views": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 901
+      },
+      "video_play_count": {
+        "dtype": "float64",
+        "null_count": 17,
+        "null_pct": 1.7,
+        "nunique": 963
+      },
+      "top_comments": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 777
+      },
+      "post_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "thumbnail": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "shortcode": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "content_id": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "product_type": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 3
+      },
+      "coauthor_producers": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 261
+      },
+      "tagged_users": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 434
+      },
+      "length": {
+        "dtype": "float64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 860
+      },
+      "video_url": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "audio_url": {
+        "dtype": "str",
+        "null_count": 57,
+        "null_pct": 5.7,
+        "nunique": 912
+      },
+      "posts_count": {
+        "dtype": "float64",
+        "null_count": 1000,
+        "null_pct": 100.0,
+        "nunique": 0
+      },
+      "followers": {
+        "dtype": "float64",
+        "null_count": 1000,
+        "null_pct": 100.0,
+        "nunique": 0
+      },
+      "following": {
+        "dtype": "float64",
+        "null_count": 1000,
+        "null_pct": 100.0,
+        "nunique": 0
+      },
+      "user_profile_url": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 175
+      },
+      "is_paid_partnership": {
+        "dtype": "bool",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 2
+      },
+      "is_verified": {
+        "dtype": "object",
+        "null_count": 1,
+        "null_pct": 0.1,
+        "nunique": 2
+      },
+      "profile_image_link": {
+        "dtype": "str",
+        "null_count": 2,
+        "null_pct": 0.2,
+        "nunique": 998
+      }
+    },
+    "duplicates": {
+      "exact_row_duplicates": 0,
+      "post_id_duplicates": 0,
+      "shortcode_duplicates": 0,
+      "url_duplicates": 0
+    },
+    "creator_stats": {
+      "unique_creators": 987,
+      "creators_with_1_post": 976,
+      "creators_with_ge_2_posts": 11,
+      "creators_with_ge_5_posts": 0,
+      "max_posts_single_creator": 4
+    },
+    "timestamp_info": {
+      "min_utc": "2016-12-26 00:16:49+00:00",
+      "max_utc": "2025-12-04 02:01:39+00:00",
+      "has_collection_timestamp": false
+    },
+    "views_vs_video_play_count": {
+      "both_present": 983,
+      "plays_ge_views_count": 983,
+      "pearson_corr": 0.959013347984043
+    },
+    "numeric_stats": {
+      "views": {
+        "valid_count": 1000,
+        "missing_or_non_numeric": 0,
+        "zero_count": 7,
+        "negative_count": 0,
+        "min": 0.0,
+        "p05": 19.950000000000003,
+        "p25": 424.25,
+        "median": 2236.0,
+        "mean": 67444.564,
+        "p75": 14244.75,
+        "p95": 239339.59999999995,
+        "p99": 1490975.3099999982,
+        "max": 6359163.0
+      },
+      "video_play_count": {
+        "valid_count": 983,
+        "missing_or_non_numeric": 17,
+        "zero_count": 0,
+        "negative_count": 0,
+        "min": 4.0,
+        "p05": 451.6,
+        "p25": 2653.0,
+        "median": 9604.0,
+        "mean": 173287.81485249236,
+        "p75": 52169.5,
+        "p95": 698720.0999999999,
+        "p99": 3689976.9599999874,
+        "max": 11125800.0
+      },
+      "likes": {
+        "valid_count": 1000,
+        "missing_or_non_numeric": 0,
+        "zero_count": 5,
+        "negative_count": 60,
+        "min": -1.0,
+        "p05": -1.0,
+        "p25": 20.75,
+        "median": 166.0,
+        "mean": 7214.42,
+        "p75": 1090.0,
+        "p95": 19006.949999999997,
+        "p99": 268550.91,
+        "max": 582506.0
+      },
+      "num_comments": {
+        "valid_count": 1000,
+        "missing_or_non_numeric": 0,
+        "zero_count": 218,
+        "negative_count": 0,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 1.0,
+        "median": 7.0,
+        "mean": 69.868,
+        "p75": 28.0,
+        "p95": 226.39999999999964,
+        "p99": 1120.4099999999996,
+        "max": 8677.0
+      },
+      "followers": {
+        "valid_count": 0
+      },
+      "following": {
+        "valid_count": 0
+      },
+      "posts_count": {
+        "valid_count": 0
+      },
+      "length": {
+        "valid_count": 1000,
+        "missing_or_non_numeric": 0,
+        "zero_count": 0,
+        "negative_count": 0,
+        "min": 1.9,
+        "p05": 7.19665,
+        "p25": 15.23,
+        "median": 30.766,
+        "mean": 69.27624100000001,
+        "p75": 59.05,
+        "p95": 139.80634999999992,
+        "p99": 406.72438999999974,
+        "max": 8644.07
+      }
+    },
+    "limitations": [
+      "followers, following, posts_count are 100% null.",
+      "98.9% of creators have only 1 post; cannot compute reliable per-creator history.",
+      "likes contains 60 values equal to -1.0 (hidden likes).",
+      "No scrape/collection timestamp; post age at capture time is unknown."
+    ]
+  },
+  "zenodo": {
+    "source_files": [
+      "ml/data/raw/sponsored_posts.csv",
+      "ml/data/raw/unsponsored_posts.csv"
+    ],
+    "shape": {
+      "rows": 58204,
+      "sponsored_rows": 29425,
+      "unsponsored_rows": 28779,
+      "columns": 6
+    },
+    "columns": {
+      "user_id": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 40170
+      },
+      "user_followers": {
+        "dtype": "float64",
+        "null_count": 364,
+        "null_pct": 0.63,
+        "nunique": 12082
+      },
+      "likes": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 2579
+      },
+      "comments": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 530
+      },
+      "id": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 58204
+      },
+      "is_sponsored": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 2
+      }
+    },
+    "duplicates": {
+      "exact_row_duplicates": 0,
+      "id_duplicates": 0
+    },
+    "creator_stats": {
+      "unique_creators": 40170,
+      "creators_with_1_post": 34026,
+      "creators_with_ge_2_posts": 6144,
+      "creators_with_ge_5_posts": 1078,
+      "creators_with_ge_10_posts": 330,
+      "max_posts_single_creator": 317
+    },
+    "numeric_stats": {
+      "user_followers": {
+        "valid_count": 57840,
+        "missing_or_non_numeric": 364,
+        "zero_count": 357,
+        "negative_count": 0,
+        "min": 0.0,
+        "p05": 30.0,
+        "p25": 240.0,
+        "median": 1005.0,
+        "mean": 28170.484439834025,
+        "p75": 4381.75,
+        "p95": 59870.19999999972,
+        "p99": 259155.0,
+        "max": 22461425.0
+      },
+      "likes": {
+        "valid_count": 58204,
+        "missing_or_non_numeric": 0,
+        "zero_count": 3029,
+        "negative_count": 0,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 6.0,
+        "median": 23.0,
+        "mean": 299.09014844340595,
+        "p75": 98.0,
+        "p95": 751.0,
+        "p99": 3512.7600000000093,
+        "max": 1448420.0
+      },
+      "comments": {
+        "valid_count": 58204,
+        "missing_or_non_numeric": 0,
+        "zero_count": 26594,
+        "negative_count": 0,
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 1.0,
+        "mean": 16.43301147687444,
+        "p75": 6.0,
+        "p95": 59.0,
+        "p99": 189.0,
+        "max": 36817.0
+      }
+    },
+    "limitations": [
+      "No views or video_play_count column.",
+      "No explicit date_posted column; media id serves as monotonic chronological proxy.",
+      "No caption, hashtag, or content category columns.",
+      "364 rows have null user_followers and 357 rows have 0 user_followers."
+    ]
+  }
+}

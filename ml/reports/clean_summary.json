@@ -1,0 +1,32 @@
+{
+  "zenodo": {
+    "output_path": "ml/data/processed/zenodo_clean.csv",
+    "initial_rows": 58204,
+    "null_followers_dropped": 364,
+    "final_rows": 57840,
+    "split_counts": {
+      "train": 40488,
+      "val": 8676,
+      "test": 8676
+    },
+    "sponsored_counts": {
+      "1": 29329,
+      "0": 28511
+    }
+  },
+  "reels": {
+    "output_path": "ml/data/processed/reels_clean.csv",
+    "initial_rows": 1000,
+    "final_rows": 1000,
+    "hidden_likes_converted_to_nan": 60,
+    "split_counts": {
+      "train": 700,
+      "val": 150,
+      "test": 150
+    },
+    "date_range": {
+      "min": "2016-12-26 00:16:49+00:00",
+      "max": "2025-12-04 02:01:39+00:00"
+    }
+  }
+}
