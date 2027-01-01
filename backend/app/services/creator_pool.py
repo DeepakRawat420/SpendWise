@@ -110,15 +110,16 @@ def parse_goal_prompt(
 def estimate_simulated_fee_inr(followers: float, avg_likes: float) -> int:
     """Estimate a realistic simulated Indian sponsored-Reel fee in INR.
 
-    Blends a sub-linear follower-tier component with an engagement-scaled
-    component so INR per predicted like stays consistent across tiers.
+    Prices primarily on follower-tier rate cards (sub-linear) with a modest
+    engagement premium — matching how creators actually quote fees so rising
+    high-engagement creators naturally offer better INR/like than bloated tiers.
     """
     f = max(1_000.0, float(followers))
     l = max(50.0, float(avg_likes))
-    follower_component = 3.2 * (f ** 0.78)
-    engagement_component = 19.0 * (l ** 0.96)
-    blended = 0.55 * follower_component + 0.45 * engagement_component
-    return max(4_000, int(round(blended / 1_000.0) * 1_000))
+    follower_rate_card = 1.65 * (f ** 0.84)
+    engagement_premium = 4.2 * (l ** 0.90)
+    blended = 0.82 * follower_rate_card + 0.18 * engagement_premium
+    return max(3_000, int(round(blended / 1_000.0) * 1_000))
 
 
 @lru_cache(maxsize=2)
@@ -242,10 +243,18 @@ def _select_from_simulated_catalog(campaign: dict[str, Any] | None, limit: int =
     if df.empty:
         return []
 
+    work = df.copy()
+    work["likes_num"] = pd.to_numeric(work["historical_avg_likes"], errors="coerce")
+    work["followers_num"] = pd.to_numeric(work["followers"], errors="coerce")
+    work = work.dropna(subset=["likes_num", "followers_num"])
+    # Exclude tiny accounts (<250 avg likes) from brand campaigns
+    work = work[work["likes_num"] >= 250].copy()
+    if work.empty:
+        return []
+
     cat_text = str((campaign or {}).get("category") or "").lower()
     keywords = {w for w in re.findall(r"[a-z]+", cat_text) if len(w) >= 3}
 
-    work = df.copy()
     if keywords:
         work["cat_match"] = work["category"].astype(str).str.lower().apply(
             lambda c: any(k in c for k in keywords)
@@ -258,25 +267,31 @@ def _select_from_simulated_catalog(campaign: dict[str, Any] | None, limit: int =
         matched = work
 
     # Deterministic balanced pick across followers (Nano, Micro, Macro)
-    matched = matched.sort_values(["followers", "creator_id"]).reset_index(drop=True)
+    matched = matched.sort_values(["followers_num", "creator_id"]).reset_index(drop=True)
     n = len(matched)
     step_indices = sorted({int(i * (n - 1) / max(limit - 1, 1)) for i in range(limit)})
     picked = matched.iloc[step_indices]
 
     records: list[dict[str, Any]] = []
     for _, row in picked.iterrows():
+        followers = int(row["followers_num"])
+        avg_likes = float(row["likes_num"])
+        # Cap likes used for rate-card pricing at 6% of followers so anomaly rows keep realistic tier fees
+        rate_card_likes = min(avg_likes, max(250.0, followers * 0.06))
+        sim_cost = estimate_simulated_fee_inr(followers, rate_card_likes)
+
         records.append(
             {
-                "followers": int(row["followers"]),
-                "historical_avg_likes": float(row["historical_avg_likes"]),
+                "followers": followers,
+                "historical_avg_likes": avg_likes,
                 "historical_avg_comments": float(row["historical_avg_comments"]),
                 "prior_post_count": int(row["prior_post_count"]),
-                "cost": int(row["cost_inr"]),
+                "cost": sim_cost,
                 "category": f"{row['category']} {row['location']}".strip(),
                 "is_verified": bool(row["is_verified"]),
                 "length_sec": float(row["avg_reel_length_sec"]),
                 "hashtag_count": int(row["avg_hashtag_count"]),
-                "source": "simulated_indian_creators.csv (simulated_catalog)",
+                "source": "simulated_indian_creators.csv (simulated_catalog, repriced)",
             }
         )
     return records
@@ -290,7 +305,7 @@ def get_server_creator_pool(
     preset = PRICE_PRESETS.get(price_preset, PRICE_PRESETS["standard"])
     mult = float(preset["multiplier"])
 
-    base_records = _select_from_simulated_catalog(campaign, limit=15)
+    base_records = _select_from_simulated_catalog(campaign, limit=30)
     if not base_records:
         base_records = _load_reels_pool_records()
     if not base_records:

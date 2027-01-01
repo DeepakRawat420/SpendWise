@@ -195,7 +195,7 @@
         </div>
         <div class="row">
           <button id="cut-budget-btn" onclick="runDynamicCut()">Cut to ₹6L</button>
-          <button onclick="runPushback('Why not Creator C?')">Why not Creator C?</button>
+          <button id="why-not-btn" onclick="runWhyNotExcluded()">Why not excluded?</button>
           <button onclick="toggleWave2()">Wave-2 Check</button>
         </div>
       </div>
@@ -355,6 +355,12 @@
       runPushback(`Cut to ${fmtINR(cutTo)}`);
     }
 
+    function runWhyNotExcluded() {
+      const rej = currentPlan?.decision?.rejected_creators || [];
+      const target = rej.length ? rej[0].creator_id : "Creator A";
+      runPushback(`Why not ${target}?`);
+    }
+
     function runGoalPlan() { callPlan(null, null); }
     function runPushback(text) { callPlan(text, null); }
 
@@ -421,12 +427,24 @@
       const cutTarget = computeCutBudget(d.total_budget);
       document.getElementById("cut-budget-btn").textContent = `Cut to ${shortBudgetLabel(cutTarget)}`;
 
+      // Update dynamic 'Why not' button to target the first excluded creator
+      const whyNotBtn = document.getElementById("why-not-btn");
+      if (d.rejected_creators && d.rejected_creators.length) {
+        whyNotBtn.textContent = `Why not ${d.rejected_creators[0].creator_id}?`;
+        whyNotBtn.disabled = false;
+      } else {
+        whyNotBtn.textContent = "No excluded picks";
+        whyNotBtn.disabled = true;
+      }
+
       // 4 Summary Boxes
+      const reservePct = d.total_budget > 0 ? Math.round((d.remaining_budget / d.total_budget) * 100) : 0;
+      const excludedCount = (d.rejected_creators || []).length;
       document.getElementById("summary-strip").classList.remove("hidden");
       document.getElementById("summary-strip").innerHTML = `
         <div class="kpi"><div class="label">Budget</div><div class="value">${fmtINR(d.total_budget)}</div></div>
         <div class="kpi"><div class="label">Allocated</div><div class="value">${fmtINR(d.allocated_budget)}</div></div>
-        <div class="kpi"><div class="label">Wave-2 Reserve</div><div class="value">${fmtINR(d.remaining_budget)}</div></div>
+        <div class="kpi"><div class="label">Wave-2 Reserve</div><div class="value">${fmtINR(d.remaining_budget)}</div><div class="sub">${reservePct}% · ${excludedCount} excluded</div></div>
         <div class="kpi"><div class="label">Expected Likes</div><div class="value">${fmtNum(perf.expected_total_likes)}</div><div class="sub">80% CI: ${fmtNum(jr.likes_lower)} – ${fmtNum(jr.likes_upper)}</div></div>
       `;
 

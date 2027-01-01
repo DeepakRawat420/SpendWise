@@ -147,8 +147,10 @@ def _build_reason_picked(
         parts.append(f"strong efficiency (₹{cpl:.1f}/like)")
     elif cpl <= cost_per_like_median * 1.15:
         parts.append(f"balanced cost (₹{cpl:.1f}/like)")
+    elif likes >= 1_500:
+        parts.append(f"scale reach ({likes:,} likes, ₹{cpl:.1f}/like)")
     else:
-        parts.append(f"high reach ({likes:,} likes)")
+        parts.append(f"low-cost micro slot (₹{cpl:.1f}/like)")
 
     if comments >= max(30, likes * 0.03):
         parts.append(f"deep comment ratio ({comments:,} est. comments)")
@@ -198,11 +200,19 @@ def _build_what_could_prove_wrong(
     if likes >= 500 and (comments / likes) < 0.008:
         notes.append("Low comment-to-like ratio vs. reach")
 
+    followers = float(creator.get("followers") or 0.0)
+    eng_rate = (likes + comments) / max(followers, 1.0)
     if not notes:
         if pred.get("input_quality") != "good":
             notes.append("Partial input features lower forecast confidence")
+        elif followers >= 200_000:
+            notes.append(f"Macro tier ({int(followers/1000)}k followers) risks lower conversion intent")
+        elif eng_rate < 0.015:
+            notes.append(f"Softer engagement rate ({eng_rate*100:.1f}%) — creative hook matters")
+        elif prior_posts >= 50:
+            notes.append(f"Mature feed ({prior_posts} posts) may face ad fatigue on repeat topics")
         else:
-            notes.append("Audience overlap with other picks could trim incremental reach")
+            notes.append(f"80% CI spans {int(lo):,}–{int(hi):,} likes; verify format fit")
 
     return "; ".join(notes[:2]) + "."
 
