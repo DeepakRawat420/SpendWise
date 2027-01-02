@@ -1,0 +1,93 @@
+{
+  "status": "completed",
+  "llm_provider": "gemini:gemini-3.5-flash-lite",
+  "prompts_file": "ml\\reports\\llm_baseline_prompts.jsonl",
+  "slice_file": "ml\\reports\\llm_baseline_eval_slice.csv",
+  "note": "Strictly anonymised held-out test posts (zero creator names, handles, titles, or descriptions). No LLM baseline numbers are fabricated when an API key is absent.",
+  "platforms": {
+    "instagram_likes": {
+      "n_posts": 60,
+      "influencer_intel_v4": {
+        "log_mae": 0.6872,
+        "log_rmse": 0.9268,
+        "log_r2": 0.8605,
+        "spearman_r": 0.929,
+        "mae": 18736.74,
+        "rmse": 63941.74,
+        "median_ae": 864.11,
+        "wmape": 0.3798,
+        "interval_80_coverage": 0.7667,
+        "mean_interval_width_log": 2.1977,
+        "median_interval_width_log": 2.1481,
+        "winkler_score_80": 3.2135
+      },
+      "recent_median_baseline": {
+        "log_mae": 0.6682,
+        "log_rmse": 0.9144,
+        "log_r2": 0.8642,
+        "spearman_r": 0.9259,
+        "mae": 27662.38,
+        "rmse": 100050.46,
+        "median_ae": 975.65,
+        "wmape": 0.5608
+      },
+      "llm_guess_baseline": {
+        "n_answered": 58,
+        "log_mae": 0.6857,
+        "log_rmse": 0.9284,
+        "log_r2": 0.8592,
+        "spearman_r": 0.921,
+        "mae": 28235.59,
+        "rmse": 105192.57,
+        "median_ae": 886.5,
+        "wmape": 0.5719,
+        "interval_80_coverage": 0.4483,
+        "mean_interval_width_log": 0.9774,
+        "median_interval_width_log": 0.8891,
+        "winkler_score_80": 4.2571
+      }
+    },
+    "youtube_india_views": {
+      "n_posts": 60,
+      "influencer_intel_v4": {
+        "log_mae": 0.4798,
+        "log_rmse": 0.6892,
+        "log_r2": 0.7088,
+        "spearman_r": 0.7778,
+        "mae": 269744.4,
+        "rmse": 798484.1,
+        "median_ae": 73721.58,
+        "wmape": 0.461,
+        "interval_80_coverage": 0.75,
+        "mean_interval_width_log": 1.2462,
+        "median_interval_width_log": 1.1736,
+        "winkler_score_80": 2.1665
+      },
+      "recent_median_baseline": {
+        "log_mae": 0.5267,
+        "log_rmse": 0.7814,
+        "log_r2": 0.6256,
+        "spearman_r": 0.7199,
+        "mae": 326743.03,
+        "rmse": 862360.29,
+        "median_ae": 68856.22,
+        "wmape": 0.5585
+      },
+      "llm_guess_baseline": {
+        "n_answered": 59,
+        "log_mae": 0.6105,
+        "log_rmse": 0.7617,
+        "log_r2": 0.6501,
+        "spearman_r": 0.7532,
+        "mae": 351704.12,
+        "rmse": 942520.01,
+        "median_ae": 62440.0,
+        "wmape": 0.5952,
+        "interval_80_coverage": 0.6949,
+        "mean_interval_width_log": 1.5265,
+        "median_interval_width_log": 1.4663,
+        "winkler_score_80": 2.8052
+      }
+    }
+  }
+}
