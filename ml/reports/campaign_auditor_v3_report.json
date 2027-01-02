@@ -1,0 +1,210 @@
+{
+  "auditor_version": "campaign-auditor-v3",
+  "trained_at_utc": "2027-01-02T05:50:33.557598+00:00",
+  "datasets": {
+    "automated_v1": "fcakyon/instafake-dataset automated-v1.0 (arXiv:1910.03090, 1,400 IG accounts)",
+    "fake_v1": "fcakyon/instafake-dataset fake-v1.0 (arXiv:1910.03090, 1,194 IG accounts)",
+    "zenodo_5082114": "Zenodo 5082114 (CC-BY-4.0, 57,840 IG posts)"
+  },
+  "tasks": {
+    "automated_full_history": {
+      "n_total": 1400,
+      "n_positive": 700,
+      "n_negative": 700,
+      "n_train": 1120,
+      "n_test": 280,
+      "catboost_5fold_cv_auc": "0.9919 +/- 0.0043",
+      "unsupervised_isoforest_test_auc": 0.8607,
+      "test_raw_ensemble": {
+        "roc_auc": 0.9915,
+        "pr_auc": 0.9883,
+        "f1": 0.9673,
+        "precision": 0.9852,
+        "recall": 0.95,
+        "false_positive_rate_organic": 0.0143,
+        "brier_score": 0.0295,
+        "precision_at_top_10pct": 1.0,
+        "precision_at_top_20pct": 0.9821
+      },
+      "test_calibrated_ensemble": {
+        "roc_auc": 0.9913,
+        "pr_auc": 0.9869,
+        "f1": 0.9673,
+        "precision": 0.9852,
+        "recall": 0.95,
+        "false_positive_rate_organic": 0.0143,
+        "brier_score": 0.0295,
+        "precision_at_top_10pct": 1.0,
+        "precision_at_top_20pct": 0.9821
+      },
+      "test_scale_invariant_ablation": {
+        "dropped_cols": [
+          "log_followers",
+          "log_following",
+          "log_media_count"
+        ],
+        "roc_auc": 0.9891,
+        "pr_auc": 0.9853,
+        "f1": 0.9673,
+        "precision": 0.9852,
+        "recall": 0.95,
+        "false_positive_rate_organic": 0.0143,
+        "brier_score": 0.0292,
+        "precision_at_top_10pct": 1.0,
+        "precision_at_top_20pct": 0.9821
+      },
+      "selected_model": "calibrated_soft_voting_ensemble",
+      "top_features": [
+        {
+          "feature": "log_followers",
+          "importance": 0.1593
+        },
+        {
+          "feature": "log_following",
+          "importance": 0.082
+        },
+        {
+          "feature": "bio_len",
+          "importance": 0.0754
+        },
+        {
+          "feature": "log_upload_gap_med_hrs",
+          "importance": 0.0622
+        },
+        {
+          "feature": "follower_to_following",
+          "importance": 0.0563
+        },
+        {
+          "feature": "burst_upload_rate_24h",
+          "importance": 0.056
+        },
+        {
+          "feature": "log_tags_count",
+          "importance": 0.0481
+        },
+        {
+          "feature": "posts_per_log_follower",
+          "importance": 0.048
+        },
+        {
+          "feature": "location_rate",
+          "importance": 0.0401
+        },
+        {
+          "feature": "eng_rate_med",
+          "importance": 0.0307
+        }
+      ]
+    },
+    "fake_profile": {
+      "n_total": 1194,
+      "n_positive": 200,
+      "n_negative": 994,
+      "n_train": 955,
+      "n_test": 239,
+      "catboost_5fold_cv_auc": "0.9900 +/- 0.0064",
+      "unsupervised_isoforest_test_auc": 0.9431,
+      "test_raw_ensemble": {
+        "roc_auc": 0.9943,
+        "pr_auc": 0.9759,
+        "f1": 0.8919,
+        "precision": 0.9706,
+        "recall": 0.825,
+        "false_positive_rate_organic": 0.005,
+        "brier_score": 0.0225,
+        "precision_at_top_10pct": 1.0,
+        "precision_at_top_20pct": 0.8085
+      },
+      "test_calibrated_ensemble": {
+        "roc_auc": 0.995,
+        "pr_auc": 0.9779,
+        "f1": 0.8919,
+        "precision": 0.9706,
+        "recall": 0.825,
+        "false_positive_rate_organic": 0.005,
+        "brier_score": 0.024,
+        "precision_at_top_10pct": 1.0,
+        "precision_at_top_20pct": 0.8085
+      },
+      "test_scale_invariant_ablation": {
+        "dropped_cols": [
+          "follower_diff_norm",
+          "log_followers",
+          "log_following",
+          "log_media_count"
+        ],
+        "roc_auc": 0.9966,
+        "pr_auc": 0.9855,
+        "f1": 0.9211,
+        "precision": 0.9722,
+        "recall": 0.875,
+        "false_positive_rate_organic": 0.005,
+        "brier_score": 0.0199,
+        "precision_at_top_10pct": 1.0,
+        "precision_at_top_20pct": 0.8298
+      },
+      "selected_model": "soft_voting_ensemble",
+      "top_features": [
+        {
+          "feature": "follower_to_following",
+          "importance": 0.16
+        },
+        {
+          "feature": "log_followers",
+          "importance": 0.1162
+        },
+        {
+          "feature": "posts_per_log_follower",
+          "importance": 0.1151
+        },
+        {
+          "feature": "log_following",
+          "importance": 0.1033
+        },
+        {
+          "feature": "follower_diff_norm",
+          "importance": 0.0835
+        },
+        {
+          "feature": "username_len",
+          "importance": 0.0808
+        },
+        {
+          "feature": "following_to_follower",
+          "importance": 0.0717
+        },
+        {
+          "feature": "log_media_count",
+          "importance": 0.0587
+        },
+        {
+          "feature": "is_private",
+          "importance": 0.0586
+        },
+        {
+          "feature": "has_profile_pic",
+          "importance": 0.0488
+        }
+      ]
+    },
+    "summary_outlier_ensemble": {
+      "n_baseline_posts": 57483,
+      "tiers": {
+        "macro_100k_1m": 1730,
+        "mega_1m_plus": 144,
+        "micro_10k_100k": 8288,
+        "nano_1k_10k": 18815,
+        "nano_under_1k": 28506
+      },
+      "synthetic_injection_eval": {
+        "n_normal": 1500,
+        "n_injected_inflated_zero_comments": 200,
+        "n_injected_comment_pod": 200,
+        "isoforest_roc_auc": 0.9317,
+        "isoforest_pr_auc": 0.8397
+      }
+    }
+  },
+  "ethics_note": "Outputs indicate statistical unusualness for human verification checks \u2014 never proof or accusation of fraud. Scale-invariant behavioral ensemble available alongside full ensemble so small genuine creators are not unfairly penalized."
+}
