@@ -55,30 +55,45 @@ def _jointly_simulate_campaign_range(
 
     # Small shared market factor (rho ~ 0.20) + independent creator-level log-normal noise
     market_shock = rng.normal(0.0, 1.0, size=n_sims)
+    yt_views_samples = np.zeros(n_sims, dtype=float)
+    has_yt_views = False
 
     for c in selected_creators:
         cid = c["creator_id"]
         pred = assessments_by_id[cid]["prediction"]
         unc = pred.get("uncertainty", {})
+        plat = str(c.get("platform") or pred.get("platform_routed") or "instagram").lower()
 
-        med_l = max(1.0, float(pred.get("predicted_likes") or 1.0))
-        lo_l = max(1.0, float(unc.get("likes_lower") or med_l * 0.5))
-        hi_l = max(med_l, float(unc.get("likes_upper") or med_l * 1.5))
-        naive_lo += int(lo_l)
-        naive_hi += int(hi_l)
+        if pred.get("predicted_likes") is not None:
+            med_l = max(1.0, float(pred.get("predicted_likes") or 1.0))
+            lo_l = max(1.0, float(unc.get("likes_lower") or med_l * 0.5))
+            hi_l = max(med_l, float(unc.get("likes_upper") or med_l * 1.5))
+            naive_lo += int(lo_l)
+            naive_hi += int(hi_l)
 
-        sigma_l = max(0.05, (np.log(hi_l) - np.log(lo_l)) / (2.0 * z_80))
-        idio_l = rng.normal(0.0, 1.0, size=n_sims)
-        z_l = np.sqrt(0.20) * market_shock + np.sqrt(0.80) * idio_l
-        likes_samples += np.expm1(np.log1p(med_l) + sigma_l * z_l)
+            sigma_l = max(0.05, (np.log(hi_l) - np.log(lo_l)) / (2.0 * z_80))
+            idio_l = rng.normal(0.0, 1.0, size=n_sims)
+            z_l = np.sqrt(0.20) * market_shock + np.sqrt(0.80) * idio_l
+            likes_samples += np.expm1(np.log1p(med_l) + sigma_l * z_l)
 
-        med_c = max(0.0, float(pred.get("predicted_comments") or 0.0))
-        lo_c = max(0.0, float(unc.get("comments_lower") or med_c * 0.5))
-        hi_c = max(med_c, float(unc.get("comments_upper") or max(1.0, med_c * 1.5)))
-        sigma_c = max(0.05, (np.log1p(hi_c) - np.log1p(lo_c)) / (2.0 * z_80))
-        idio_c = rng.normal(0.0, 1.0, size=n_sims)
-        z_c = np.sqrt(0.20) * market_shock + np.sqrt(0.80) * idio_c
-        comm_samples += np.maximum(0.0, np.expm1(np.log1p(med_c) + sigma_c * z_c))
+        if pred.get("predicted_comments") is not None:
+            med_c = max(0.0, float(pred.get("predicted_comments") or 0.0))
+            lo_c = max(0.0, float(unc.get("comments_lower") or med_c * 0.5))
+            hi_c = max(med_c, float(unc.get("comments_upper") or max(1.0, med_c * 1.5)))
+            sigma_c = max(0.05, (np.log1p(hi_c) - np.log1p(lo_c)) / (2.0 * z_80))
+            idio_c = rng.normal(0.0, 1.0, size=n_sims)
+            z_c = np.sqrt(0.20) * market_shock + np.sqrt(0.80) * idio_c
+            comm_samples += np.maximum(0.0, np.expm1(np.log1p(med_c) + sigma_c * z_c))
+
+        if plat == "youtube_india" and pred.get("predicted_views") is not None:
+            has_yt_views = True
+            med_v = max(1.0, float(pred.get("predicted_views") or 1.0))
+            lo_v = max(1.0, float(unc.get("views_lower") or med_v * 0.5))
+            hi_v = max(med_v, float(unc.get("views_upper") or med_v * 1.5))
+            sigma_v = max(0.05, (np.log(hi_v) - np.log(lo_v)) / (2.0 * z_80))
+            idio_v = rng.normal(0.0, 1.0, size=n_sims)
+            z_v = np.sqrt(0.20) * market_shock + np.sqrt(0.80) * idio_v
+            yt_views_samples += np.expm1(np.log1p(med_v) + sigma_v * z_v)
 
     return {
         "jointly_simulated": True,
@@ -86,6 +101,8 @@ def _jointly_simulate_campaign_range(
         "likes_upper": int(round(float(np.percentile(likes_samples, 90)))),
         "comments_lower": int(round(float(np.percentile(comm_samples, 10)))),
         "comments_upper": int(round(float(np.percentile(comm_samples, 90)))),
+        "youtube_views_lower": int(round(float(np.percentile(yt_views_samples, 10)))) if has_yt_views else 0,
+        "youtube_views_upper": int(round(float(np.percentile(yt_views_samples, 90)))) if has_yt_views else 0,
         "naive_sum_likes_lower": naive_lo,
         "naive_sum_likes_upper": naive_hi,
     }
@@ -443,6 +460,7 @@ def run_goal_plan(
     wave2_observed_likes: float | None = None,
     previous_plan: dict[str, Any] | None = None,
     override_creators: list[dict[str, Any]] | None = None,
+    model_version: str | None = None,
 ) -> dict[str, Any]:
     """Run goal-first campaign planning with honest ranges, tension badges, and counterfactuals."""
     base_campaign = previous_plan.get("campaign") if previous_plan else None
@@ -459,7 +477,10 @@ def run_goal_plan(
 
     # Apply natural-language pushback constraints deterministically BEFORE running MILP
     if constraints.get("micro_only"):
-        filtered = [c for c in creators if float(c.get("followers") or 0.0) <= 100_000.0]
+        filtered = [
+            c for c in creators
+            if c.get("followers") is not None and float(c["followers"]) <= 100_000.0
+        ]
         if filtered:
             creators = filtered
 
@@ -469,7 +490,7 @@ def run_goal_plan(
         # Allocate at most (1 - reserve_floor) of budget in Wave-1 while reporting original total budget
         run_campaign["budget"] = max(10_000.0, float(campaign["budget"]) * (1.0 - reserve_floor))
 
-    plan = run_campaign_plan(run_campaign, creators)
+    plan = run_campaign_plan(run_campaign, creators, model_version=model_version)
     if reserve_floor > 0.0:
         orig_budget = float(campaign["budget"])
         plan["campaign"] = campaign
@@ -485,7 +506,7 @@ def run_goal_plan(
                 safe_creators.append(c)
         if safe_creators:
             creators = safe_creators
-            plan = run_campaign_plan(run_campaign, creators)
+            plan = run_campaign_plan(run_campaign, creators, model_version=model_version)
             if reserve_floor > 0.0:
                 orig_budget = float(campaign["budget"])
                 plan["campaign"] = campaign
@@ -498,6 +519,8 @@ def run_goal_plan(
     cpls: list[float] = []
     for c in creators:
         cid = c["creator_id"]
+        if cid not in assessments_by_id:
+            continue
         pl = max(1.0, float(assessments_by_id[cid]["prediction"].get("predicted_likes") or 0.0))
         cpls.append(float(c.get("cost") or 0.0) / pl)
     cost_per_like_median = float(np.median(cpls)) if cpls else 20.0
@@ -549,7 +572,7 @@ def run_goal_plan(
     )
 
     time_machine = _compute_time_machine_baseline(
-        creators,
+        [c for c in creators if c["creator_id"] in assessments_by_id],
         assessments_by_id,
         budget=float(campaign["budget"]),
     )
@@ -571,6 +594,8 @@ def run_goal_plan(
         constraints=constraints,
         diff_summary=diff_summary,
         llm_meta=llm_meta,
+        provenance_summary=plan.get("provenance_summary"),
+        platform_coverage=plan.get("platform_coverage"),
     )
 
     return {

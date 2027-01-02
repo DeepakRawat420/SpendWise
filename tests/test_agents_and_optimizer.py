@@ -34,7 +34,9 @@ def test_campaign_auditor_flags_extreme_and_accepts_normal() -> None:
     assert len(unusual["evidence"]) >= 2
 
 
-def test_trend_scout_handles_sparse_campaign_keywords() -> None:
+def test_trend_scout_handles_sparse_campaign_keywords(tmp_path) -> None:
+    import joblib
+
     report = analyze_trends(
         {
             "category": "skincare",
@@ -44,12 +46,24 @@ def test_trend_scout_handles_sparse_campaign_keywords() -> None:
         }
     )
     assert report["trend_scout_version"] == "trend-scout-v3"
+    assert report["horizon_weeks"] == 1
     assert report["status"] == "ok"
     assert report["muted"] is False
+    assert report["overall_signal"] in {"Rising", "Declining", "Stable", "Emerging"}
     assert isinstance(report["relevant_topics"], list) and len(report["relevant_topics"]) >= 1
-    assert report["relevant_topics"][0]["momentum_status"] == "ml_forecast_4w_cqr80"
-    assert report["relevant_topics"][0]["forecast_1w_pct"] is not None
-    assert report["relevant_topics"][0]["forecast_8w_pct"] is not None
+    top = report["relevant_topics"][0]
+    assert top["momentum_status"] == "near_term_1w_signal"
+    assert top["forecast_1w_pct"] is not None
+    assert top["signal"] in {"Rising", "Declining", "Stable", "Emerging"}
+    assert top["market"] and top["observed_movement"] and top["supporting_evidence"]
+    # 4-week and 8-week horizons (and 4w interval) must NOT appear in active workflow output
+    assert "forecast_lift_4w_pct" not in top
+    assert "forecast_8w_pct" not in top
+    assert "interval_80_pct" not in top
+    assert "avg_forecast_lift_4w_pct" not in report
+    ev_lower = " ".join(report["evidence"]).lower()
+    assert "4-week" not in ev_lower and "four weeks" not in ev_lower
+    assert "8-week" not in ev_lower and "eight-week" not in ev_lower
     assert isinstance(report["top_hashtags"], list)
     assert len(report["limitations"]) > 0
 
@@ -63,7 +77,40 @@ def test_trend_scout_handles_sparse_campaign_keywords() -> None:
         }
     )
     assert muted_report["muted"] is True
+    assert muted_report["overall_signal"] == "Unavailable"
     assert muted_report["relevant_topics"] == []
+
+    # Verify NO silent substitution of 4w/8w outputs when 1w signal is missing/non-finite
+    fake_art = tmp_path / "missing_1w.joblib"
+    joblib.dump(
+        {
+            "model_version": "trend-scout-v3",
+            "selected_model_name": "stacked_ridge_gbdt_acqr",
+            "live_forecasts": {
+                "sunscreen": {
+                    "topic": "sunscreen",
+                    "lang": "en",
+                    "category": "skincare",
+                    "keywords": "sunscreen spf",
+                    "latest_week_utc": "2026-12-27",
+                    "active_weeks": 469,
+                    "median_weekly_views": 4000.0,
+                    "recent_8w_median_views": 1200.0,
+                    "status": "forecast_active",
+                    "forecast_1w_pct": None,
+                    "forecast_lift_pct": 12.5,
+                    "forecast_8w_pct": 20.0,
+                    "interval_80_pct": [1.0, 25.0],
+                }
+            },
+        },
+        fake_art,
+    )
+    no_1w = analyze_trends({"category": "sunscreen"}, artifact_path=fake_art)
+    assert no_1w["muted"] is True
+    assert no_1w["status"] == "unavailable_near_term_signal"
+    assert no_1w["overall_signal"] == "Unavailable"
+    assert no_1w["relevant_topics"] == []
 
 
 def test_campaign_auditor_v2_full_history_mode() -> None:
