@@ -1,0 +1,390 @@
+/*
+ * SpendWise Design Tokens
+ * Editorial Fintech × Classical Engraving × Computational Precision
+ * Verified WCAG AA (>= 4.5:1 normal, >= 3:1 large/UI) in both Light & Dark modes.
+ *
+ * Palette (R-29):
+ *   Core neutrals: Archival Cream (#F4F0DC) / Cool Paper (#F5F7FC) in Light;
+ *                  Obsidian (#0F1115) / Slate Surface (#151922) in Dark.
+ *   Single brand accent: Electric Cobalt (#112BCC Light / #9AB2FF ink & #1630CC surface Dark).
+ *   Semantic status colors appear strictly on real data states (Aligned, Hold & Cap, Risk).
+ *
+ * Typography (R-06):
+ *   Display Serif: Instrument Serif (echoes editorial serif headlines & KPIs in Pinterest pins 1, 5, 8).
+ *   UI Sans: Plus Jakarta Sans (clean geometric grotesque for nav, forms, tables, body).
+ *   Data Mono: IBM Plex Mono (tabular numbers, provenance keys, registration tags).
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f4f0dc;
+  --bg-paper: #f5f7fc;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #ece8d5;
+  --cobalt: #132bce;
+  --cobalt-deep: #0b1ea0;
+  --btn-primary-bg: #132bce;
+  --btn-primary-hover: #0b1ea0;
+  --btn-arrow-bg: #091885;
+  --btn-arrow-hover: #061266;
+  --btn-light-bg: #ffffff;
+  --btn-light-hover: #f4f0dc;
+  --btn-light-ink: #101b5c;
+  --footer-cobalt: #1530c7;
+  --hero-cobalt-bottom: #132bce;
+  --panorama-sky: #f5f0db;
+  --cobalt-soft: #e6ebff;
+  --nav-bg: #132bce;
+  --nav-pill-bg: rgba(9, 24, 133, 0.35);
+  --on-cobalt: #ffffff;
+  --on-cobalt-muted: #d8e0ff;
+
+  /* SVG Illustration Tokens */
+  --scale-fill: #132bce;
+  --scale-stroke: #f4f0dc;
+  --scale-ring: rgba(244, 240, 220, 0.24);
+  --scale-ring-inner: rgba(200, 211, 255, 0.3);
+  --scale-tick: rgba(200, 211, 255, 0.45);
+  --pano-ink: #132bce;
+  --motion-btn-bg: rgba(9, 24, 133, 0.78);
+  --motion-btn-border: rgba(255, 255, 255, 0.48);
+
+  /* Ink */
+  --ink: #101b5c;
+  --ink-muted: #3b467f;
+  --ink-on-white-muted: #434e84;
+  --accent-text: #112bcc;
+
+  /* Hairlines & Elevation (flat architectural craft, minimal shadow per R-12) */
+  --border: rgba(16, 27, 92, 0.22);
+  --border-strong: rgba(16, 27, 92, 0.45);
+  --border-on-cobalt: rgba(255, 255, 255, 0.34);
+  --shadow-overlay: 0 18px 48px rgba(16, 27, 92, 0.16);
+  --focus-ring: #112bcc;
+
+  /* Semantic Status (always paired with text labels, never color alone) */
+  --ok-text: #136b3b;
+  --ok-bg: #e8f6ee;
+  --ok-border: #1e824c;
+  --warn-text: #7a4200;
+  --warn-bg: #fdf3e1;
+  --warn-border: #b36200;
+  --risk-text: #911b1b;
+  --risk-bg: #fdecec;
+  --risk-border: #b92d2d;
+  --neutral-text: #3b467f;
+  --neutral-bg: #eaedf7;
+  --neutral-border: #6672a8;
+
+  /* Chart Fills */
+  --chart-track: #e1e5f2;
+  --chart-primary: #112bcc;
+  --chart-secondary: #5e72d8;
+  --chart-muted: #6c779e;
+  --chart-reserve: #c8cef0;
+  --chart-over: #b92d2d;
+
+  /* Custom Boxy Scrollbar */
+  --scrollbar-track: #ece8d5;
+  --scrollbar-thumb: #132bce;
+  --scrollbar-thumb-hover: #0b1ea0;
+  --scrollbar-thumb-active: #061266;
+
+  /* UI-Native Tag System (zero rainbow pills; differentiated by fill polarity + border style) */
+  --tag-ok-bg: #132bce;
+  --tag-ok-border: #132bce;
+  --tag-ok-text: #ffffff;
+  --tag-cobalt-bg: #e6ebff;
+  --tag-cobalt-border: #112bcc;
+  --tag-cobalt-text: #112bcc;
+  --tag-warn-bg: #f4f0dc;
+  --tag-warn-border: #101b5c;
+  --tag-warn-text: #101b5c;
+  --tag-risk-bg: #101b5c;
+  --tag-risk-border: #101b5c;
+  --tag-risk-text: #f4f0dc;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (clear 4-step elevation ramp, zero muddy flat black) */
+  --bg: #0a0d14;
+  --bg-paper: #0e121b;
+  --surface: #141926;
+  --surface-elevated: #181f30;
+  --surface-subtle: #1c2335;
+  --cobalt: #0b164d;
+  --cobalt-deep: #09123d;
+  --btn-primary-bg: #1d3fe0;
+  --btn-primary-hover: #294ef0;
+  --btn-arrow-bg: #142ea8;
+  --btn-arrow-hover: #0e2280;
+  --btn-light-bg: #e8ecf6;
+  --btn-light-hover: #ffffff;
+  --btn-light-ink: #0b164d;
+  --footer-cobalt: #0b1854;
+  --hero-cobalt-bottom: #0b164d;
+  --panorama-sky: #0a0d14;
+  --cobalt-soft: rgba(92, 130, 255, 0.14);
+  --nav-bg: #0a1444;
+  --nav-pill-bg: rgba(6, 11, 36, 0.55);
+  --on-cobalt: #f0f3fb;
+  --on-cobalt-muted: #b8c5ec;
+
+  /* SVG Illustration Tokens */
+  --scale-fill: #0b164d;
+  --scale-stroke: #e4eaf8;
+  --scale-ring: rgba(154, 178, 255, 0.24);
+  --scale-ring-inner: rgba(142, 170, 255, 0.3);
+  --scale-tick: rgba(154, 178, 255, 0.38);
+  --pano-ink: #8eaaff;
+  --motion-btn-bg: rgba(10, 18, 56, 0.85);
+  --motion-btn-border: rgba(154, 178, 255, 0.42);
+
+  /* Ink (soft alabaster avoids pure-white halation on dark ink) */
+  --ink: #e8ecf6;
+  --ink-muted: #9aa7c7;
+  --ink-on-white-muted: #9aa7c7;
+  --accent-text: #8eaeff;
+
+  /* Subtle Architectural Hairlines (no loud wireframe borders) */
+  --border: rgba(176, 194, 240, 0.14);
+  --border-strong: rgba(176, 194, 240, 0.28);
+  --border-on-cobalt: rgba(184, 197, 236, 0.22);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --focus-ring: #8eaeff;
+
+  /* Semantic Status (calm low-glare borders) */
+  --ok-text: #6ee7a0;
+  --ok-bg: #10241b;
+  --ok-border: rgba(52, 168, 104, 0.5);
+  --warn-text: #f8cf6e;
+  --warn-bg: #261d0b;
+  --warn-border: rgba(208, 148, 39, 0.5);
+  --risk-text: #fca5a5;
+  --risk-bg: #2a1418;
+  --risk-border: rgba(220, 91, 91, 0.52);
+  --neutral-text: #b7c3e0;
+  --neutral-bg: #1a2132;
+  --neutral-border: rgba(142, 160, 204, 0.42);
+
+  /* Chart Fills */
+  --chart-track: #1d2436;
+  --chart-primary: #5b82ff;
+  --chart-secondary: #8eaeff;
+  --chart-muted: #6f7fa3;
+  --chart-reserve: #2b3652;
+  --chart-over: #ef6f6f;
+
+  /* Custom Boxy Scrollbar */
+  --scrollbar-track: #0e121b;
+  --scrollbar-thumb: #2b4fe8;
+  --scrollbar-thumb-hover: #476bff;
+  --scrollbar-thumb-active: #8eaeff;
+
+  /* UI-Native Tag System (midnight cobalt + periwinkle + alabaster invert) */
+  --tag-ok-bg: #1d3fe0;
+  --tag-ok-border: #5b82ff;
+  --tag-ok-text: #ffffff;
+  --tag-cobalt-bg: rgba(92, 130, 255, 0.14);
+  --tag-cobalt-border: #8eaeff;
+  --tag-cobalt-text: #8eaeff;
+  --tag-warn-bg: #181f30;
+  --tag-warn-border: rgba(184, 197, 236, 0.58);
+  --tag-warn-text: #e8ecf6;
+  --tag-risk-bg: #e8ecf6;
+  --tag-risk-border: #e8ecf6;
+  --tag-risk-text: #0a0d14;
+}
+
+:root {
+  /* Fonts */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radius System (R-11: crisp architectural corners 0-6px, never pill-everything) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Spacing Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+  --sp-9: 96px;
+
+  /* Layout Constants */
+  --container-max: 1280px;
+  --topbar-h: 64px;
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --transition-fast: 150ms ease;
+}
+
+/* Base Reset & Accessibility Affordances (R-32, R-39) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Custom Boxy Architectural Scrollbar (0px corners, solid cobalt brick on hairline track) */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-left: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-track:horizontal {
+  border-left: 0;
+  border-top: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base pointer cursor layer for all interactive elements (R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Visible high-contrast keyboard focus ring (R-32) */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: var(--cobalt);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Honor reduced motion (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

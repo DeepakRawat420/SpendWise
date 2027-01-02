@@ -1,0 +1,525 @@
+/*
+ * SpendWise Booting Sequence & Zero-Flicker Dual-Shutter Page Transitions
+ * Visual DNA: Cobalt / Midnight Cobalt + Archival Cream / Periwinkle + Engraving Seal
+ * GPU-composited transforms only (no opacity blink on page reveal).
+ * Fully honors prefers-reduced-motion.
+ */
+
+/* ---------- 0. Zero-Flicker Pre-Paint Veil ---------- */
+/* Matches the inline <head> <style> so pixel 0 is always solid cobalt until JS mounts. */
+html[data-sw-entry]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: var(--cobalt, #132bce);
+  pointer-events: none;
+}
+
+/* ---------- 1. Booting Animation ("Calibrated Atelier Unveil") ---------- */
+.sw-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  pointer-events: auto;
+  overflow: hidden;
+  /* Never fades opacity during exit; the blades physically part/sweep away. */
+}
+
+.sw-boot-blade-accent,
+.sw-boot-blade-main {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.sw-boot-blade-accent {
+  z-index: 1;
+  background: #f4f0dc;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-theme="dark"] .sw-boot-blade-accent {
+  background: linear-gradient(180deg, #1d3fe0 0%, #8eaeff 100%);
+}
+
+.sw-boot-blade-main {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 66%),
+    var(--cobalt);
+  color: #f4f0dc;
+  transform: translate3d(0, 0, 0);
+  border-bottom: 1px solid rgba(244, 240, 220, 0.72);
+}
+
+[data-theme="dark"] .sw-boot-blade-main {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(126, 158, 255, 0.16) 0%, rgba(91, 130, 255, 0.04) 36%, transparent 68%),
+    var(--cobalt);
+  color: #e8ecf6;
+  border-bottom-color: rgba(142, 170, 255, 0.72);
+}
+
+/* Full-bleed architectural crosshair drafting lines */
+.sw-boot-axes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sw-boot-axis-h,
+.sw-boot-axis-v {
+  position: absolute;
+  background: rgba(244, 240, 220, 0.14);
+}
+
+[data-theme="dark"] .sw-boot-axis-h,
+[data-theme="dark"] .sw-boot-axis-v {
+  background: rgba(142, 170, 255, 0.16);
+}
+
+.sw-boot-axis-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: sw-axis-x 780ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards;
+}
+
+.sw-boot-axis-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: scaleY(0);
+  transform-origin: center;
+  animation: sw-axis-y 780ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards;
+}
+
+/* Outer viewport registration corners */
+.sw-boot-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(244, 240, 220, 0.44);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0;
+  animation: sw-corner-settle 540ms cubic-bezier(0.22, 1, 0.36, 1) 110ms forwards;
+}
+
+[data-theme="dark"] .sw-boot-corner {
+  border-color: rgba(142, 170, 255, 0.46);
+}
+
+.sw-boot-corner.tl { top: clamp(18px, 4vh, 36px); left: clamp(18px, 4vw, 36px); border-width: 1px 0 0 1px; }
+.sw-boot-corner.tr { top: clamp(18px, 4vh, 36px); right: clamp(18px, 4vw, 36px); border-width: 1px 1px 0 0; }
+.sw-boot-corner.bl { bottom: clamp(18px, 4vh, 36px); left: clamp(18px, 4vw, 36px); border-width: 0 0 1px 1px; }
+.sw-boot-corner.br { bottom: clamp(18px, 4vh, 36px); right: clamp(18px, 4vw, 36px); border-width: 0 1px 1px 0; }
+
+/* Centerpiece stage */
+.sw-boot-core {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 28px 36px;
+  transition: transform 420ms cubic-bezier(0.76, 0, 0.24, 1), opacity 300ms ease;
+}
+
+.sw-boot-seal {
+  width: 108px;
+  height: 108px;
+  display: block;
+  overflow: visible;
+}
+
+.sw-boot-orbit {
+  transform-origin: 54px 54px;
+  opacity: 0;
+  animation:
+    sw-fade-in 480ms ease 140ms forwards,
+    sw-orbit-drift 2.8s linear 140ms infinite;
+}
+
+.sw-boot-frame-outer {
+  stroke-dasharray: 296;
+  stroke-dashoffset: 296;
+  animation: sw-draw 720ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+}
+
+.sw-boot-frame-inner {
+  stroke-dasharray: 248;
+  stroke-dashoffset: 248;
+  animation: sw-draw 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+.sw-boot-stem {
+  stroke-dasharray: 78;
+  stroke-dashoffset: 78;
+  animation: sw-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+}
+
+.sw-boot-beam-group {
+  transform-origin: 54px 41px;
+  opacity: 0;
+  animation: sw-beam-damped 1080ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+
+.sw-boot-pan-l {
+  transform-origin: 33px 41px;
+  animation: sw-pan-damped 1080ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+
+.sw-boot-pan-r {
+  transform-origin: 75px 41px;
+  animation: sw-pan-damped 1080ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+
+.sw-boot-hub {
+  transform-origin: 54px 41px;
+  opacity: 0;
+  transform: scale(0.4);
+  animation: sw-hub-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 340ms forwards;
+}
+
+/* Split editorial serif wordmark */
+.sw-boot-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 6.4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+
+.sw-boot-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 2px 2px 6px;
+}
+
+.sw-boot-seg {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  animation: sw-seg-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sw-boot-seg-1 {
+  animation-delay: 280ms;
+}
+
+.sw-boot-seg-2 {
+  font-style: italic;
+  animation-delay: 370ms;
+}
+
+/* Calibrated progress rail & tabular counter */
+.sw-boot-meter {
+  width: min(260px, 68vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  animation: sw-meter-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+}
+
+.sw-boot-track {
+  width: 100%;
+  height: 1.5px;
+  background: rgba(244, 240, 220, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .sw-boot-track {
+  background: rgba(142, 170, 255, 0.22);
+}
+
+.sw-boot-fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.sw-boot-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 220, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .sw-boot-readout {
+  color: rgba(184, 197, 236, 0.82);
+}
+
+/* Boot exit: dual staggered architectural blades sweep UP */
+.sw-boot.is-leaving {
+  pointer-events: none;
+}
+
+.sw-boot.is-leaving .sw-boot-core {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) scale(0.975);
+}
+
+.sw-boot.is-leaving .sw-boot-blade-main {
+  transform: translate3d(0, -104%, 0);
+  transition: transform 640ms cubic-bezier(0.83, 0, 0.17, 1) 70ms;
+}
+
+.sw-boot.is-leaving .sw-boot-blade-accent {
+  transform: translate3d(0, -104%, 0);
+  transition: transform 640ms cubic-bezier(0.83, 0, 0.17, 1) 145ms;
+}
+
+/* ---------- 2. Page-Switch Dual-Shutter Transition ---------- */
+.sw-pt {
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.sw-pt.is-entering,
+.sw-pt.is-covering,
+.sw-pt.is-exiting {
+  visibility: visible;
+}
+
+.sw-pt-blade-accent,
+.sw-pt-blade-main {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sw-pt-blade-accent {
+  z-index: 1;
+  background: #0a1887;
+  transform: translate3d(0, 102%, 0);
+}
+
+[data-theme="dark"] .sw-pt-blade-accent {
+  background: #070e30;
+}
+
+.sw-pt-blade-main {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.055) 0%, transparent 62%),
+    var(--cobalt);
+  color: #f4f0dc;
+  transform: translate3d(0, 102%, 0);
+}
+
+[data-theme="dark"] .sw-pt-blade-main {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(126, 158, 255, 0.12) 0%, transparent 62%),
+    var(--cobalt);
+  color: #e8ecf6;
+}
+
+.sw-pt-label-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sw-pt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.sw-pt-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Leaving current page: tonal deep blade leads, cobalt main sheet follows 45ms behind */
+.sw-pt.is-entering {
+  pointer-events: auto;
+}
+
+.sw-pt.is-entering .sw-pt-blade-accent {
+  transform: translate3d(0, 0%, 0);
+  transition: transform 440ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.sw-pt.is-entering .sw-pt-blade-main {
+  transform: translate3d(0, 0%, 0);
+  transition: transform 460ms cubic-bezier(0.76, 0, 0.24, 1) 45ms;
+}
+
+.sw-pt.is-entering .sw-pt-label-wrap {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 110ms;
+}
+
+/* Arriving on new page: locked at 0% instantaneously (no transition!) to match html[data-sw-entry]::before */
+.sw-pt.is-covering {
+  pointer-events: auto;
+}
+
+.sw-pt.is-covering .sw-pt-blade-accent,
+.sw-pt.is-covering .sw-pt-blade-main {
+  transform: translate3d(0, 0%, 0);
+  transition: none;
+}
+
+.sw-pt.is-covering .sw-pt-label-wrap {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+
+/* Reveal new page: cobalt sheet lifts first, tight tonal blade trails 48ms behind (zero flash) */
+.sw-pt.is-exiting {
+  pointer-events: none;
+}
+
+.sw-pt.is-exiting .sw-pt-label-wrap {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+  transition: opacity 220ms ease, transform 300ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.sw-pt.is-exiting .sw-pt-blade-main {
+  transform: translate3d(0, -104%, 0);
+  transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.sw-pt.is-exiting .sw-pt-blade-accent {
+  transform: translate3d(0, -104%, 0);
+  transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1) 48ms;
+}
+
+/* Gentle motion-only content lift on reveal (opacity stays 1 -> zero blink!) */
+html.sw-page-ready main,
+html.sw-page-ready .app-content {
+  animation: sw-content-lift 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes sw-axis-x {
+  to { transform: scaleX(1); }
+}
+
+@keyframes sw-axis-y {
+  to { transform: scaleY(1); }
+}
+
+@keyframes sw-corner-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sw-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes sw-fade-in {
+  to { opacity: 1; }
+}
+
+@keyframes sw-orbit-drift {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sw-beam-damped {
+  0% { opacity: 0; transform: rotate(-16deg); }
+  20% { opacity: 1; transform: rotate(9deg); }
+  48% { opacity: 1; transform: rotate(-4.5deg); }
+  74% { opacity: 1; transform: rotate(1.8deg); }
+  100% { opacity: 1; transform: rotate(0deg); }
+}
+
+@keyframes sw-pan-damped {
+  0% { transform: rotate(16deg); }
+  20% { transform: rotate(-9deg); }
+  48% { transform: rotate(4.5deg); }
+  74% { transform: rotate(-1.8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes sw-hub-pop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sw-seg-rise {
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sw-meter-in {
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sw-content-lift {
+  from { transform: translate3d(0, 8px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- Respect Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-sw-entry]::before,
+  .sw-boot,
+  .sw-pt {
+    display: none !important;
+  }
+  html.sw-page-ready main,
+  html.sw-page-ready .app-content {
+    animation: none !important;
+  }
+}
