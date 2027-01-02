@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from backend.app.orchestrator.pipeline import run_campaign_plan
 from backend.app.services.creator_pool import get_server_creator_pool
 from backend.app.services.goal_planner import run_goal_plan
+from backend.app.services.llm_layer import detect_llm_provider
 from ml.src.predict import SUPPORTED_MODEL_VERSION, predict_post_performance
 
 FRONTEND_HTML = Path("frontend/index.html")
@@ -20,15 +21,21 @@ app = FastAPI(title="SPENDWISE AI/ML Experimental API", version="0.1.0")
 
 
 class PredictRequest(BaseModel):
+    platform: str = "instagram"
     followers: float | None = Field(default=None, ge=0)
     is_sponsored: bool = True
     historical_avg_likes: float | None = Field(default=None, ge=0)
     historical_avg_comments: float | None = Field(default=None, ge=0)
+    historical_avg_views: float | None = Field(default=None, ge=0)
+    historical_avg_shares: float | None = Field(default=None, ge=0)
     prior_post_count: int = Field(default=0, ge=0)
     length_sec: float | None = Field(default=None, ge=0)
     hashtag_count: int | None = Field(default=None, ge=0)
     caption: str | None = None
+    title: str | None = None
     is_verified: bool = False
+    is_video: bool = False
+    is_carousel: bool = False
     model_version: str = SUPPORTED_MODEL_VERSION
 
 
@@ -74,7 +81,38 @@ def serve_frontend() -> str:
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "model_version": SUPPORTED_MODEL_VERSION}
+    return {
+        "status": "ok",
+        "model_version": SUPPORTED_MODEL_VERSION,
+        "market_focus": "India-first (Instagram, 2026-2027 IG growth, Facebook, YouTube India, 2026 YT Shorts; zero TikTok)",
+        "trend_scout_version": "trend-scout-v3",
+        "campaign_auditor_version": "campaign-auditor-v3",
+    }
+
+
+@app.get("/api/llm-status")
+def api_llm_status() -> dict[str, Any]:
+    """Return active cloud LLM provider configuration (never exposes secrets)."""
+    return detect_llm_provider()
+
+
+@app.get("/api/models/summary")
+def api_models_summary() -> dict[str, Any]:
+    """Return verified evaluation summaries for all three SpendWise ML models."""
+    import json
+
+    report_files = {
+        "influencer_intel_v4": Path("ml/reports/evaluation_report_v4.json"),
+        "trend_scout_v3": Path("ml/reports/trend_scout_v3_report.json"),
+        "campaign_auditor_v3": Path("ml/reports/campaign_auditor_v3_report.json"),
+    }
+    summary: dict[str, Any] = {}
+    for key, path in report_files.items():
+        if path.exists():
+            summary[key] = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            summary[key] = {"status": "missing"}
+    return summary
 
 
 @app.post("/api/predict")

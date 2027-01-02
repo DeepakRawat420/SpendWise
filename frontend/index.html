@@ -79,7 +79,23 @@
     }
     button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
     button.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .mode-group { display: inline-flex; gap: 4px; }
+    .copilot-card {
+      border-left: 3px solid var(--accent);
+      background: linear-gradient(180deg, rgba(79,140,255,0.08), rgba(19,26,38,0.95));
+      line-height: 1.55;
+    }
+    .quick-q {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      font-size: 0.8rem;
+    }
+    .loading { opacity: 0.65; pointer-events: none; transition: opacity 0.15s ease; }
 
     /* Summary Strip */
     .kpi-grid {
@@ -178,7 +194,7 @@
 <body>
   <header>
     <h1>SpendWise</h1>
-    <span class="pill-note">Simulated prices · Creator names hidden · Jointly simulated totals</span>
+    <span id="llm-pill" class="pill-note">Loading models...</span>
   </header>
 
   <main>
@@ -187,6 +203,10 @@
       <div class="row">
         <input id="goal-input" class="goal-input" type="text" value="Sunscreen for college students, ₹10 lakh." />
         <button class="primary" onclick="runGoalPlan()">Run Plan</button>
+      </div>
+      <div class="row">
+        <input id="pushback-input" class="goal-input" type="text" placeholder="Push back in plain language (e.g., 'Cut to ₹6 lakh', 'Only low-risk micro creators', 'Hold at least 30%', 'Why not Creator C?')..." onkeydown="if(event.key==='Enter'){sendPushbackInput();}" />
+        <button onclick="sendPushbackInput()">Ask / Push Back</button>
       </div>
       <div class="row" style="justify-content: space-between;">
         <div class="mode-group">
@@ -200,6 +220,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Co-Pilot Colleague Brief + Optional Clarifying Question -->
+    <section id="copilot-box" class="inline-box copilot-card hidden"></section>
 
     <!-- Summary Strip (4 plain boxes) -->
     <section id="summary-strip" class="kpi-grid hidden"></section>
@@ -301,26 +324,50 @@
       return JSON.parse(raw);
     }
 
+    function setBusy(busy) {
+      document.querySelector("main").classList.toggle("loading", busy);
+      document.querySelectorAll("button.primary").forEach(b => { b.disabled = busy; });
+    }
+
     async function callPlan(pushback = null, wave2Likes = null) {
       const goalText = document.getElementById("goal-input").value.trim();
       if (!goalText) return;
+      let overrides = null;
+      try {
+        overrides = getOverrides();
+      } catch (err) {
+        const el = document.getElementById("copilot-box");
+        el.classList.remove("hidden");
+        el.innerHTML = `<strong style="color:var(--risk);">Invalid override JSON:</strong> ${err.message}`;
+        return;
+      }
       const payload = {
         goal_text: goalText,
         pushback_text: pushback,
         price_preset: document.getElementById("price-preset").value,
         wave2_observed_likes: wave2Likes,
         previous_plan: pushback ? currentPlan : null,
-        override_creators: getOverrides()
+        override_creators: overrides
       };
-      const res = await fetch("/api/goal-plan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) { alert(data.detail || "API error"); return; }
-      currentPlan = data;
-      renderAll(data);
+      setBusy(true);
+      try {
+        const res = await fetch("/api/goal-plan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const el = document.getElementById("copilot-box");
+          el.classList.remove("hidden");
+          el.innerHTML = `<strong style="color:var(--risk);">Request error:</strong> ${data.detail || "API error"}`;
+          return;
+        }
+        currentPlan = data;
+        renderAll(data);
+      } finally {
+        setBusy(false);
+      }
     }
 
     function fmtINR(val) {
@@ -363,6 +410,13 @@
 
     function runGoalPlan() { callPlan(null, null); }
     function runPushback(text) { callPlan(text, null); }
+    function sendPushbackInput() {
+      const el = document.getElementById("pushback-input");
+      const val = el.value.trim();
+      if (!val) return;
+      el.value = "";
+      runPushback(val);
+    }
 
     function checkWave2() {
       const v = document.getElementById("wave2-likes").value;
@@ -422,6 +476,21 @@
       const d = data.decision;
       const perf = d.expected_campaign_performance;
       const jr = perf.joint_uncertainty_range;
+
+      // Header status + Co-Pilot Colleague Brief
+      const llmPill = document.getElementById("llm-pill");
+      const llmLabel = data.llm_status ? data.llm_status.label : "Simulated prices · Names hidden";
+      llmPill.textContent = `${llmLabel} · Names hidden`;
+
+      const copilotEl = document.getElementById("copilot-box");
+      if (data.co_pilot_note) {
+        copilotEl.classList.remove("hidden");
+        copilotEl.innerHTML =
+          `<strong>SpendWise Co-Pilot:</strong> ${data.co_pilot_note}` +
+          (data.clarifying_question ? `<div class="quick-q"><strong>Quick question:</strong> ${data.clarifying_question}</div>` : "");
+      } else {
+        copilotEl.classList.add("hidden");
+      }
 
       // Update dynamic Cut button (~60% of current active budget)
       const cutTarget = computeCutBudget(d.total_budget);

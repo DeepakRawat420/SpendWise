@@ -20,7 +20,10 @@ from backend.app.orchestrator.pipeline import run_campaign_plan
 from backend.app.services.creator_pool import (
     PRICE_PRESETS,
     get_server_creator_pool,
-    parse_goal_prompt,
+)
+from backend.app.services.llm_layer import (
+    generate_colleague_note,
+    parse_campaign_intent,
 )
 
 
@@ -439,7 +442,9 @@ def run_goal_plan(
 ) -> dict[str, Any]:
     """Run goal-first campaign planning with honest ranges, tension badges, and counterfactuals."""
     base_campaign = previous_plan.get("campaign") if previous_plan else None
-    campaign = parse_goal_prompt(goal_text, pushback_text=pushback_text, base_campaign=base_campaign)
+    campaign, constraints, clarifying_question, llm_meta = parse_campaign_intent(
+        goal_text, pushback_text=pushback_text, base_campaign=base_campaign
+    )
 
     is_simulated_pool = override_creators is None or len(override_creators) == 0
     creators = (
@@ -448,7 +453,40 @@ def run_goal_plan(
         else get_server_creator_pool(campaign, price_preset=price_preset)
     )
 
-    plan = run_campaign_plan(campaign, creators)
+    # Apply natural-language pushback constraints deterministically BEFORE running MILP
+    if constraints.get("micro_only"):
+        filtered = [c for c in creators if float(c.get("followers") or 0.0) <= 100_000.0]
+        if filtered:
+            creators = filtered
+
+    run_campaign = dict(campaign)
+    reserve_floor = float(constraints.get("reserve_min_pct") or 0.0)
+    if reserve_floor > 0.0:
+        # Allocate at most (1 - reserve_floor) of budget in Wave-1 while reporting original total budget
+        run_campaign["budget"] = max(10_000.0, float(campaign["budget"]) * (1.0 - reserve_floor))
+
+    plan = run_campaign_plan(run_campaign, creators)
+    if reserve_floor > 0.0:
+        orig_budget = float(campaign["budget"])
+        plan["campaign"] = campaign
+        plan["decision"]["total_budget"] = round(orig_budget, 2)
+        plan["decision"]["remaining_budget"] = round(orig_budget - float(plan["decision"]["allocated_budget"]), 2)
+
+    if constraints.get("exclude_moderate_risk"):
+        # Re-run optimizer excluding moderate-risk creators when manager asks for "safe only"
+        safe_creators = []
+        for c in creators:
+            a = next((x for x in plan["creator_assessments"] if x["creator_id"] == c["creator_id"]), None)
+            if not a or a["audit"]["risk_level"] == "low":
+                safe_creators.append(c)
+        if safe_creators:
+            creators = safe_creators
+            plan = run_campaign_plan(run_campaign, creators)
+            if reserve_floor > 0.0:
+                orig_budget = float(campaign["budget"])
+                plan["campaign"] = campaign
+                plan["decision"]["total_budget"] = round(orig_budget, 2)
+                plan["decision"]["remaining_budget"] = round(orig_budget - float(plan["decision"]["allocated_budget"]), 2)
     assessments_by_id = {a["creator_id"]: a for a in plan["creator_assessments"]}
     trend_status = plan["trend_scout"]["status"]
 
@@ -521,10 +559,24 @@ def run_goal_plan(
         pushback_text,
     )
 
+    co_pilot_note = generate_colleague_note(
+        campaign=campaign,
+        decision=plan["decision"],
+        trend_report=plan["trend_scout"],
+        joint_range=joint_range,
+        constraints=constraints,
+        diff_summary=diff_summary,
+        llm_meta=llm_meta,
+    )
+
     return {
         **plan,
         "goal_text": goal_text,
         "pushback_text": pushback_text,
+        "co_pilot_note": co_pilot_note,
+        "clarifying_question": clarifying_question,
+        "constraints_applied": constraints.get("actions_applied", []),
+        "llm_status": llm_meta,
         "price_preset": {
             "id": price_preset,
             **PRICE_PRESETS.get(price_preset, PRICE_PRESETS["standard"]),
