@@ -179,7 +179,7 @@ def analyze_trends(
         overall_direction = "muted"
         avg_lift_pct = None
         evidence = [
-            f"Trend Scout v2 searched {len(live_forecasts)} tracked EN+HI topics; "
+            f"Trend Scout v3 searched {len(live_forecasts)} tracked EN+HI topics; "
             f"no series had sufficient match/density for keywords {sorted(keywords)}. "
             "Trend signal automatically muted (leaning on Influencer Intel)."
         ]
@@ -191,7 +191,7 @@ def analyze_trends(
         overall_direction = "rising" if avg_lift_pct >= 8.0 else ("cooling" if avg_lift_pct <= -8.0 else "stable")
         top_t = relevant_topics[0]
         evidence = [
-            f"Trend Scout v2 ({bundle['selected_model_name']}, 2018-2026 EN+HI Wikimedia Pageviews) "
+            f"Trend Scout v3 ({bundle['selected_model_name']}, 2018-2026 EN+HI Wikimedia Pageviews) "
             f"matched {len(relevant_topics)} active series. Lead topic '{top_t['topic']}' ({top_t['lang'].upper()}): "
             f"4-week forecast {top_t['forecast_lift_4w_pct']:+.1f}% "
             f"(80% CQR interval {top_t['interval_80_pct'][0]:+.1f}% to {top_t['interval_80_pct'][1]:+.1f}%, "

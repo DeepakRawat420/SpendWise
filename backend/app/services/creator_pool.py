@@ -42,7 +42,7 @@ def parse_goal_prompt(
     campaign = dict(base_campaign or {})
     campaign.setdefault("category", "skincare sunscreen")
     campaign.setdefault("objective", "conversions")
-    campaign.setdefault("target_audience", "college students")
+    campaign.setdefault("target_audience", "general Indian audience")
     campaign.setdefault("location", "India")
     campaign.setdefault("budget", 1_000_000.0)
     campaign.setdefault("max_creator_share", 0.35)

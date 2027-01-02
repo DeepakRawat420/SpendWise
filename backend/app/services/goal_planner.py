@@ -153,7 +153,11 @@ def _build_reason_picked(
     elif likes >= 1_500:
         parts.append(f"scale reach ({likes:,} likes, ₹{cpl:.1f}/like)")
     else:
-        parts.append(f"low-cost micro slot (₹{cpl:.1f}/like)")
+        followers = float(creator.get("followers") or 0)
+        if 0 < followers < 50_000:
+            parts.append(f"low-cost micro slot (₹{cpl:.1f}/like)")
+        else:
+            parts.append(f"category fill (₹{cpl:.1f}/like)")
 
     if comments >= max(30, likes * 0.03):
         parts.append(f"deep comment ratio ({comments:,} est. comments)")
