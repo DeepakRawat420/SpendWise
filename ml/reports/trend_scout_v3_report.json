@@ -1,0 +1,653 @@
+{
+  "model_version": "trend-scout-v3",
+  "trained_at_utc": "2027-01-02T05:54:23.587994+00:00",
+  "source": "Wikimedia Pageviews REST API (EN + HI Wikipedia, CC0, 2018-2026) + Indian moving lunar festival calendar",
+  "topics_active": 70,
+  "hindi_topics_active": 10,
+  "rows_weekly_total": 32830,
+  "horizons": {
+    "1w": {
+      "splits": {
+        "train_le_2023": 18270,
+        "val_2024": 3640,
+        "test_2025_2026": 7210
+      },
+      "blend_weights": {
+        "ridge": 0.3159,
+        "hist_gbr": 0.1588,
+        "catboost": 0.2528,
+        "lightgbm": 0.2725
+      },
+      "validation_comparison": {
+        "naive_persistence": {
+          "mae_log": 0.1599,
+          "rmse_log": 0.3205,
+          "r2": -0.0013,
+          "direction_acc": 0.4607,
+          "sign_acc_nonzero": 0.0
+        },
+        "seasonal_naive_52w": {
+          "mae_log": 0.1869,
+          "rmse_log": 0.3496,
+          "r2": -0.1914,
+          "direction_acc": 0.5019,
+          "sign_acc_nonzero": 0.6531
+        },
+        "ridge": {
+          "mae_log": 0.1069,
+          "rmse_log": 0.191,
+          "r2": 0.6443,
+          "direction_acc": 0.6478,
+          "sign_acc_nonzero": 0.8314
+        },
+        "hist_gbr": {
+          "mae_log": 0.1049,
+          "rmse_log": 0.1802,
+          "r2": 0.6833,
+          "direction_acc": 0.6434,
+          "sign_acc_nonzero": 0.8365
+        },
+        "catboost": {
+          "mae_log": 0.1028,
+          "rmse_log": 0.1764,
+          "r2": 0.6967,
+          "direction_acc": 0.6467,
+          "sign_acc_nonzero": 0.8339
+        },
+        "lightgbm": {
+          "mae_log": 0.1044,
+          "rmse_log": 0.1771,
+          "r2": 0.6944,
+          "direction_acc": 0.6445,
+          "sign_acc_nonzero": 0.8273
+        },
+        "stacked_ensemble": {
+          "mae_log": 0.1015,
+          "rmse_log": 0.1725,
+          "r2": 0.71,
+          "direction_acc": 0.653,
+          "sign_acc_nonzero": 0.84
+        }
+      },
+      "test_baselines": {
+        "naive_persistence": {
+          "mae_log": 0.1769,
+          "rmse_log": 0.3238,
+          "r2": -0.0034,
+          "direction_acc": 0.4251,
+          "sign_acc_nonzero": 0.0
+        },
+        "seasonal_naive_52w": {
+          "mae_log": 0.2129,
+          "rmse_log": 0.3802,
+          "r2": -0.3838,
+          "direction_acc": 0.4673,
+          "sign_acc_nonzero": 0.6499
+        }
+      },
+      "test_selected_acqr": {
+        "mae_log": 0.1232,
+        "rmse_log": 0.2164,
+        "r2": 0.5518,
+        "direction_acc": 0.6307,
+        "sign_acc_nonzero": 0.8051,
+        "interval_80_coverage": 0.7969,
+        "mean_width_log": 0.3546,
+        "vs_persistence_rmse_pct": 33.17,
+        "vs_seasonal_naive_rmse_pct": 43.08
+      },
+      "cqr_std_log": 0.01606,
+      "cqr_adaptive_log": 0.02092,
+      "top_features": [
+        {
+          "feature": "slope_4w",
+          "importance": 0.3304
+        },
+        {
+          "feature": "roll8_std",
+          "importance": 0.0708
+        },
+        {
+          "feature": "lag1_rel",
+          "importance": 0.0649
+        },
+        {
+          "feature": "roll4_vs_roll8",
+          "importance": 0.0529
+        },
+        {
+          "feature": "lag4_rel",
+          "importance": 0.0508
+        },
+        {
+          "feature": "yoy_expected_lift",
+          "importance": 0.0424
+        },
+        {
+          "feature": "mom_4v52",
+          "importance": 0.0367
+        },
+        {
+          "feature": "days_to_holi_signed",
+          "importance": 0.0305
+        },
+        {
+          "feature": "days_to_navaratri_signed",
+          "importance": 0.0281
+        },
+        {
+          "feature": "is_festival_cat",
+          "importance": 0.0274
+        }
+      ]
+    },
+    "4w": {
+      "splits": {
+        "train_le_2023": 18270,
+        "val_2024": 3640,
+        "test_2025_2026": 7000
+      },
+      "blend_weights": {
+        "ridge": 0.238,
+        "hist_gbr": 0.0,
+        "catboost": 0.3407,
+        "lightgbm": 0.4213
+      },
+      "validation_comparison": {
+        "naive_persistence": {
+          "mae_log": 0.1718,
+          "rmse_log": 0.3599,
+          "r2": -0.0004,
+          "direction_acc": 0.4357,
+          "sign_acc_nonzero": 0.0
+        },
+        "seasonal_naive_52w": {
+          "mae_log": 0.1814,
+          "rmse_log": 0.3434,
+          "r2": 0.0894,
+          "direction_acc": 0.4975,
+          "sign_acc_nonzero": 0.6738
+        },
+        "ridge": {
+          "mae_log": 0.1312,
+          "rmse_log": 0.2339,
+          "r2": 0.5776,
+          "direction_acc": 0.5901,
+          "sign_acc_nonzero": 0.8145
+        },
+        "hist_gbr": {
+          "mae_log": 0.1228,
+          "rmse_log": 0.2213,
+          "r2": 0.6216,
+          "direction_acc": 0.5975,
+          "sign_acc_nonzero": 0.8023
+        },
+        "catboost": {
+          "mae_log": 0.1193,
+          "rmse_log": 0.2122,
+          "r2": 0.6521,
+          "direction_acc": 0.5997,
+          "sign_acc_nonzero": 0.8057
+        },
+        "lightgbm": {
+          "mae_log": 0.1212,
+          "rmse_log": 0.212,
+          "r2": 0.6528,
+          "direction_acc": 0.6,
+          "sign_acc_nonzero": 0.8028
+        },
+        "stacked_ensemble": {
+          "mae_log": 0.1188,
+          "rmse_log": 0.2075,
+          "r2": 0.6676,
+          "direction_acc": 0.6066,
+          "sign_acc_nonzero": 0.8189
+        }
+      },
+      "test_baselines": {
+        "naive_persistence": {
+          "mae_log": 0.186,
+          "rmse_log": 0.3447,
+          "r2": -0.0014,
+          "direction_acc": 0.4134,
+          "sign_acc_nonzero": 0.0
+        },
+        "seasonal_naive_52w": {
+          "mae_log": 0.2041,
+          "rmse_log": 0.3647,
+          "r2": -0.1209,
+          "direction_acc": 0.4931,
+          "sign_acc_nonzero": 0.678
+        }
+      },
+      "test_selected_acqr": {
+        "mae_log": 0.1414,
+        "rmse_log": 0.2368,
+        "r2": 0.5275,
+        "direction_acc": 0.5683,
+        "sign_acc_nonzero": 0.763,
+        "interval_80_coverage": 0.7663,
+        "mean_width_log": 0.3834,
+        "vs_persistence_rmse_pct": 31.3,
+        "vs_seasonal_naive_rmse_pct": 35.07
+      },
+      "cqr_std_log": 0.02408,
+      "cqr_adaptive_log": 0.02901,
+      "top_features": [
+        {
+          "feature": "slope_4w",
+          "importance": 0.2426
+        },
+        {
+          "feature": "yoy_expected_lift",
+          "importance": 0.123
+        },
+        {
+          "feature": "roll8_std",
+          "importance": 0.074
+        },
+        {
+          "feature": "is_festival_cat",
+          "importance": 0.0688
+        },
+        {
+          "feature": "roll4_vs_roll8",
+          "importance": 0.0463
+        },
+        {
+          "feature": "mom_4v52",
+          "importance": 0.0392
+        },
+        {
+          "feature": "lag52_rel",
+          "importance": 0.0379
+        },
+        {
+          "feature": "mom_4v12",
+          "importance": 0.0354
+        },
+        {
+          "feature": "lag1_rel",
+          "importance": 0.0341
+        },
+        {
+          "feature": "mom_8v26",
+          "importance": 0.0313
+        }
+      ]
+    },
+    "8w": {
+      "splits": {
+        "train_le_2023": 18270,
+        "val_2024": 3640,
+        "test_2025_2026": 6720
+      },
+      "blend_weights": {
+        "ridge": 0.3196,
+        "hist_gbr": 0.024,
+        "catboost": 0.0913,
+        "lightgbm": 0.5651
+      },
+      "validation_comparison": {
+        "naive_persistence": {
+          "mae_log": 0.1944,
+          "rmse_log": 0.4044,
+          "r2": -0.0002,
+          "direction_acc": 0.4003,
+          "sign_acc_nonzero": 0.0
+        },
+        "seasonal_naive_52w": {
+          "mae_log": 0.2008,
+          "rmse_log": 0.3797,
+          "r2": 0.1185,
+          "direction_acc": 0.4654,
+          "sign_acc_nonzero": 0.6587
+        },
+        "ridge": {
+          "mae_log": 0.161,
+          "rmse_log": 0.2797,
+          "r2": 0.5215,
+          "direction_acc": 0.528,
+          "sign_acc_nonzero": 0.7586
+        },
+        "hist_gbr": {
+          "mae_log": 0.1499,
+          "rmse_log": 0.2659,
+          "r2": 0.5676,
+          "direction_acc": 0.5404,
+          "sign_acc_nonzero": 0.7623
+        },
+        "catboost": {
+          "mae_log": 0.1451,
+          "rmse_log": 0.2632,
+          "r2": 0.5763,
+          "direction_acc": 0.5385,
+          "sign_acc_nonzero": 0.7687
+        },
+        "lightgbm": {
+          "mae_log": 0.1474,
+          "rmse_log": 0.2614,
+          "r2": 0.5821,
+          "direction_acc": 0.5332,
+          "sign_acc_nonzero": 0.7673
+        },
+        "stacked_ensemble": {
+          "mae_log": 0.1457,
+          "rmse_log": 0.2549,
+          "r2": 0.6025,
+          "direction_acc": 0.5418,
+          "sign_acc_nonzero": 0.771
+        }
+      },
+      "test_baselines": {
+        "naive_persistence": {
+          "mae_log": 0.2081,
+          "rmse_log": 0.3764,
+          "r2": -0.001,
+          "direction_acc": 0.3753,
+          "sign_acc_nonzero": 0.0
+        },
+        "seasonal_naive_52w": {
+          "mae_log": 0.2175,
+          "rmse_log": 0.3833,
+          "r2": -0.0378,
+          "direction_acc": 0.5012,
+          "sign_acc_nonzero": 0.6837
+        }
+      },
+      "test_selected_acqr": {
+        "mae_log": 0.1691,
+        "rmse_log": 0.2671,
+        "r2": 0.4959,
+        "direction_acc": 0.5088,
+        "sign_acc_nonzero": 0.6963,
+        "interval_80_coverage": 0.7744,
+        "mean_width_log": 0.4603,
+        "vs_persistence_rmse_pct": 29.04,
+        "vs_seasonal_naive_rmse_pct": 30.32
+      },
+      "cqr_std_log": 0.03386,
+      "cqr_adaptive_log": 0.04108,
+      "top_features": [
+        {
+          "feature": "slope_4w",
+          "importance": 0.1481
+        },
+        {
+          "feature": "yoy_expected_lift",
+          "importance": 0.1469
+        },
+        {
+          "feature": "is_festival_cat",
+          "importance": 0.1182
+        },
+        {
+          "feature": "log_recent_med",
+          "importance": 0.057
+        },
+        {
+          "feature": "roll8_std",
+          "importance": 0.0567
+        },
+        {
+          "feature": "roll4_vs_roll8",
+          "importance": 0.041
+        },
+        {
+          "feature": "mom_4v52",
+          "importance": 0.0398
+        },
+        {
+          "feature": "mom_8v26",
+          "importance": 0.0397
+        },
+        {
+          "feature": "lag52_rel",
+          "importance": 0.0366
+        },
+        {
+          "feature": "lag26_rel",
+          "importance": 0.0354
+        }
+      ]
+    }
+  },
+  "sample_live_forecasts": {
+    "sunscreen": {
+      "topic": "sunscreen",
+      "article": "Sunscreen",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "sunscreen spf uv skincare summer tan",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 4114.0,
+      "recent_8w_median_views": 1204.0,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0882,
+      "forecast_lift_pct": 9.2,
+      "forecast_1w_pct": 3.3,
+      "forecast_8w_pct": 11.4,
+      "interval_80_pct": [
+        -2.9,
+        18.9
+      ],
+      "direction": "rising"
+    },
+    "acne": {
+      "topic": "acne",
+      "article": "Acne",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "acne pimples skincare college teen",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 5961.0,
+      "recent_8w_median_views": 2022.5,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.1657,
+      "forecast_lift_pct": 18.0,
+      "forecast_1w_pct": 20.0,
+      "forecast_8w_pct": 16.5,
+      "interval_80_pct": [
+        -0.3,
+        38.7
+      ],
+      "direction": "rising"
+    },
+    "niacinamide": {
+      "topic": "niacinamide",
+      "article": "Nicotinamide",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "niacinamide skincare serum pores acne",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 5930.0,
+      "recent_8w_median_views": 1785.8,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0045,
+      "forecast_lift_pct": 0.5,
+      "forecast_1w_pct": -7.8,
+      "forecast_8w_pct": 5.4,
+      "interval_80_pct": [
+        -6.4,
+        20.1
+      ],
+      "direction": "stable"
+    },
+    "ayurveda": {
+      "topic": "ayurveda",
+      "article": "Ayurveda",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "ayurveda herbal natural skincare wellness india",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 14371.0,
+      "recent_8w_median_views": 5395.0,
+      "status": "forecast_active",
+      "forecast_lift_log": -0.0322,
+      "forecast_lift_pct": -3.2,
+      "forecast_1w_pct": -9.8,
+      "forecast_8w_pct": 3.8,
+      "interval_80_pct": [
+        -15.1,
+        14.8
+      ],
+      "direction": "stable"
+    },
+    "diwali": {
+      "topic": "diwali",
+      "article": "Diwali",
+      "lang": "en",
+      "category": "festival_india",
+      "keywords": "diwali india festive gift sale",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 16994.0,
+      "recent_8w_median_views": 12763.5,
+      "status": "forecast_active",
+      "forecast_lift_log": -0.2266,
+      "forecast_lift_pct": -20.3,
+      "forecast_1w_pct": -23.2,
+      "forecast_8w_pct": -14.2,
+      "interval_80_pct": [
+        -36.2,
+        -8.3
+      ],
+      "direction": "cooling"
+    },
+    "holi": {
+      "topic": "holi",
+      "article": "Holi",
+      "lang": "en",
+      "category": "festival_india",
+      "keywords": "holi india color festival sunscreen skincare",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 14406.0,
+      "recent_8w_median_views": 6629.8,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.1614,
+      "forecast_lift_pct": 17.5,
+      "forecast_1w_pct": -1.2,
+      "forecast_8w_pct": 56.1,
+      "interval_80_pct": [
+        -11.6,
+        32.5
+      ],
+      "direction": "rising"
+    },
+    "ipl cricket": {
+      "topic": "ipl cricket",
+      "article": "Indian_Premier_League",
+      "lang": "en",
+      "category": "sports_india",
+      "keywords": "ipl cricket india sports launch campaign",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 26647.0,
+      "recent_8w_median_views": 14166.4,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.1746,
+      "forecast_lift_pct": 19.1,
+      "forecast_1w_pct": 9.3,
+      "forecast_8w_pct": 39.8,
+      "interval_80_pct": [
+        12.2,
+        86.9
+      ],
+      "direction": "rising"
+    },
+    "nykaa": {
+      "topic": "nykaa",
+      "article": "Nykaa",
+      "lang": "en",
+      "category": "beauty",
+      "keywords": "nykaa beauty skincare india shopping",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 3552.0,
+      "recent_8w_median_views": 870.5,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0295,
+      "forecast_lift_pct": 3.0,
+      "forecast_1w_pct": -1.6,
+      "forecast_8w_pct": 4.8,
+      "interval_80_pct": [
+        -8.8,
+        20.4
+      ],
+      "direction": "stable"
+    },
+    "ceramide": {
+      "topic": "ceramide",
+      "article": "Ceramide",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "ceramide barrier moisturizer skincare",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 2214.0,
+      "recent_8w_median_views": 866.5,
+      "status": "forecast_active",
+      "forecast_lift_log": -0.0919,
+      "forecast_lift_pct": -8.8,
+      "forecast_1w_pct": -18.8,
+      "forecast_8w_pct": -6.9,
+      "interval_80_pct": [
+        -17.8,
+        9.8
+      ],
+      "direction": "cooling"
+    },
+    "kajal": {
+      "topic": "kajal",
+      "article": "Kohl_(cosmetics)",
+      "lang": "en",
+      "category": "beauty",
+      "keywords": "kajal kohl eye makeup india beauty",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 3441.0,
+      "recent_8w_median_views": 1962.4,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0563,
+      "forecast_lift_pct": 5.8,
+      "forecast_1w_pct": 3.7,
+      "forecast_8w_pct": 5.3,
+      "interval_80_pct": [
+        -4.4,
+        19.9
+      ],
+      "direction": "stable"
+    },
+    "yoga (hi)": {
+      "topic": "yoga (hi)",
+      "article": "\u092f\u094b\u0917",
+      "lang": "hi",
+      "category": "fitness_hi",
+      "keywords": "yoga fitness india wellness hindi",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 3976.0,
+      "recent_8w_median_views": 318.9,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.2016,
+      "forecast_lift_pct": 22.3,
+      "forecast_1w_pct": 18.4,
+      "forecast_8w_pct": 33.4,
+      "interval_80_pct": [
+        0.9,
+        73.7
+      ],
+      "direction": "rising"
+    }
+  },
+  "limitations": [
+    "Wikipedia pageviews (CC0) are a public demand proxy, not private Instagram hashtag volume.",
+    "Sudden viral shocks or unannounced brand events cannot be predicted solely from historical demand curves.",
+    "Topics below minimum history thresholds (<12 active weeks or <50 median weekly views) are automatically muted."
+  ]
+}

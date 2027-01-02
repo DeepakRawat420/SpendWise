@@ -1,0 +1,369 @@
+{
+  "model_version": "trend-scout-v2",
+  "trained_at_utc": "2027-01-02T05:38:56.073885+00:00",
+  "source": "Wikimedia Pageviews REST API (EN + HI Wikipedia, CC0, 2018-2026)",
+  "topics_active": 59,
+  "rows_weekly_total": 27671,
+  "splits": {
+    "train_le_2023": 15399,
+    "val_2024": 3068,
+    "test_2025_2026": 5900
+  },
+  "validation_comparison": {
+    "naive_persistence": {
+      "mae_log": 0.1745,
+      "rmse_log": 0.38,
+      "r2": -0.0,
+      "direction_acc": 0.4511,
+      "sign_acc_nonzero": 0.0
+    },
+    "seasonal_naive_52w": {
+      "mae_log": 0.1834,
+      "rmse_log": 0.3592,
+      "r2": 0.1063,
+      "direction_acc": 0.5121,
+      "sign_acc_nonzero": 0.6841
+    },
+    "ridge": {
+      "mae_log": 0.1297,
+      "rmse_log": 0.2409,
+      "r2": 0.5983,
+      "direction_acc": 0.6023,
+      "sign_acc_nonzero": 0.8272
+    },
+    "hist_gbr": {
+      "mae_log": 0.1195,
+      "rmse_log": 0.2188,
+      "r2": 0.6684,
+      "direction_acc": 0.6138,
+      "sign_acc_nonzero": 0.8201
+    },
+    "catboost": {
+      "mae_log": 0.118,
+      "rmse_log": 0.2163,
+      "r2": 0.676,
+      "direction_acc": 0.6229,
+      "sign_acc_nonzero": 0.8325
+    },
+    "lightgbm": {
+      "mae_log": 0.119,
+      "rmse_log": 0.213,
+      "r2": 0.6857,
+      "direction_acc": 0.6186,
+      "sign_acc_nonzero": 0.8207
+    },
+    "gbdt_ensemble": {
+      "mae_log": 0.1173,
+      "rmse_log": 0.2125,
+      "r2": 0.6873,
+      "direction_acc": 0.6203,
+      "sign_acc_nonzero": 0.8254
+    }
+  },
+  "selected_model": "gbdt_ensemble",
+  "cqr_adjustment_log": 0.01958,
+  "test_baselines": {
+    "naive_persistence": {
+      "mae_log": 0.1896,
+      "rmse_log": 0.3583,
+      "r2": -0.0004,
+      "direction_acc": 0.4153,
+      "sign_acc_nonzero": 0.0
+    },
+    "seasonal_naive_52w": {
+      "mae_log": 0.202,
+      "rmse_log": 0.3713,
+      "r2": -0.0745,
+      "direction_acc": 0.5076,
+      "sign_acc_nonzero": 0.6919
+    }
+  },
+  "test_selected_cqr": {
+    "mae_log": 0.1413,
+    "rmse_log": 0.2461,
+    "r2": 0.528,
+    "direction_acc": 0.5864,
+    "sign_acc_nonzero": 0.7849,
+    "interval_80_coverage": 0.7461,
+    "mean_width_log": 0.3813,
+    "vs_persistence_rmse_pct": 31.31,
+    "vs_seasonal_naive_rmse_pct": 33.72
+  },
+  "top_features": [
+    {
+      "feature": "slope_4w",
+      "importance": 0.2379
+    },
+    {
+      "feature": "yoy_expected_lift",
+      "importance": 0.1524
+    },
+    {
+      "feature": "roll8_std",
+      "importance": 0.0708
+    },
+    {
+      "feature": "mom_4v52",
+      "importance": 0.0555
+    },
+    {
+      "feature": "roll4_vs_roll8",
+      "importance": 0.0503
+    },
+    {
+      "feature": "lag52_rel",
+      "importance": 0.0394
+    },
+    {
+      "feature": "lag1_rel",
+      "importance": 0.0365
+    },
+    {
+      "feature": "log_recent_med",
+      "importance": 0.0345
+    },
+    {
+      "feature": "lag12_rel",
+      "importance": 0.0335
+    },
+    {
+      "feature": "mom_4v12",
+      "importance": 0.0325
+    }
+  ],
+  "sample_live_forecasts": {
+    "acne": {
+      "topic": "acne",
+      "article": "Acne",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "acne pimples skincare college teen",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 5961.0,
+      "recent_8w_median_views": 2022.5,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.1498,
+      "forecast_lift_pct": 16.2,
+      "interval_80_pct": [
+        0.2,
+        46.5
+      ],
+      "direction": "rising"
+    },
+    "air fryer": {
+      "topic": "air fryer",
+      "article": "Air_fryer",
+      "lang": "en",
+      "category": "food",
+      "keywords": "air fryer kitchen appliance cooking",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 9305.0,
+      "recent_8w_median_views": 955.6,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0065,
+      "forecast_lift_pct": 0.7,
+      "interval_80_pct": [
+        -20.6,
+        20.7
+      ],
+      "direction": "stable"
+    },
+    "aloe vera": {
+      "topic": "aloe vera",
+      "article": "Aloe_vera",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "aloe vera gel soothing skincare india",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 12122.0,
+      "recent_8w_median_views": 3646.0,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0165,
+      "forecast_lift_pct": 1.7,
+      "interval_80_pct": [
+        -7.9,
+        11.9
+      ],
+      "direction": "stable"
+    },
+    "athleisure": {
+      "topic": "athleisure",
+      "article": "Athleisure",
+      "lang": "en",
+      "category": "fashion",
+      "keywords": "athleisure gym activewear fashion",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 1674.0,
+      "recent_8w_median_views": 938.0,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0625,
+      "forecast_lift_pct": 6.4,
+      "interval_80_pct": [
+        -15.2,
+        23.6
+      ],
+      "direction": "stable"
+    },
+    "ayurveda": {
+      "topic": "ayurveda",
+      "article": "Ayurveda",
+      "lang": "en",
+      "category": "skincare",
+      "keywords": "ayurveda herbal natural skincare wellness india",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 14371.0,
+      "recent_8w_median_views": 5395.0,
+      "status": "forecast_active",
+      "forecast_lift_log": -0.0026,
+      "forecast_lift_pct": -0.3,
+      "interval_80_pct": [
+        -10.5,
+        13.2
+      ],
+      "direction": "stable"
+    },
+    "ayurveda (hi)": {
+      "topic": "ayurveda (hi)",
+      "article": "\u0906\u092f\u0941\u0930\u094d\u0935\u0947\u0926",
+      "lang": "hi",
+      "category": "skincare_hi",
+      "keywords": "ayurveda skincare herbal india hindi",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 2726.0,
+      "recent_8w_median_views": 348.5,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0858,
+      "forecast_lift_pct": 9.0,
+      "interval_80_pct": [
+        -11.2,
+        27.5
+      ],
+      "direction": "rising"
+    },
+    "biryani": {
+      "topic": "biryani",
+      "article": "Biryani",
+      "lang": "en",
+      "category": "food",
+      "keywords": "biryani food india restaurant delivery",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 13628.0,
+      "recent_8w_median_views": 5528.8,
+      "status": "forecast_active",
+      "forecast_lift_log": -0.0208,
+      "forecast_lift_pct": -2.1,
+      "interval_80_pct": [
+        -10.6,
+        11.9
+      ],
+      "direction": "stable"
+    },
+    "bollywood": {
+      "topic": "bollywood",
+      "article": "Bollywood",
+      "lang": "en",
+      "category": "entertainment_india",
+      "keywords": "bollywood movie celebrity india",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 5648.0,
+      "recent_8w_median_views": 2044.5,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0304,
+      "forecast_lift_pct": 3.1,
+      "interval_80_pct": [
+        -6.2,
+        15.1
+      ],
+      "direction": "stable"
+    },
+    "bubble tea": {
+      "topic": "bubble tea",
+      "article": "Bubble_tea",
+      "lang": "en",
+      "category": "food",
+      "keywords": "bubble tea boba drink college",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 15696.0,
+      "recent_8w_median_views": 5148.0,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0381,
+      "forecast_lift_pct": 3.9,
+      "interval_80_pct": [
+        -4.3,
+        20.6
+      ],
+      "direction": "stable"
+    },
+    "cold brew coffee": {
+      "topic": "cold brew coffee",
+      "article": "Cold_brew_coffee",
+      "lang": "en",
+      "category": "food",
+      "keywords": "cold brew coffee cafe summer",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 1363.0,
+      "recent_8w_median_views": 1423.9,
+      "status": "forecast_active",
+      "forecast_lift_log": -0.128,
+      "forecast_lift_pct": -12.0,
+      "interval_80_pct": [
+        -29.7,
+        3.8
+      ],
+      "direction": "cooling"
+    },
+    "cosmetics": {
+      "topic": "cosmetics",
+      "article": "Cosmetics",
+      "lang": "en",
+      "category": "beauty",
+      "keywords": "cosmetics makeup beauty glam",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 7390.0,
+      "recent_8w_median_views": 1950.5,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0568,
+      "forecast_lift_pct": 5.8,
+      "interval_80_pct": [
+        -5.0,
+        21.8
+      ],
+      "direction": "stable"
+    },
+    "creatine": {
+      "topic": "creatine",
+      "article": "Creatine",
+      "lang": "en",
+      "category": "fitness",
+      "keywords": "creatine gym fitness supplement protein",
+      "latest_week_utc": "2026-12-27",
+      "active_weeks": 469,
+      "median_weekly_views": 11746.0,
+      "recent_8w_median_views": 5326.6,
+      "status": "forecast_active",
+      "forecast_lift_log": 0.0103,
+      "forecast_lift_pct": 1.0,
+      "interval_80_pct": [
+        -6.7,
+        15.4
+      ],
+      "direction": "stable"
+    }
+  },
+  "limitations": [
+    "Wikipedia pageviews are a public CC0 proxy for consumer/topic interest, not direct Instagram hashtag counts.",
+    "Sudden viral shocks or unannounced brand campaigns cannot be anticipated solely from historical search curves.",
+    "Hindi Wikipedia traffic is lower volume than English; topics below minimum thresholds are automatically muted."
+  ]
+}
