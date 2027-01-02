@@ -2,6 +2,8 @@
 
 India-first AI-native creator campaign co-pilot (**Instagram primary**, **2026–2027 IG follower growth**, **Facebook**, **YouTube India & 2025–2026 YouTube Shorts**; **zero TikTok data**). Built for **EnCode × Live2.ai — Spend It Right**.
 
+> **Complete verified ML stats & dataset inventory:** [ML_MODEL_STATS.md](ML_MODEL_STATS.md) · [Model Card](ml/reports/model_card.md) · [Data Dictionary](docs/data-dictionary.md)
+
 A brand manager enters a plain-language goal (e.g., *"Sunscreen for college students, ₹10 lakh."*). SpendWise returns a risk-adjusted spending plan with **creator-specific 80% Mondrian CQR intervals**, **jointly simulated campaign totals**, **Tension Badges** when specialist agents disagree, **live counterfactual pushback**, **Wave-2 reserve checks**, and a **Time Machine** comparison against a naive most-followed baseline.
 
 ---
