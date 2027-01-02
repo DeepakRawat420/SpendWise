@@ -9,7 +9,7 @@ import {
   skeletonTableHtml,
 } from "../ui.js";
 
-initAppShell({ activeKey: "models", pageTitle: "Model Benchmarks" });
+initAppShell({ activeKey: "benchmarks", pageTitle: "Model Benchmarks" });
 
 const container = document.getElementById("models-content");
 

@@ -2,7 +2,7 @@
 
 India-first AI-native creator campaign co-pilot (**Instagram primary**, **2026–2027 IG follower growth**, **Facebook**, **YouTube India & 2025–2026 YouTube Shorts**; **zero TikTok data**). Built for **EnCode × Live2.ai — Spend It Right**.
 
-> **Complete verified ML stats & dataset inventory:** [ML_MODEL_STATS.md](ML_MODEL_STATS.md) · [Model Card](ml/reports/model_card.md) · [Data Dictionary](docs/data-dictionary.md)
+> **Complete verified ML stats & dataset inventory:** [docs/model-stats.md](docs/model-stats.md) · [Model Card](ml/reports/model_card.md) · [Data Dictionary](docs/data-dictionary.md)
 
 A brand manager enters a plain-language goal (e.g., *"Sunscreen for college students, ₹10 lakh."*). SpendWise returns a risk-adjusted spending plan with **creator-specific 80% Mondrian CQR intervals**, **jointly simulated campaign totals**, **Tension Badges** when specialist agents disagree, **live counterfactual pushback**, **Wave-2 reserve checks**, and a **Time Machine** comparison against a naive most-followed baseline.
 
@@ -73,12 +73,31 @@ See [ml/reports/model_card.md](ml/reports/model_card.md) and [docs/data-dictiona
 
 ---
 
+## Project Structure
+
+```text
+SpendWise/
+├── backend/app/          FastAPI server, agents (trend_scout, campaign_auditor), optimizer, orchestrator, services
+├── frontend/             Vite multi-page SaaS app (index, planner, estimator, trends, benchmarks, methodology)
+├── ml/
+│   ├── artifacts/        Trained model binaries (.joblib)
+│   ├── data/             curated/ schema + pool, processed/, raw/ (gitignored)
+│   ├── reports/          Active evaluation reports + model_card.md (archive/ holds older v1-v3 reports)
+│   └── src/              Active training, feature, eval & inference modules (archive/ holds superseded scripts)
+├── docs/                 API contract, architecture, data dictionary, provenance & model stats
+└── tests/                Pytest regression suite
+```
+
 ## Key API Endpoints
 
-- `GET /` — Single-screen conversational SpendWise Co-Pilot UI (`frontend/index.html`)
+- `GET /` — Editorial landing page (`frontend/index.html`)
+- `GET /planner.html` — 4-step guided Campaign Planner
+- `GET /estimator.html` — Single-creator Deal Estimator (`POST /api/predict`)
+- `GET /trends.html` — Near-term 1-week Trend Signals (`GET /api/trends`)
+- `GET /benchmarks.html` — Model Benchmarks & baseline comparisons (`GET /api/models/summary`)
+- `GET /methodology.html` — Methodology, pre-booking checklist & Reference Pool tab (`GET /api/creators/directory`)
 - `GET /api/health` — Server + active model versions (`v4 / v3 / v3`)
 - `GET /api/llm-status` — Active cloud LLM provider (never exposes secrets)
-- `GET /api/models/summary` — Full verified JSON evaluation reports for all 3 ML models
 - `POST /api/goal-plan` — Conversational planning, pushback diffs, Wave-2 check-ins, and Time Machine baseline
 - `POST /api/predict` — Direct multi-platform inference (`instagram`, `instagram_growth`, `youtube_india`, `youtube_shorts`, `facebook`)
 - `POST /api/plan` — Structured JSON planning endpoint

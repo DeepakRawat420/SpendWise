@@ -27,4 +27,4 @@
 | `observation_timestamp` | `ISO-8601 UTC` | Exact UTC timestamp when metrics were observed |
 
 ## Optional `pricing` Block
-See [data_provenance_and_pricing.md](file:///d:/Projects/spendwise-iitg/docs/data_provenance_and_pricing.md) for `estimated_fee_inr`, `fee_min_inr`, `fee_max_inr`, `fee_type`, `fee_source`, and `fee_confidence`. When omitted, SpendWise attaches an unverified `internal_heuristic_estimate` (`fee_confidence = "low"`).
+See [data-provenance-and-pricing.md](file:///d:/Projects/spendwise-iitg/docs/data-provenance-and-pricing.md) for `estimated_fee_inr`, `fee_min_inr`, `fee_max_inr`, `fee_type`, `fee_source`, and `fee_confidence`. When omitted, SpendWise attaches an unverified `internal_heuristic_estimate` (`fee_confidence = "low"`).

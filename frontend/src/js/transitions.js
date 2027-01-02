@@ -17,6 +17,8 @@ const ROUTE_LABELS = {
   "/planner.html": "Campaign Planner",
   "/estimator.html": "Deal Estimator",
   "/trends.html": "Trend Signals",
+  "/benchmarks.html": "Model Benchmarks",
+  "/methodology.html": "Methodology & Data",
   "/models.html": "Model Benchmarks",
   "/provenance.html": "Methodology & Data",
   "/creators.html": "Reference Pool",

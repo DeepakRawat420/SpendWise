@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -123,24 +123,34 @@ def serve_estimator_page() -> str:
     return _serve_page("estimator.html")
 
 
-@app.get("/creators.html", response_class=HTMLResponse)
-def serve_creators_page() -> str:
-    return _serve_page("creators.html")
+@app.get("/benchmarks.html", response_class=HTMLResponse)
+def serve_benchmarks_page() -> str:
+    return _serve_page("benchmarks.html")
+
+
+@app.get("/methodology.html", response_class=HTMLResponse)
+def serve_methodology_page() -> str:
+    return _serve_page("methodology.html")
+
+
+@app.get("/creators.html")
+def redirect_creators_page() -> RedirectResponse:
+    return RedirectResponse(url="/methodology.html?tab=pool", status_code=307)
+
+
+@app.get("/models.html")
+def redirect_models_page() -> RedirectResponse:
+    return RedirectResponse(url="/benchmarks.html", status_code=307)
+
+
+@app.get("/provenance.html")
+def redirect_provenance_page() -> RedirectResponse:
+    return RedirectResponse(url="/methodology.html", status_code=307)
 
 
 @app.get("/trends.html", response_class=HTMLResponse)
 def serve_trends_page() -> str:
     return _serve_page("trends.html")
-
-
-@app.get("/models.html", response_class=HTMLResponse)
-def serve_models_page() -> str:
-    return _serve_page("models.html")
-
-
-@app.get("/provenance.html", response_class=HTMLResponse)
-def serve_provenance_page() -> str:
-    return _serve_page("provenance.html")
 
 
 @app.get("/api/creators/directory")

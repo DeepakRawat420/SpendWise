@@ -833,9 +833,9 @@ function openCreatorModal(c, triggerEl) {
     ${(audit.evidence || []).length ? `<div style="font-size:0.84rem;color:var(--ink-muted);"><strong>Quality check:</strong> ${escapeHtml(scrubNamedCreators(audit.evidence.join(" ")))}</div>` : ""}
     ${
       profileUrl
-        ? `<div><a class="btn btn-sm btn-primary" href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer">Open Channel Profile</a> <a class="btn btn-sm" href="/provenance.html?tab=pool">View 5 Recent Videos</a></div>`
+        ? `<div><a class="btn btn-sm btn-primary" href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer">Open Channel Profile</a> <a class="btn btn-sm" href="/methodology.html?tab=pool">View 5 Recent Videos</a></div>`
         : isAnonymizedEstimate(c)
-        ? `<div style="font-size:0.82rem;color:var(--ink-muted);">Real creator identity is hidden beside estimated planning budgets. Visit <a href="/provenance.html?tab=pool">Methodology &amp; Data</a> to inspect public profiles separately (labeled Quote required).</div>`
+        ? `<div style="font-size:0.82rem;color:var(--ink-muted);">Real creator identity is hidden beside estimated planning budgets. Visit <a href="/methodology.html?tab=pool">Methodology &amp; Data</a> to inspect public profiles separately (labeled Quote required).</div>`
         : `<div style="font-size:0.82rem;color:var(--ink-muted);">Sample Instagram profile used for planning demonstrations.</div>`
     }
   `;

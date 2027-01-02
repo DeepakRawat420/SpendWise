@@ -22,7 +22,7 @@ import {
   toggleShortlist,
 } from "../workspace.js";
 
-initAppShell({ activeKey: "provenance", pageTitle: "Methodology & Data" });
+initAppShell({ activeKey: "methodology", pageTitle: "Methodology & Data" });
 
 const el = (id) => document.getElementById(id);
 

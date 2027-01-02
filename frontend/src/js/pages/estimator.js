@@ -208,7 +208,7 @@ async function runEstimate() {
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-sm btn-primary" href="/planner.html">Build Full Campaign Plan</a>
-          <a class="btn btn-sm" href="/models.html">View Accuracy Benchmarks</a>
+          <a class="btn btn-sm" href="/benchmarks.html">View Accuracy Benchmarks</a>
         </div>
       </section>
     `;

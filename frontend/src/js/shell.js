@@ -43,14 +43,14 @@ const NAV_GROUPS = [
     label: "Validation",
     items: [
       {
-        href: "/models.html",
-        key: "models",
+        href: "/benchmarks.html",
+        key: "benchmarks",
         title: "Model Benchmarks",
         icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 14.5V9M7.2 14.5V5.5M11.4 14.5V7.8M15.5 14.5V3.5"/></svg>`,
       },
       {
-        href: "/provenance.html",
-        key: "provenance",
+        href: "/methodology.html",
+        key: "methodology",
         title: "Methodology & Data",
         showShortlistBadge: true,
         icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 2.2l6 2.3v4.4c0 3.4-2.6 5.9-6 7-3.4-1.1-6-3.6-6-7V4.5L9 2.2Z"/><path d="M6.6 9.2l1.6 1.6 3.2-3.4"/></svg>`,
@@ -127,7 +127,7 @@ function mountShortlistDrawer() {
           <h3 style="font-size:1.3rem;">No creators saved yet</h3>
           <p style="font-size:0.84rem;">Click Save on any creator in the Planner or Directory to compare costs and export a shortlist.</p>
           <div class="state-actions">
-            <a class="btn btn-sm btn-primary" href="/provenance.html?tab=pool">Open Reference Pool</a>
+            <a class="btn btn-sm btn-primary" href="/methodology.html?tab=pool">Open Reference Pool</a>
           </div>
         </div>`;
       foot.innerHTML = `<a class="btn btn-sm" href="/planner.html">Open Campaign Planner</a>`;
@@ -251,9 +251,9 @@ function mountCommandPalette(openShortlist) {
     { group: "Pages", label: "Campaign Planner", sub: "Setup & budget split", run: () => { window.location.href = "/planner.html"; } },
     { group: "Pages", label: "Deal Estimator", sub: "Check a single creator quote", run: () => { window.location.href = "/estimator.html"; } },
     { group: "Pages", label: "Trend Signals", sub: "Near-term demand", run: () => { window.location.href = "/trends.html"; } },
-    { group: "Pages", label: "Model Benchmarks", sub: "Accuracy tests", run: () => { window.location.href = "/models.html"; } },
-    { group: "Pages", label: "Methodology & Data", sub: "Rules, checklist & reference pool", run: () => { window.location.href = "/provenance.html"; } },
-    { group: "Pages", label: "Reference Creator Pool", sub: "15 verified · 15 sample", run: () => { window.location.href = "/provenance.html?tab=pool"; } },
+    { group: "Pages", label: "Model Benchmarks", sub: "Accuracy tests", run: () => { window.location.href = "/benchmarks.html"; } },
+    { group: "Pages", label: "Methodology & Data", sub: "Rules, checklist & reference pool", run: () => { window.location.href = "/methodology.html"; } },
+    { group: "Pages", label: "Reference Creator Pool", sub: "15 verified · 15 sample", run: () => { window.location.href = "/methodology.html?tab=pool"; } },
     { group: "Pages", label: "SpendWise Home", sub: "Landing page", run: () => { window.location.href = "/"; } },
     { group: "Actions", label: "Open Saved Shortlist", sub: "Review saved creators", run: () => { close(); openShortlist(); } },
     { group: "Actions", label: "Export Shortlist CSV", sub: "Download spreadsheet", run: () => { close(); exportShortlistCsv(); } },
@@ -274,7 +274,7 @@ function mountCommandPalette(openShortlist) {
         group: "Reference Pool",
         label: `${c.creator_name || c.creator_id}${c.verified_handle ? ` (${c.verified_handle})` : ""}`,
         sub: `${fmtPlatform(c.platform)} · ${c.provenance?.is_verified_public ? `${fmtCompact(c.followers)} subs` : "Sample profile"}`,
-        run: () => { window.location.href = "/provenance.html?tab=pool"; },
+        run: () => { window.location.href = "/methodology.html?tab=pool"; },
       }));
 
     visibleItems = [...matched, ...creatorItems];
