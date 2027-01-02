@@ -79,3 +79,62 @@ def test_predict_post_performance_rejects_invalid_inputs() -> None:
 
     with pytest.raises(ValueError, match="negative"):
         predict_post_performance({"followers": -10})
+
+
+def test_predict_multiplatform_india_first_routes() -> None:
+    """Verify YouTube India and Facebook routes return valid CQR 80% intervals."""
+    yt = predict_post_performance(
+        {
+            "platform": "youtube_india",
+            "historical_avg_views": 180000,
+            "historical_avg_likes": 9500,
+            "prior_post_count": 12,
+            "title": "Best Sunscreen for Indian Summer!",
+            "hashtag_count": 5,
+        }
+    )
+    assert yt["model_version"] == "influencer-intel-v4"
+    assert yt["uncertainty_method"] == "split_cqr_multiquantile_80pct"
+    assert yt["uncertainty"]["views_lower"] <= yt["predicted_views"] <= yt["uncertainty"]["views_upper"]
+    assert yt["uncertainty"]["likes_lower"] <= yt["predicted_likes"] <= yt["uncertainty"]["likes_upper"]
+    assert "youtube_india_views" in yt["submodels_used"]
+
+    fb = predict_post_performance(
+        {
+            "platform": "facebook",
+            "status_type": "video",
+            "historical_avg_reactions": 240,
+            "historical_avg_shares": 18,
+            "prior_post_count": 15,
+        }
+    )
+    assert fb["model_version"] == "influencer-intel-v4"
+    assert fb["uncertainty"]["likes_lower"] <= fb["predicted_likes"] <= fb["uncertainty"]["likes_upper"]
+    assert fb["uncertainty"]["shares_lower"] <= fb["predicted_shares"] <= fb["uncertainty"]["shares_upper"]
+    assert "facebook_shares" in fb["submodels_used"]
+
+    sh = predict_post_performance(
+        {
+            "platform": "youtube_shorts",
+            "historical_avg_views": 250000,
+            "length_sec": 38,
+            "title": "Summer Sunscreen Routine #skincare",
+            "prior_post_count": 6,
+        }
+    )
+    assert sh["model_version"] == "influencer-intel-v4"
+    assert sh["uncertainty"]["views_lower"] <= sh["predicted_views"] <= sh["uncertainty"]["views_upper"]
+    assert "youtube_shorts_2026_views" in sh["submodels_used"]
+
+    gr = predict_post_performance(
+        {
+            "platform": "instagram_growth",
+            "followers": 250000,
+            "past_7d_bps": 18.0,
+            "past_14d_bps": 32.0,
+            "prior_post_count": 10,
+        }
+    )
+    assert gr["model_version"] == "influencer-intel-v4"
+    assert gr["uncertainty"]["growth_14d_bps_lower"] <= gr["predicted_follower_growth_14d_bps"] <= gr["uncertainty"]["growth_14d_bps_upper"]
+    assert "instagram_follower_growth_2027" in gr["submodels_used"]

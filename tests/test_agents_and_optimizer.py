@@ -43,9 +43,58 @@ def test_trend_scout_handles_sparse_campaign_keywords() -> None:
             "location": "India",
         }
     )
-    assert report["trend_scout_version"] == "trend-scout-v1"
+    assert report["trend_scout_version"] == "trend-scout-v3"
+    assert report["status"] == "ok"
+    assert report["muted"] is False
+    assert isinstance(report["relevant_topics"], list) and len(report["relevant_topics"]) >= 1
+    assert report["relevant_topics"][0]["momentum_status"] == "ml_forecast_4w_cqr80"
+    assert report["relevant_topics"][0]["forecast_1w_pct"] is not None
+    assert report["relevant_topics"][0]["forecast_8w_pct"] is not None
     assert isinstance(report["top_hashtags"], list)
     assert len(report["limitations"]) > 0
+
+    # Verify automatic muting guardrail on completely unknown/thin topic
+    muted_report = analyze_trends(
+        {
+            "category": "zzznonexistentmicrotopic999",
+            "objective": "",
+            "target_audience": "",
+            "location": "",
+        }
+    )
+    assert muted_report["muted"] is True
+    assert muted_report["relevant_topics"] == []
+
+
+def test_campaign_auditor_v2_full_history_mode() -> None:
+    # Account with full post history (bursty zero-comment pattern -> reviewed, never called fraud)
+    res = audit_creator(
+        {
+            "creator_id": "ig_hist_check",
+            "userFollowerCount": 5000,
+            "userFollowingCount": 6800,
+            "userMediaCount": 120,
+            "userBiographyLength": 0,
+            "usernameLength": 14,
+            "usernameDigitCount": 5,
+            "userHasExternalUrl": 0,
+            "userHasHighlighReels": 0,
+            "userTagsCount": 0,
+            "mediaLikeNumbers": [150, 148, 152, 149, 151],
+            "mediaCommentNumbers": [0, 0, 0, 0, 0],
+            "mediaCommentsAreDisabled": [0, 0, 0, 0, 0],
+            "mediaHashtagNumbers": [28, 30, 29, 27, 30],
+            "mediaHasLocationInfo": [0, 0, 0, 0, 0],
+            "mediaUploadTimes": [1700000000, 1700000600, 1700001200, 1700001800, 1700002400],
+            "historical_avg_likes": 150,
+            "historical_avg_comments": 0,
+        }
+    )
+    assert res["auditor_version"] == "campaign-auditor-v3"
+    assert res["automated_review_prob"] is not None
+    assert res["automated_scale_invariant_prob"] is not None
+    assert res["requires_human_review"] is True
+    assert "human verification" in " ".join(res["limitations"]).lower()
 
 
 def test_optimizer_never_exceeds_budget_and_excludes_elevated_risk() -> None:
