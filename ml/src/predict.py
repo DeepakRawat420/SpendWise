@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -35,8 +36,10 @@ DEFAULT_ARTIFACT_V1 = Path("ml/artifacts/influencer_intel_v1.joblib")
 DEFAULT_ARTIFACT_V2 = Path("ml/artifacts/influencer_intel_v2.joblib")
 DEFAULT_ARTIFACT_V3 = Path("ml/artifacts/influencer_intel_v3.joblib")
 DEFAULT_ARTIFACT_V4 = Path("ml/artifacts/influencer_intel_v4.joblib")
+DEFAULT_ARTIFACT_V5_EXP = Path("ml/artifacts/influencer_intel_v5_exp.joblib")
 
 SUPPORTED_MODEL_VERSIONS = {
+    "influencer-intel-v5-exp": DEFAULT_ARTIFACT_V5_EXP,
     "influencer-intel-v4": DEFAULT_ARTIFACT_V4,
     "influencer-intel-v3": DEFAULT_ARTIFACT_V3,
     "influencer-intel-v2": DEFAULT_ARTIFACT_V2,
@@ -60,9 +63,288 @@ def load_artifact_bundle(artifact_path: str) -> dict[str, Any]:
 
 
 def _safe_log1p(val: Any) -> float:
-    if val is None:
+    if val is None or isinstance(val, bool):
         return np.nan
-    return float(np.log1p(max(float(val), 0.0)))
+    try:
+        fval = float(val)
+    except (TypeError, ValueError):
+        return np.nan
+    if not math.isfinite(fval) or fval < 0:
+        return np.nan
+    return float(np.log1p(fval))
+
+
+def _ensure_finite_count_triple(pred_raw: float, lo_raw: float, hi_raw: float) -> tuple[int, int, int]:
+    """Convert log1p bounds to finite, non-negative, monotonic integer counts."""
+    if not (math.isfinite(pred_raw) and math.isfinite(lo_raw) and math.isfinite(hi_raw)):
+        raise ValueError("Model produced non-finite prediction output.")
+    pred_cnt = max(0, int(round(float(np.expm1(np.clip(pred_raw, 0.0, 20.0))))))
+    lo_cnt = max(0, int(round(float(np.expm1(np.clip(lo_raw, 0.0, 20.0))))))
+    hi_cnt = max(pred_cnt, int(round(float(np.expm1(np.clip(hi_raw, 0.0, 20.0))))))
+    lo_cnt = min(lo_cnt, pred_cnt)
+    return pred_cnt, lo_cnt, hi_cnt
+
+
+def _predict_v5_exp_entry(
+    entry: dict[str, Any],
+    row_dict: dict[str, float],
+    raw_baseline_log: float | None = None,
+    follower_tier: int | None = None,
+    use_mondrian: bool = True,
+    force_model_key: str | None = None,
+) -> tuple[int, int, int]:
+    """Predict count + independent-cal CQR 80% interval for a v5-exp task dict."""
+    feature_cols = entry["feature_cols"]
+    X = pd.DataFrame([{col: row_dict.get(col, np.nan) for col in feature_cols}], columns=feature_cols)
+
+    tier_map: dict[int, float] = entry["tier_prior_map"]
+    if raw_baseline_log is not None and np.isfinite(raw_baseline_log):
+        base_val = float(raw_baseline_log)
+    elif follower_tier is not None and int(follower_tier) in tier_map:
+        base_val = float(tier_map[int(follower_tier)])
+    else:
+        base_val = float(tier_map.get(-1, 5.0))
+
+    p_models = entry["point_models"]
+    if force_model_key and force_model_key in p_models:
+        pred_delta = float(p_models[force_model_key].predict(X)[0])
+    else:
+        keys = entry["model_keys"]
+        weights = entry["blend_weights"]
+        pred_delta = sum(float(w) * float(p_models[k].predict(X)[0]) for w, k in zip(weights, keys))
+
+    mq = entry["multiquantile_model"]
+    q_vals = np.asarray(mq.predict(X), dtype=float)[0]
+    global_adj = float(entry["cqr_global_cal_indep"])
+    mondrian_map = entry.get("cqr_mondrian_cal_indep") or {}
+    if use_mondrian and follower_tier is not None and int(follower_tier) in mondrian_map:
+        cqr_adj = float(mondrian_map[int(follower_tier)])
+    else:
+        cqr_adj = global_adj
+
+    pred_raw = base_val + pred_delta
+    lo_raw = min(base_val + float(q_vals[0]) - cqr_adj, pred_raw)
+    hi_raw = max(base_val + float(q_vals[2]) + cqr_adj, pred_raw)
+    return _ensure_finite_count_triple(pred_raw, lo_raw, hi_raw)
+
+
+def _predict_v5_exp_ridge_meta(
+    routed_entry: dict[str, Any],
+    row_dict: dict[str, float],
+) -> tuple[int, int, int]:
+    """Regime 0 cold-start prediction using Ridge metadata-only model + indep-cal residual band."""
+    meta_cols = routed_entry["meta_feature_cols"]
+    X_meta = pd.DataFrame([{col: row_dict.get(col, np.nan) for col in meta_cols}], columns=meta_cols)
+    pred_raw = float(routed_entry["ridge_meta_model"].predict(X_meta)[0])
+    hw = float(routed_entry["regime_0_cqr_half_width_log"])
+    return _ensure_finite_count_triple(pred_raw, pred_raw - hw, pred_raw + hw)
+
+
+def _predict_v5_exp_post_performance(
+    features: dict[str, Any],
+    bundle: dict[str, Any],
+    platform: str,
+    has_followers: bool,
+    followers_val: float | None,
+    has_history: bool,
+    has_video_inputs: bool,
+) -> dict[str, Any]:
+    """Run opt-in influencer-intel-v5-exp inference with explicit routing & v4 fallback."""
+    models = bundle["models"]
+    v4_bundle: dict[str, Any] | None = None
+
+    def _get_v4_models() -> dict[str, Any]:
+        nonlocal v4_bundle
+        if v4_bundle is None:
+            v4_bundle = load_artifact_bundle(str(DEFAULT_ARTIFACT_V4))
+        return v4_bundle["models"]
+
+    result: dict[str, Any] = {
+        "predicted_views": None,
+        "predicted_likes": None,
+        "predicted_comments": None,
+        "predicted_shares": None,
+        "predicted_engagement_rate": None,
+        "platform_routed": platform,
+        "uncertainty_method": "independent_cal_split_cqr_80pct",
+        "model_version": bundle["model_version"],
+        "input_quality": "limited",
+        "uncertainty": {},
+        "explanation_features": [],
+        "submodels_used": [],
+        "fallback_submodels_used": [],
+        "routing_regime": None,
+        "feature_contract": "pre_campaign_prediction",
+        "limitations": [],
+    }
+    explanation_names: list[str] = []
+
+    if platform in ("facebook", "youtube_shorts", "instagram_growth"):
+        fb_res = predict_post_performance(features, model_version="influencer-intel-v4")
+        fb_res["requested_model_version"] = bundle["model_version"]
+        fb_res["fallback_submodels_used"] = list(fb_res.get("submodels_used", []))
+        fb_res["limitations"] = [
+            f"Platform '{platform}' is not in influencer-intel-v5-exp scope; delegated cleanly to influencer-intel-v4.",
+            *fb_res.get("limitations", []),
+        ]
+        return fb_res
+
+    if platform == "youtube_india":
+        pred_mode = str(features.get("prediction_mode") or "pre_campaign").lower()
+        is_nowcast = pred_mode == "nowcast"
+        result["feature_contract"] = "post_publication_nowcasting" if is_nowcast else "pre_campaign_prediction"
+        v_key = "youtube_india_views_nowcast" if is_nowcast else "youtube_india_views_pre_campaign"
+        l_key = "youtube_india_likes_nowcast" if is_nowcast else "youtube_india_likes_pre_campaign"
+
+        # Build YT row without synthesizing views from likes * 25.0 in v5-exp
+        yt_features = dict(features)
+        hist_views_provided = np.isfinite(_safe_log1p(features.get("historical_avg_views")))
+        hist_likes_provided = np.isfinite(_safe_log1p(features.get("historical_avg_likes")))
+        yt_row, _, base_l = _extract_yt_india_row(yt_features)
+        base_v = _safe_log1p(features.get("historical_avg_views")) if hist_views_provided else None
+        if not hist_views_provided:
+            yt_row["v_last"] = np.nan
+            yt_row["v_hist_mean"] = np.nan
+            yt_row["v_hist_median"] = np.nan
+            yt_row["v_roll3_mean"] = np.nan
+            yt_row["v_roll5_med"] = np.nan
+            yt_row["v_roll10_med"] = np.nan
+            yt_row["v_to_l_past_diff"] = np.nan
+            result["limitations"].append(
+                "historical_avg_views omitted; v5-exp used training-split median prior instead of a synthetic likes*25 proxy."
+            )
+        if not hist_likes_provided:
+            base_l = None
+
+        vp, vlo, vhi = _predict_v5_exp_entry(models[v_key], yt_row, base_v, use_mondrian=False)
+        lp, llo, lhi = _predict_v5_exp_entry(models[l_key], yt_row, base_l, use_mondrian=False)
+        result["predicted_views"] = vp
+        result["predicted_likes"] = lp
+        result["uncertainty"].update({"views_lower": vlo, "views_upper": vhi, "likes_lower": llo, "likes_upper": lhi})
+        result["submodels_used"].extend([v_key, l_key])
+        explanation_names.extend([x["feature"] for x in models[v_key].get("top_features", [])])
+        result["limitations"].append(
+            "YouTube India heads trained on 2017-2018 INvideos.csv (16,307 unique trending videos; 7.78% warm rows have prior trending_dt > current publish_dt)."
+        )
+        if not is_nowcast:
+            result["limitations"].append(
+                "Pre-campaign contract excludes post-publish features (log_age_hours, ratings_disabled, comments_disabled)."
+            )
+        result["input_quality"] = "good" if (hist_views_provided and hist_likes_provided) else "partial"
+    else:
+        # Primary: Instagram (v5-exp cold-start router + fixed creator-safe sponsored heads)
+        if has_followers:
+            ig_row, base_l, base_c, ft = _extract_ig_v3_row(features)
+            is_sponsored = bool(features.get("is_sponsored", False))
+            raw_prior = features.get("prior_post_count", 0)
+            try:
+                prior_n = int(raw_prior or 0)
+            except (TypeError, ValueError):
+                prior_n = 0
+            if prior_n < 0:
+                raise ValueError("`prior_post_count` cannot be negative.")
+            valid_base_l = base_l is not None and math.isfinite(base_l)
+
+            if is_sponsored and (followers_val is not None and followers_val < 100_000):
+                # Use global independent-cal CQR on sponsored likes (avoids small-n tier_3 Mondrian blowup)
+                lp, llo, lhi = _predict_v5_exp_entry(
+                    models["instagram_sponsored_likes"], ig_row, None, follower_tier=ft, use_mondrian=False
+                )
+                cp, clo, chi = _predict_v5_exp_entry(
+                    models["instagram_sponsored_comments"], ig_row, None, follower_tier=ft, use_mondrian=False
+                )
+                result["routing_regime"] = "sponsored_creator_safe_no_id_order"
+                result["submodels_used"].extend(["instagram_sponsored_likes", "instagram_sponsored_comments"])
+                explanation_names.extend([x["feature"] for x in models["instagram_sponsored_likes"].get("top_features", [])])
+                result["limitations"].append(
+                    "Creator-safe sponsored model (Zenodo 5082114, stratified creator-disjoint split) uses global independent-cal CQR; excludes media-ID chronological history."
+                )
+                result["limitations"].append(
+                    "Snapshot follower counts reflect collection time; comments interval over-covers (~87%) due to 45.6% zero comments."
+                )
+            else:
+                routed = models["instagram_likes_routed"]
+                threshold_k = int(routed["routing_policy"]["threshold_K"])
+                if prior_n == 0 or not valid_base_l:
+                    lp, llo, lhi = _predict_v5_exp_ridge_meta(routed, ig_row)
+                    result["routing_regime"] = "regime_0_cold_start_ridge_meta"
+                    result["submodels_used"].append("instagram_likes_routed:ridge_meta_only")
+                    explanation_names.extend(routed["meta_feature_cols"][:6])
+                    result["limitations"].append(
+                        "Cold-start Regime 0 (Ridge metadata-only) used because prior_post_count==0 or historical_avg_likes was absent/non-finite; wide 80% interval reflects cold-start uncertainty."
+                    )
+                elif prior_n < threshold_k:
+                    lp, llo, lhi = _predict_v5_exp_entry(
+                        routed["warm_lift_bundle"], ig_row, base_l, follower_tier=ft,
+                        use_mondrian=True, force_model_key="catboost",
+                    )
+                    result["routing_regime"] = f"regime_1_early_history_catboost_lift_lt_{threshold_k}"
+                    result["submodels_used"].append("instagram_likes_routed:catboost_lift")
+                    explanation_names.extend([x["feature"] for x in routed["warm_lift_bundle"].get("top_features", [])])
+                else:
+                    lp, llo, lhi = _predict_v5_exp_entry(
+                        routed["warm_lift_bundle"], ig_row, base_l, follower_tier=ft, use_mondrian=True
+                    )
+                    result["routing_regime"] = f"regime_2_sufficient_history_stacked_lift_ge_{threshold_k}"
+                    result["submodels_used"].append("instagram_likes_routed:stacked_ridge_gbdt_lift")
+                    explanation_names.extend([x["feature"] for x in routed["warm_lift_bundle"].get("top_features", [])])
+
+                # Non-sponsored / macro+ comments head not retrained in v5-exp -> explicit v4 fallback
+                v4_models = _get_v4_models()
+                cp, clo, chi = _predict_v3_lift_cqr(v4_models["instagram_comments"], ig_row, base_c, follower_tier=ft)
+                result["fallback_submodels_used"].append("v4:instagram_comments")
+                result["limitations"].append(
+                    "instagram_comments was not retrained in v5-exp; delegated cleanly to influencer-intel-v4."
+                )
+                result["limitations"].append(
+                    "Zenodo 18965670 snapshot follower counts reflect collection time; source artists skew larger than Indian micro-creators."
+                )
+
+            result["predicted_likes"] = lp
+            result["predicted_comments"] = cp
+            result["uncertainty"].update({"likes_lower": llo, "likes_upper": lhi, "comments_lower": clo, "comments_upper": chi})
+            if followers_val and followers_val > 0:
+                result["predicted_engagement_rate"] = round((lp + cp) / followers_val, 6)
+        else:
+            result["limitations"].append(
+                "Follower count not provided; Instagram likes, comments, and engagement rate omitted."
+            )
+
+        if has_video_inputs or not has_followers:
+            yt_features = dict(features)
+            hist_views_provided = np.isfinite(_safe_log1p(features.get("historical_avg_views")))
+            yt_row, _, _ = _extract_yt_india_row(yt_features)
+            base_v = _safe_log1p(features.get("historical_avg_views")) if hist_views_provided else None
+            if not hist_views_provided:
+                yt_row["v_last"] = np.nan
+                yt_row["v_hist_mean"] = np.nan
+                yt_row["v_hist_median"] = np.nan
+                yt_row["v_roll3_mean"] = np.nan
+                yt_row["v_roll5_med"] = np.nan
+                yt_row["v_roll10_med"] = np.nan
+                yt_row["v_to_l_past_diff"] = np.nan
+            vp, vlo, vhi = _predict_v5_exp_entry(models["youtube_india_views_pre_campaign"], yt_row, base_v, use_mondrian=False)
+            result["predicted_views"] = vp
+            result["uncertainty"].update({"views_lower": vlo, "views_upper": vhi})
+            result["submodels_used"].append("youtube_india_views_pre_campaign")
+            result["limitations"].append(
+                "Video views estimate uses pre-campaign YouTube India model (no post-publish features) as a cross-platform reach proxy."
+            )
+
+        valid_hist_l = np.isfinite(_safe_log1p(features.get("historical_avg_likes")))
+        if has_followers and valid_hist_l and (int(features.get("prior_post_count", 0) or 0) > 0):
+            result["input_quality"] = "good"
+        elif has_followers or has_video_inputs:
+            result["input_quality"] = "partial"
+
+    seen: set[str] = set()
+    deduped = []
+    for f in explanation_names:
+        if f not in seen:
+            seen.add(f)
+            deduped.append(f)
+    result["explanation_features"] = deduped[:6]
+    return result
 
 
 def _predict_v3_lift_cqr(
@@ -362,16 +644,30 @@ def predict_post_performance(
         )
 
     resolved_path = artifact_path or SUPPORTED_MODEL_VERSIONS[model_version]
+    if model_version == "influencer-intel-v5-exp" and not resolved_path.exists():
+        fb_res = predict_post_performance(features, model_version="influencer-intel-v4")
+        fb_res["requested_model_version"] = "influencer-intel-v5-exp"
+        fb_res["fallback_submodels_used"] = list(fb_res.get("submodels_used", []))
+        fb_res["limitations"] = [
+            f"v5-exp artifact not found at '{resolved_path}'; fell back to influencer-intel-v4.",
+            *fb_res.get("limitations", []),
+        ]
+        return fb_res
+
     bundle = load_artifact_bundle(str(resolved_path))
     models = bundle["models"]
     platform = str(features.get("platform") or "instagram").lower()
 
     has_followers = features.get("followers") is not None
     if has_followers:
+        if isinstance(features["followers"], bool):
+            raise ValueError("`followers` must be numeric when provided.")
         try:
             followers_val = float(features["followers"])
         except (TypeError, ValueError) as exc:
             raise ValueError("`followers` must be numeric when provided.") from exc
+        if not math.isfinite(followers_val):
+            raise ValueError("`followers` must be finite when provided.")
         if followers_val < 0:
             raise ValueError("`followers` cannot be negative.")
     else:
@@ -391,6 +687,18 @@ def predict_post_performance(
         raise ValueError(
             "Insufficient input features: provide `followers` (for Instagram likes/comments) "
             "and/or content/history features (for YouTube India views or Facebook engagement)."
+        )
+
+    # Experimental v5-exp path (explicit opt-in; v4 remains default)
+    if bundle["model_version"] == "influencer-intel-v5-exp":
+        return _predict_v5_exp_post_performance(
+            features=features,
+            bundle=bundle,
+            platform=platform,
+            has_followers=has_followers,
+            followers_val=followers_val,
+            has_history=has_history,
+            has_video_inputs=has_video_inputs,
         )
 
     # Legacy v1/v2 path
