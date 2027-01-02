@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deal Estimator | SpendWise</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = "light";
+      try {
+        var s = localStorage.getItem("spendwise-theme");
+        t = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      d.setAttribute("data-theme", t);
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var kind = (nav && nav.type) || "navigate";
+        var flag = sessionStorage.getItem("sw-nav-transition");
+        if (flag && kind !== "reload") d.setAttribute("data-sw-entry", "page");
+        else if (kind !== "back_forward") d.setAttribute("data-sw-entry", "boot");
+      } catch (e) {}
+    })();
+  </script>
+  <style>html[data-sw-entry]::before{content:"";position:fixed;inset:0;z-index:99990;background:#132bce}html[data-theme="dark"][data-sw-entry]::before{background:#0b164d}</style>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/transitions.css" />
+  <link rel="stylesheet" href="/src/styles/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to deal estimator</a>
+
+  <div id="app-shell" class="app-shell">
+    <div class="app-main-col">
+      <main id="main-content" class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1>Deal Estimator</h1>
+            <p>Check any single creator quote against SpendWise's calibrated 80% performance range before signing.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ghost" data-preset="ig_mid">Micro IG Example</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset="yt_mid">YouTube India Example</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset="cold_start">New Creator (0 Posts)</button>
+          </div>
+        </div>
+
+        <section class="section-grid-2" style="align-items:start;">
+          <!-- Left: Structured Creator Inputs -->
+          <form id="est-form" class="composer-panel" novalidate>
+            <div>
+              <span class="field-label">Platform</span>
+              <div class="seg-group" id="est-platform-seg" role="group" aria-label="Select platform" style="width:100%;">
+                <button type="button" class="seg-btn" data-est-plat="instagram" aria-pressed="true" style="flex:1;justify-content:center;">Instagram</button>
+                <button type="button" class="seg-btn" data-est-plat="youtube_india" aria-pressed="false" style="flex:1;justify-content:center;">YouTube India</button>
+              </div>
+            </div>
+
+            <div class="meta-grid">
+              <div>
+                <label class="field-label" for="est-followers" id="est-followers-label">Followers</label>
+                <input id="est-followers" class="input" type="number" min="1" step="100" value="85000" required />
+              </div>
+              <div>
+                <label class="field-label" for="est-prior-posts">Recent Posts Tracked</label>
+                <input id="est-prior-posts" class="input" type="number" min="0" max="500" step="1" value="12" />
+              </div>
+            </div>
+
+            <div class="meta-grid" id="est-history-fields">
+              <div>
+                <label class="field-label" for="est-avg-likes">Avg Recent Likes</label>
+                <input id="est-avg-likes" class="input" type="number" min="0" step="10" value="3200" />
+              </div>
+              <div id="est-comments-wrap">
+                <label class="field-label" for="est-avg-comments">Avg Recent Comments</label>
+                <input id="est-avg-comments" class="input" type="number" min="0" step="1" value="140" />
+              </div>
+              <div id="est-views-wrap" class="hidden">
+                <label class="field-label" for="est-avg-views">Avg Recent Views</label>
+                <input id="est-avg-views" class="input" type="number" min="0" step="100" value="95000" />
+              </div>
+            </div>
+
+            <div class="meta-grid">
+              <div>
+                <label class="field-label" for="est-quote">Creator Quote in INR (Optional)</label>
+                <input id="est-quote" class="input" type="number" min="0" step="1000" placeholder="Example: 45000" value="45000" />
+              </div>
+              <div>
+                <label class="field-label" for="est-model-version">Forecasting Model</label>
+                <select id="est-model-version" class="select">
+                  <option value="influencer-intel-v4">Standard (Recommended)</option>
+                  <option value="influencer-intel-v5-exp">Experimental (Cold-Start Routing)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="est-ig-extras" style="display:flex;flex-wrap:wrap;gap:10px;">
+              <label class="check-chip">
+                <input type="checkbox" id="est-sponsored" checked />
+                <span>Sponsored Post</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" id="est-is-video" />
+                <span>Video / Reel</span>
+              </label>
+            </div>
+
+            <button type="submit" class="split-cta" id="est-submit-btn" style="align-self:flex-start;">
+              <span class="split-cta-label">Estimate Outcome Range</span>
+              <span class="split-cta-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h9M8.5 4.2L12.3 8l-3.8 3.8"/></svg>
+              </span>
+            </button>
+          </form>
+
+          <!-- Right: Live Prediction Output -->
+          <div id="est-output" style="display:flex;flex-direction:column;gap:16px;" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/pages/estimator.js"></script>
+</body>
+</html>

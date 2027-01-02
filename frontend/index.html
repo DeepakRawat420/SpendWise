@@ -3,574 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpendWise</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0f17;
-      --panel: #131a26;
-      --panel-alt: #182132;
-      --border: #263248;
-      --text: #e6edf7;
-      --muted: #93a4bd;
-      --accent: #4f8cff;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --risk: #ef4444;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--panel);
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    header h1 { margin: 0; font-size: 1.05rem; }
-    .pill-note {
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(79, 140, 255, 0.12);
-      color: #bfd6ff;
-      border: 1px solid rgba(79, 140, 255, 0.3);
-    }
-    main { max-width: 1040px; margin: 0 auto; padding: 18px 16px 48px; }
-
-    /* Primary Action Bar */
-    .action-bar {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input[type="text"], input[type="number"], select, textarea {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-    }
-    .goal-input { flex: 1; min-width: 240px; }
-    button {
-      border: 1px solid var(--border);
-      background: var(--panel-alt);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    button.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .mode-group { display: inline-flex; gap: 4px; }
-    .copilot-card {
-      border-left: 3px solid var(--accent);
-      background: linear-gradient(180deg, rgba(79,140,255,0.08), rgba(19,26,38,0.95));
-      line-height: 1.55;
-    }
-    .quick-q {
-      margin-top: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(245, 158, 11, 0.09);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      color: #fde68a;
-      font-size: 0.8rem;
-    }
-    .loading { opacity: 0.65; pointer-events: none; transition: opacity 0.15s ease; }
-
-    /* Summary Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .kpi .label { font-size: 0.74rem; color: var(--muted); }
-    .kpi .value { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
-    .kpi .sub { font-size: 0.72rem; color: var(--muted); }
-
-    /* Inline Panels (Diff, Time Machine, Wave-2) */
-    .inline-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
-    }
-    .inline-box.warn { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.06); }
-
-    /* Compact Creator Cards */
-    .cards-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .cards-header h2 { margin: 0; font-size: 0.95rem; }
-    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .pick-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.82rem;
-    }
-    .pick-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .pick-metrics { display: flex; justify-content: space-between; color: var(--muted); }
-    .pick-metrics strong { color: var(--text); }
-    .pill {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-    .pill.ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); }
-    .pill.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
-    .pill.risk { background: rgba(239, 68, 68, 0.15); color: var(--risk); }
-    .pill.muted { background: rgba(147, 164, 189, 0.15); color: var(--muted); }
-
-    .range-track {
-      position: relative;
-      height: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .range-fill { position: absolute; top: 0; bottom: 0; background: var(--accent); opacity: 0.75; }
-    .range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
-    .watchout { font-size: 0.75rem; color: var(--muted); }
-
-    /* Drawers */
-    details.drawer {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
-    }
-    details.drawer summary { cursor: pointer; font-weight: 600; }
-    .drawer-body { margin-top: 10px; }
-    textarea { width: 100%; min-height: 120px; font-family: ui-monospace, monospace; font-size: 0.8rem; }
-    pre {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      overflow-x: auto;
-      font-size: 0.75rem;
-      max-height: 320px;
-    }
-    .hidden { display: none; }
-    .muted { color: var(--muted); }
-  </style>
+  <title>SpendWise: Creator Campaign Planning for India</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta name="description" content="Plan Instagram and YouTube India creator campaigns with realistic performance ranges, near-term trend signals, and a firm budget cap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = "light";
+      try {
+        var s = localStorage.getItem("spendwise-theme");
+        t = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      d.setAttribute("data-theme", t);
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var kind = (nav && nav.type) || "navigate";
+        var flag = sessionStorage.getItem("sw-nav-transition");
+        if (flag && kind !== "reload") d.setAttribute("data-sw-entry", "page");
+        else if (kind !== "back_forward") d.setAttribute("data-sw-entry", "boot");
+      } catch (e) {}
+    })();
+  </script>
+  <style>html[data-sw-entry]::before{content:"";position:fixed;inset:0;z-index:99990;background:#132bce}html[data-theme="dark"][data-sw-entry]::before{background:#0b164d}</style>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/transitions.css" />
+  <link rel="stylesheet" href="/src/styles/landing.css" />
 </head>
 <body>
-  <header>
-    <h1>SpendWise</h1>
-    <span id="llm-pill" class="pill-note">Loading models...</span>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="landing-nav-wrap">
+    <div class="container landing-nav">
+      <a class="brand-mark" href="/" aria-label="SpendWise home">
+        <svg class="brand-glyph" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" stroke="currentColor" stroke-width="1.5" />
+          <path d="M14 5.5v17M7.5 10h13M9.5 10l-2 6h4l-2-6ZM18.5 10l-2 6h4l-2-6Z" stroke="currentColor" stroke-width="1.35" />
+        </svg>
+        <span class="brand-wordmark">SpendWise</span>
+      </a>
+
+      <nav class="landing-links" aria-label="Primary">
+        <a href="/planner.html">Planner</a>
+        <a href="/estimator.html">Estimator</a>
+        <a href="/trends.html">Trends</a>
+        <a href="/models.html">Benchmarks</a>
+        <a href="/provenance.html">Methodology</a>
+      </nav>
+
+      <div class="landing-nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme">
+          <span data-theme-icon></span>
+          <span data-theme-label>Dark</span>
+        </button>
+        <a class="split-cta light-surface" href="/planner.html">
+          <span class="split-cta-label">Open Planner</span>
+          <span class="split-cta-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h9M8.5 4.2L12.3 8l-3.8 3.8"/></svg>
+          </span>
+        </a>
+        <button type="button" class="landing-mobile-btn" id="landing-menu-btn" aria-expanded="false" aria-controls="landing-mobile-panel">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="landing-mobile-panel" class="landing-mobile-panel" aria-label="Mobile navigation">
+      <a href="/planner.html">Campaign Planner</a>
+      <a href="/estimator.html">Deal Estimator</a>
+      <a href="/trends.html">Trend Signals</a>
+      <a href="/models.html">Model Benchmarks</a>
+      <a href="/provenance.html">Methodology &amp; Data</a>
+    </nav>
   </header>
 
-  <main>
-    <!-- Primary Action Bar -->
-    <section class="action-bar">
-      <div class="row">
-        <input id="goal-input" class="goal-input" type="text" value="Sunscreen for college students, ₹10 lakh." />
-        <button class="primary" onclick="runGoalPlan()">Run Plan</button>
-      </div>
-      <div class="row">
-        <input id="pushback-input" class="goal-input" type="text" placeholder="Push back in plain language (e.g., 'Cut to ₹6 lakh', 'Only low-risk micro creators', 'Hold at least 30%', 'Why not Creator C?')..." onkeydown="if(event.key==='Enter'){sendPushbackInput();}" />
-        <button onclick="sendPushbackInput()">Ask / Push Back</button>
-      </div>
-      <div class="row" style="justify-content: space-between;">
-        <div class="mode-group">
-          <button id="btn-live" class="active" onclick="setMode('live')">Live Plan</button>
-          <button id="btn-tm" onclick="setMode('timemachine')">Time Machine</button>
-        </div>
-        <div class="row">
-          <button id="cut-budget-btn" onclick="runDynamicCut()">Cut to ₹6L</button>
-          <button id="why-not-btn" onclick="runWhyNotExcluded()">Why not excluded?</button>
-          <button onclick="toggleWave2()">Wave-2 Check</button>
+  <main id="main-content">
+    <!-- Full-Bleed Hero Band with Animated Weighing Scale -->
+    <section class="hero-band">
+      <div class="container hero-copy-wrap">
+        <div class="hero-copy">
+          <h1 class="hero-title">Know where every rupee goes before you book a creator.</h1>
+          <p class="hero-subtitle">
+            Plan Instagram and YouTube India campaigns with realistic performance ranges, near-term audience trends, and a strict budget cap.
+          </p>
+          <div class="hero-actions">
+            <a class="split-cta light-surface" href="/planner.html">
+              <span class="split-cta-label">Open Campaign Planner</span>
+              <span class="split-cta-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h9M8.5 4.2L12.3 8l-3.8 3.8"/></svg>
+              </span>
+            </a>
+            <a class="btn btn-outline-cobalt" href="/models.html">View Accuracy Benchmarks</a>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Co-Pilot Colleague Brief + Optional Clarifying Question -->
-    <section id="copilot-box" class="inline-box copilot-card hidden"></section>
-
-    <!-- Summary Strip (4 plain boxes) -->
-    <section id="summary-strip" class="kpi-grid hidden"></section>
-
-    <!-- Counterfactual Diff (when pushback applied) -->
-    <section id="diff-box" class="inline-box warn hidden"></section>
-
-    <!-- Time Machine Panel -->
-    <section id="tm-box" class="inline-box hidden">
-      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <strong>Time Machine: SpendWise vs. Most-Followed Creators</strong>
-        <select id="price-preset" onchange="runGoalPlan()">
-          <option value="standard">Standard Preset (Simulated)</option>
-          <option value="lean">Lean -25% (Simulated)</option>
-          <option value="premium">Peak +30% (Simulated)</option>
-        </select>
+      <div class="hero-stage" id="hero-stage">
+        <img
+          class="hero-hands-img hero-hand-left art-light"
+          src="/assets/hero-hands-clean.jpg"
+          alt="Cobalt engraving of a classical sculpted left hand gently reaching toward the animated balance scale"
+          width="1344"
+          height="411"
+          fetchpriority="high"
+        />
+        <img
+          class="hero-hands-img hero-hand-right art-light"
+          src="/assets/hero-hands-clean.jpg"
+          alt=""
+          aria-hidden="true"
+          width="1344"
+          height="411"
+          fetchpriority="high"
+        />
+        <img
+          class="hero-hands-img hero-hand-left art-dark"
+          src="/assets/hero-hands-dark.jpg"
+          alt="Midnight cobalt engraving of a classical sculpted left hand gently reaching toward the animated balance scale"
+          width="1344"
+          height="411"
+          fetchpriority="high"
+        />
+        <img
+          class="hero-hands-img hero-hand-right art-dark"
+          src="/assets/hero-hands-dark.jpg"
+          alt=""
+          aria-hidden="true"
+          width="1344"
+          height="411"
+          fetchpriority="high"
+        />
+        <svg class="hero-scale-svg" viewBox="0 0 1344 411" preserveAspectRatio="xMidYMax meet" fill="none" aria-hidden="true">
+          <g class="orbit-ring-slow">
+            <circle cx="672" cy="248" r="142" stroke="var(--scale-ring)" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="672" cy="106" r="3.5" fill="var(--scale-stroke)" opacity="0.7" />
+          </g>
+          <g class="orbit-ring-rev">
+            <circle cx="672" cy="248" r="102" stroke="var(--scale-ring-inner)" stroke-width="1" />
+            <circle cx="774" cy="248" r="3" fill="var(--scale-stroke)" opacity="0.82" />
+          </g>
+          <line x1="672" y1="74" x2="672" y2="395" stroke="var(--scale-ring)" stroke-width="1" />
+          <polygon points="672,226 628,411 716,411" fill="var(--scale-fill)" stroke="var(--scale-stroke)" stroke-width="2" />
+          <line x1="672" y1="226" x2="672" y2="411" stroke="var(--scale-ring)" stroke-width="1.2" />
+          <g stroke="var(--scale-tick)" stroke-width="1">
+            <line x1="664" y1="262" x2="680" y2="262" />
+            <line x1="658" y1="286" x2="686" y2="286" />
+            <line x1="652" y1="310" x2="692" y2="310" />
+            <line x1="646" y1="334" x2="698" y2="334" />
+            <line x1="640" y1="358" x2="704" y2="358" />
+            <line x1="634" y1="382" x2="710" y2="382" />
+          </g>
+          <g class="scale-beam-group">
+            <line x1="538" y1="222" x2="806" y2="222" stroke="var(--scale-stroke)" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="538" cy="222" r="4.5" fill="var(--scale-fill)" stroke="var(--scale-stroke)" stroke-width="2" />
+            <circle cx="806" cy="222" r="4.5" fill="var(--scale-fill)" stroke="var(--scale-stroke)" stroke-width="2" />
+            <g class="scale-pan-left">
+              <line x1="538" y1="222" x2="508" y2="300" stroke="var(--scale-stroke)" stroke-width="1.4" />
+              <line x1="538" y1="222" x2="568" y2="300" stroke="var(--scale-stroke)" stroke-width="1.4" />
+              <path d="M504 300 Q538 326 572 300 Z" fill="var(--scale-fill)" stroke="var(--scale-stroke)" stroke-width="2" />
+              <line x1="504" y1="300" x2="572" y2="300" stroke="var(--scale-stroke)" stroke-width="2" />
+            </g>
+            <g class="scale-pan-right">
+              <line x1="806" y1="222" x2="776" y2="300" stroke="var(--scale-stroke)" stroke-width="1.4" />
+              <line x1="806" y1="222" x2="836" y2="300" stroke="var(--scale-stroke)" stroke-width="1.4" />
+              <path d="M772 300 Q806 326 840 300 Z" fill="var(--scale-fill)" stroke="var(--scale-stroke)" stroke-width="2" />
+              <line x1="772" y1="300" x2="840" y2="300" stroke="var(--scale-stroke)" stroke-width="2" />
+            </g>
+          </g>
+          <circle cx="672" cy="222" r="8" fill="var(--scale-fill)" stroke="var(--scale-stroke)" stroke-width="2.2" />
+          <circle cx="672" cy="222" r="2.6" fill="var(--scale-stroke)" />
+        </svg>
       </div>
-      <div id="tm-body" class="muted"></div>
-    </section>
-
-    <!-- Wave-2 Check Panel -->
-    <section id="wave2-box" class="inline-box hidden">
-      <div class="row">
-        <strong>Wave-2 Check:</strong>
-        <input id="wave2-likes" type="number" min="0" placeholder="Wave-1 likes" style="width:185px;" />
-        <button class="primary" onclick="checkWave2()">Check</button>
-        <button onclick="testWave2('low')">Below Lower</button>
-        <button onclick="testWave2('mid')">Inside Range</button>
-        <button onclick="testWave2('high')">Above Upper</button>
+      <div class="hero-motion-row">
+        <button type="button" class="hero-motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause page animations" title="Pause animations">
+          <span data-motion-icon aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2.5" y="2" width="3" height="10"/><rect x="8.5" y="2" width="3" height="10"/></svg>
+          </span>
+        </button>
       </div>
-      <div id="wave2-result" style="margin-top:8px;"></div>
     </section>
 
-    <!-- Compact Creator Cards -->
-    <section id="cards-section" class="hidden">
-      <div class="cards-header">
-        <h2>Selected Creators</h2>
-        <button id="show-all-btn" class="hidden" onclick="toggleShowAll()">Show all</button>
-      </div>
-      <div id="picks-grid" class="pick-grid"></div>
-    </section>
+    <div class="dither-seam" aria-hidden="true"></div>
 
-    <!-- 3 Collapsible Drawers (all closed by default) -->
-    <details class="drawer">
-      <summary>Excluded &amp; Alternatives</summary>
-      <div id="excluded-body" class="drawer-body muted">Run a plan to view excluded creators and recovery paths.</div>
-    </details>
-
-    <details class="drawer">
-      <summary>Agent Notes &amp; Limits</summary>
-      <div id="notes-body" class="drawer-body muted">Run a plan to view Trend Scout and Auditor notes.</div>
-    </details>
-
-    <details class="drawer">
-      <summary>Debug: Override Creators</summary>
-      <div class="drawer-body">
-        <textarea id="override-json" placeholder="Leave empty to use automatic server pool..."></textarea>
-        <div class="row" style="margin-top:8px;">
-          <button onclick="loadServerPool()">Load Server Pool</button>
-          <button onclick="clearOverride()">Clear Override</button>
+    <!-- Real Product Numbers -->
+    <section class="metrics-band" aria-label="Key product figures">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-value" id="stat-yt-count">15</span>
+            <span class="metric-label">Indian YouTube Creators</span>
+            <span class="metric-source">Real public channels ready for planning</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">117,584</span>
+            <span class="metric-label">Past Posts Analyzed</span>
+            <span class="metric-source">Training history across Instagram, YouTube, and Facebook</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">79.69%</span>
+            <span class="metric-label">1-Week Trend Accuracy</span>
+            <span class="metric-source">Observed hits inside the 80% forecast range</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">76.67%</span>
+            <span class="metric-label">Instagram Range Accuracy</span>
+            <span class="metric-source">Compared with 44.83% from a general LLM guess</span>
+          </div>
         </div>
       </div>
-    </details>
+    </section>
 
-    <!-- Plain Debug Aid: Last API Response -->
-    <div style="margin-top:14px;">
-      <button onclick="toggleRawJson()">Last API Response</button>
-      <pre id="raw-json" class="hidden"></pre>
-    </div>
+    <!-- Asymmetric Polarity-Flip Proof Band -->
+    <section class="polarity-band">
+      <div class="container">
+        <div class="polarity-grid">
+          <article class="bracket-frame polarity-light">
+            <div>
+              <div class="editorial-kicker">Why Ranges Beat Guesses</div>
+              <h2 class="section-serif" style="margin-top:10px;">Don't size a campaign on follower counts alone.</h2>
+              <p class="editorial-body" style="margin-top:14px;">
+                In our 60-post Instagram benchmark, a general language model's 80% estimate only captured 44.83% of actual outcomes. SpendWise's forecasting model reached 76.67% coverage with much tighter error, factoring downside risk straight into your budget split.
+              </p>
+            </div>
+
+            <div class="baseline-compare" role="img" aria-label="Instagram 80 percent range coverage: SpendWise at 76.67 percent versus a general LLM baseline at 44.83 percent, against an 80 percent target">
+              <div class="baseline-row">
+                <div class="baseline-row-head">
+                  <span>SpendWise Forecast Range</span>
+                  <span class="num-cell">76.67%</span>
+                </div>
+                <div class="baseline-track">
+                  <div class="baseline-fill model" style="width:76.67%;"></div>
+                  <div class="baseline-target-line" title="80% target"></div>
+                </div>
+              </div>
+              <div class="baseline-row">
+                <div class="baseline-row-head">
+                  <span>General LLM Guess</span>
+                  <span class="num-cell">44.83%</span>
+                </div>
+                <div class="baseline-track">
+                  <div class="baseline-fill llm" style="width:44.83%;"></div>
+                  <div class="baseline-target-line" title="80% target"></div>
+                </div>
+              </div>
+              <p class="metric-source">The vertical line marks the 80% target hit rate across 60 held-out Instagram posts.</p>
+            </div>
+          </article>
+
+          <aside class="polarity-cobalt" aria-label="Featured verified Indian YouTube creators">
+            <div>
+              <div class="editorial-kicker">Live Creator Pool</div>
+              <h3 style="margin-top:8px;">Real Indian YouTube channels with recent performance data.</h3>
+            </div>
+
+            <div id="landing-live-pool" class="live-list">
+              <div class="live-row">
+                <div>
+                  <div class="live-row-name">Loading creators...</div>
+                  <div class="live-row-meta">Connecting to SpendWise catalog</div>
+                </div>
+                <div class="live-row-stat">...</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <span style="font-size:0.78rem; color:#d8e0ff;">Public stats only. Estimated fees are never attached to named creators.</span>
+              <a class="btn btn-on-cobalt btn-sm" href="/provenance.html?tab=pool">View Reference Pool</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Module Overview -->
+    <section class="modules-band">
+      <div class="container">
+        <div class="modules-head">
+          <div>
+            <div class="editorial-kicker">Inside SpendWise</div>
+            <h2 class="section-serif" style="margin-top:8px;">Everything you need to plan a creator brief.</h2>
+          </div>
+          <a class="btn" href="/provenance.html">How Estimates Work</a>
+        </div>
+
+        <div class="workflow-strip" aria-label="How SpendWise works">
+          <div class="workflow-step">
+            <span class="workflow-num">STEP 01</span>
+            <strong>Guided Brief</strong>
+            <span>Set category, audience, platforms, budget, and risk limits in four steps.</span>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-num">STEP 02</span>
+            <strong>Trend &amp; Risk Check</strong>
+            <span>Verify near-term English &amp; Hindi search signals and unusual account patterns.</span>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-num">STEP 03</span>
+            <strong>Creator Shortlist</strong>
+            <span>Save real YouTube India channels and compare estimated fee ranges side by side.</span>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-num">STEP 04</span>
+            <strong>Balanced Budget Split</strong>
+            <span>Export a firm budget plan, hold Wave-2 reserve, and confirm quotes before booking.</span>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <a class="module-card" href="/planner.html">
+            <div class="module-visual">
+              <span class="module-index">01 / BUDGET ALLOCATION</span>
+              <span class="module-figure">Plan &amp; Refine</span>
+            </div>
+            <div class="module-body">
+              <h3>Campaign Planner</h3>
+              <p>Configure your product, audience, and budget in four guided steps. Adjust guardrails, export CSV plans, and hold back a follow-up reserve.</p>
+              <span class="module-link-line">Open Campaign Planner</span>
+            </div>
+          </a>
+
+          <a class="module-card alt-tint" href="/trends.html">
+            <div class="module-visual">
+              <span class="module-index">02 / MARKET TIMING</span>
+              <span class="module-figure">70 Topics</span>
+            </div>
+            <div class="module-body">
+              <h3>Trend Signals</h3>
+              <p>Check near-term interest across English and Hindi topics to see whether a category is Emerging, Rising, Stable, or Declining before locking creator spend.</p>
+              <span class="module-link-line">Check Trend Signals</span>
+            </div>
+          </a>
+
+          <a class="module-card alt-paper" href="/estimator.html">
+            <div class="module-visual">
+              <span class="module-index">03 / QUOTE CHECK</span>
+              <span class="module-figure">80% Range</span>
+            </div>
+            <div class="module-body">
+              <h3>Deal Estimator</h3>
+              <p>Test any single creator's audience and quote against calibrated outcome ranges and estimated cost per 1K projected likes or views before signing.</p>
+              <span class="module-link-line">Open Deal Estimator</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Clarity Strip -->
+    <section class="provenance-band">
+      <div class="container">
+        <div class="editorial-kicker">Clear Labeling</div>
+        <h2 class="section-serif" style="margin-top:8px;">Know what is real, what is predicted, and what is estimated.</h2>
+
+        <div class="prov-list">
+          <div class="prov-item">
+            <span class="tag tag-ok">Verified</span>
+            <h3>Public creator profiles</h3>
+            <p>Featured YouTube India creators include real channel details, subscriber counts, and 5 recent videos with public view, like, and comment counts.</p>
+          </div>
+          <div class="prov-item">
+            <span class="tag tag-warn">Sample Data</span>
+            <h3>Planning demo profiles</h3>
+            <p>Instagram recommendations currently use clearly marked sample profiles so you can explore allocation workflows safely.</p>
+          </div>
+          <div class="prov-item">
+            <span class="tag tag-cobalt">Forecast</span>
+            <h3>Projected campaign outcomes</h3>
+            <p>Expected likes, views, comments, and 80% outcome ranges are statistical forecasts, never guaranteed results.</p>
+          </div>
+          <div class="prov-item">
+            <span class="tag">Estimate</span>
+            <h3>Planning fee ranges</h3>
+            <p>Creator fees show an estimated midpoint and range to test budgets. Always confirm exact quotes directly before booking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    let currentPlan = null;
-    let showAllCards = false;
+  <!-- Full-Bleed Animated Panoramic Footer Artwork -->
+  <div class="panorama-wrap">
+    <div class="panorama-inner" id="footer-stage">
+      <img
+        class="panorama-img art-light"
+        src="/assets/footer-panorama-anim-bg.jpg"
+        alt="Animated cobalt line engraving uniting an Indian jharokha pavilion and classical arches with an orbiting satellite and pulsing telemetry tower"
+        width="1344"
+        height="642"
+      />
+      <img
+        class="panorama-img art-dark"
+        src="/assets/footer-panorama-dark-bg.jpg"
+        alt="Animated midnight periwinkle line engraving uniting an Indian jharokha pavilion and classical arches with an orbiting satellite and pulsing telemetry tower"
+        width="1344"
+        height="642"
+      />
+      <svg class="panorama-svg" viewBox="0 0 1344 642" fill="none" aria-hidden="true">
+        <g class="pano-cloud-drift-a" stroke="var(--pano-ink)" stroke-width="1" opacity="0.34">
+          <path d="M240 128 h150 M270 136 h110 M295 144 h65" />
+          <path d="M520 92 h110 M540 100 h85" />
+        </g>
+        <g class="pano-cloud-drift-b" stroke="var(--pano-ink)" stroke-width="1" opacity="0.28">
+          <path d="M680 154 h105 M700 162 h70" />
+          <path d="M980 86 h120 M1005 94 h78" />
+        </g>
+        <circle class="pano-pulse-ring r1" cx="1209" cy="169" r="14" stroke="var(--pano-ink)" stroke-width="1.4" />
+        <circle class="pano-pulse-ring r2" cx="1209" cy="169" r="14" stroke="var(--pano-ink)" stroke-width="1.4" />
+        <circle class="pano-pulse-ring r3" cx="1209" cy="169" r="14" stroke="var(--pano-ink)" stroke-width="1.4" />
+        <circle cx="1209" cy="169" r="3.5" fill="var(--pano-ink)" />
+      </svg>
+      <img
+        class="panorama-satellite art-light"
+        src="/assets/footer-satellite.png"
+        alt=""
+        aria-hidden="true"
+        width="233"
+        height="141"
+      />
+      <img
+        class="panorama-satellite art-dark"
+        src="/assets/footer-satellite-dark.png"
+        alt=""
+        aria-hidden="true"
+        width="233"
+        height="141"
+      />
+    </div>
+    <div class="pano-motion-row">
+      <button type="button" class="pano-motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause page animations" title="Pause animations">
+        <span data-motion-icon aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2.5" y="2" width="3" height="10"/><rect x="8.5" y="2" width="3" height="10"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
 
-    function setMode(mode) {
-      document.getElementById("btn-live").classList.toggle("active", mode === "live");
-      document.getElementById("btn-tm").classList.toggle("active", mode === "timemachine");
-      document.getElementById("tm-box").classList.toggle("hidden", mode !== "timemachine");
-    }
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-wordmark">Spend<br />Wise</div>
+          <p class="footer-note">
+            Uncertainty-aware creator budget planning for Instagram and YouTube India.
+          </p>
+        </div>
 
-    function toggleWave2() {
-      document.getElementById("wave2-box").classList.toggle("hidden");
-    }
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/planner.html">Campaign Planner</a></li>
+            <li><a href="/estimator.html">Deal Estimator</a></li>
+            <li><a href="/trends.html">Trend Signals</a></li>
+          </ul>
+        </div>
 
-    function toggleShowAll() {
-      showAllCards = !showAllCards;
-      if (currentPlan) renderCards(currentPlan.decision.selected_creators);
-    }
+        <div class="footer-col">
+          <h4>Validation</h4>
+          <ul>
+            <li><a href="/models.html">Model Benchmarks</a></li>
+            <li><a href="/provenance.html">Methodology &amp; Data</a></li>
+          </ul>
+        </div>
+      </div>
 
-    function toggleRawJson() {
-      const el = document.getElementById("raw-json");
-      el.classList.toggle("hidden");
-    }
+      <div class="footer-bottom">
+        <span>SpendWise</span>
+        <span>Built for Indian creator marketing teams</span>
+      </div>
+    </div>
+  </footer>
 
-    function getOverrides() {
-      const raw = document.getElementById("override-json").value.trim();
-      if (!raw) return null;
-      return JSON.parse(raw);
-    }
-
-    function setBusy(busy) {
-      document.querySelector("main").classList.toggle("loading", busy);
-      document.querySelectorAll("button.primary").forEach(b => { b.disabled = busy; });
-    }
-
-    async function callPlan(pushback = null, wave2Likes = null) {
-      const goalText = document.getElementById("goal-input").value.trim();
-      if (!goalText) return;
-      let overrides = null;
-      try {
-        overrides = getOverrides();
-      } catch (err) {
-        const el = document.getElementById("copilot-box");
-        el.classList.remove("hidden");
-        el.innerHTML = `<strong style="color:var(--risk);">Invalid override JSON:</strong> ${err.message}`;
-        return;
-      }
-      const payload = {
-        goal_text: goalText,
-        pushback_text: pushback,
-        price_preset: document.getElementById("price-preset").value,
-        wave2_observed_likes: wave2Likes,
-        previous_plan: pushback ? currentPlan : null,
-        override_creators: overrides
-      };
-      setBusy(true);
-      try {
-        const res = await fetch("/api/goal-plan", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          const el = document.getElementById("copilot-box");
-          el.classList.remove("hidden");
-          el.innerHTML = `<strong style="color:var(--risk);">Request error:</strong> ${data.detail || "API error"}`;
-          return;
-        }
-        currentPlan = data;
-        renderAll(data);
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    function fmtINR(val) {
-      return `₹${Math.round(Number(val || 0)).toLocaleString("en-IN")}`;
-    }
-
-    function fmtNum(val) {
-      return Math.round(Number(val || 0)).toLocaleString("en-IN");
-    }
-
-    function shortBudgetLabel(amount) {
-      if (amount >= 100000) {
-        const lakhs = amount / 100000;
-        return `₹${Number.isInteger(lakhs) ? lakhs : lakhs.toFixed(1)}L`;
-      }
-      if (amount >= 1000) {
-        return `₹${Math.round(amount / 1000)}k`;
-      }
-      return fmtINR(amount);
-    }
-
-    function computeCutBudget(currentBudget) {
-      const target = currentBudget * 0.6;
-      if (target >= 100000) return Math.max(100000, Math.round(target / 50000) * 50000);
-      if (target >= 10000) return Math.round(target / 5000) * 5000;
-      return Math.max(1000, Math.round(target / 1000) * 1000);
-    }
-
-    function runDynamicCut() {
-      const activeBudget = currentPlan ? Number(currentPlan.decision.total_budget) : 1000000;
-      const cutTo = computeCutBudget(activeBudget);
-      runPushback(`Cut to ${fmtINR(cutTo)}`);
-    }
-
-    function runWhyNotExcluded() {
-      const rej = currentPlan?.decision?.rejected_creators || [];
-      const target = rej.length ? rej[0].creator_id : "Creator A";
-      runPushback(`Why not ${target}?`);
-    }
-
-    function runGoalPlan() { callPlan(null, null); }
-    function runPushback(text) { callPlan(text, null); }
-    function sendPushbackInput() {
-      const el = document.getElementById("pushback-input");
-      const val = el.value.trim();
-      if (!val) return;
-      el.value = "";
-      runPushback(val);
-    }
-
-    function checkWave2() {
-      const v = document.getElementById("wave2-likes").value;
-      if (v !== "") callPlan(null, Number(v));
-    }
-
-    function testWave2(kind) {
-      if (!currentPlan) return;
-      const jr = currentPlan.decision.expected_campaign_performance.joint_uncertainty_range;
-      let val = Math.round((jr.likes_lower + jr.likes_upper) / 2);
-      if (kind === "low") val = Math.max(0, Math.round(jr.likes_lower * 0.7));
-      if (kind === "high") val = Math.round(jr.likes_upper * 1.25);
-      document.getElementById("wave2-likes").value = val;
-      callPlan(null, val);
-    }
-
-    function shortBadge(label) {
-      if (label.includes("Hold & Cap")) return "Hold & Cap";
-      if (label.includes("Aligned")) return "Aligned";
-      return "Review";
-    }
-
-    function renderCards(selected) {
-      const grid = document.getElementById("picks-grid");
-      const btn = document.getElementById("show-all-btn");
-      btn.classList.toggle("hidden", selected.length <= 6);
-      btn.textContent = showAllCards ? "Show top 6" : `Show all (${selected.length})`;
-      const visible = showAllCards ? selected : selected.slice(0, 6);
-
-      grid.innerHTML = visible.map(c => {
-        const lo = c.uncertainty.likes_lower;
-        const hi = c.uncertainty.likes_upper;
-        const maxV = Math.max(hi * 1.1, 1);
-        const left = Math.min(100, (lo / maxV) * 100);
-        const width = Math.max(5, Math.min(100 - left, ((hi - lo) / maxV) * 100));
-        const whyPicked = c.reason_picked || c.one_line_reason || "Strong risk-adjusted reach.";
-        return `
-          <div class="pick-card">
-            <div class="pick-top">
-              <strong>${c.creator_id}</strong>
-              <span class="pill ${c.tension_badge.tone}">${shortBadge(c.tension_badge.label)}</span>
-            </div>
-            <div class="pick-metrics">
-              <span>Spend: <strong>${fmtINR(c.allocated_budget)}</strong></span>
-              <span>Est. Likes: <strong>${fmtNum(c.predicted_likes)}</strong></span>
-            </div>
-            <div class="range-track"><div class="range-fill" style="left:${left}%;width:${width}%;"></div></div>
-            <div class="range-labels"><span>80% CI: ${fmtNum(lo)}</span><span>${fmtNum(hi)}</span></div>
-            <div class="watchout"><strong>Why picked:</strong> ${whyPicked}</div>
-            <div class="watchout"><strong>Risk / Watchout:</strong> ${c.what_could_prove_wrong}</div>
-          </div>
-        `;
-      }).join("") || `<p class="muted">No creators selected.</p>`;
-    }
-
-    function renderAll(data) {
-      const d = data.decision;
-      const perf = d.expected_campaign_performance;
-      const jr = perf.joint_uncertainty_range;
-
-      // Header status + Co-Pilot Colleague Brief
-      const llmPill = document.getElementById("llm-pill");
-      const llmLabel = data.llm_status ? data.llm_status.label : "Simulated prices · Names hidden";
-      llmPill.textContent = `${llmLabel} · Names hidden`;
-
-      const copilotEl = document.getElementById("copilot-box");
-      if (data.co_pilot_note) {
-        copilotEl.classList.remove("hidden");
-        copilotEl.innerHTML =
-          `<strong>SpendWise Co-Pilot:</strong> ${data.co_pilot_note}` +
-          (data.clarifying_question ? `<div class="quick-q"><strong>Quick question:</strong> ${data.clarifying_question}</div>` : "");
-      } else {
-        copilotEl.classList.add("hidden");
-      }
-
-      // Update dynamic Cut button (~60% of current active budget)
-      const cutTarget = computeCutBudget(d.total_budget);
-      document.getElementById("cut-budget-btn").textContent = `Cut to ${shortBudgetLabel(cutTarget)}`;
-
-      // Update dynamic 'Why not' button to target the first excluded creator
-      const whyNotBtn = document.getElementById("why-not-btn");
-      if (d.rejected_creators && d.rejected_creators.length) {
-        whyNotBtn.textContent = `Why not ${d.rejected_creators[0].creator_id}?`;
-        whyNotBtn.disabled = false;
-      } else {
-        whyNotBtn.textContent = "No excluded picks";
-        whyNotBtn.disabled = true;
-      }
-
-      // 4 Summary Boxes
-      const reservePct = d.total_budget > 0 ? Math.round((d.remaining_budget / d.total_budget) * 100) : 0;
-      const excludedCount = (d.rejected_creators || []).length;
-      document.getElementById("summary-strip").classList.remove("hidden");
-      document.getElementById("summary-strip").innerHTML = `
-        <div class="kpi"><div class="label">Budget</div><div class="value">${fmtINR(d.total_budget)}</div></div>
-        <div class="kpi"><div class="label">Allocated</div><div class="value">${fmtINR(d.allocated_budget)}</div></div>
-        <div class="kpi"><div class="label">Wave-2 Reserve</div><div class="value">${fmtINR(d.remaining_budget)}</div><div class="sub">${reservePct}% · ${excludedCount} excluded</div></div>
-        <div class="kpi"><div class="label">Expected Likes</div><div class="value">${fmtNum(perf.expected_total_likes)}</div><div class="sub">80% CI: ${fmtNum(jr.likes_lower)} – ${fmtNum(jr.likes_upper)}</div></div>
-      `;
-
-      // Diff Box
-      const diffEl = document.getElementById("diff-box");
-      if (data.diff_summary) {
-        const ds = data.diff_summary;
-        diffEl.classList.remove("hidden");
-        diffEl.innerHTML = `<strong>Update Diff:</strong> ${ds.what_changed} ${ds.what_dropped}` +
-          (ds.spotlight_counterfactual ? `<br><strong>${ds.spotlight_counterfactual.creator_id}:</strong> ${ds.spotlight_counterfactual.recovery_path}` : "");
-      } else {
-        diffEl.classList.add("hidden");
-      }
-
-      // Time Machine
-      const tm = data.time_machine;
-      document.getElementById("tm-body").innerHTML =
-        `SpendWise: <strong>${fmtNum(perf.expected_total_likes)}</strong> likes (${d.selected_creators.length} creators) vs. Most-Followed Baseline: <strong>${fmtNum(tm.expected_total_likes)}</strong> likes (${tm.selected_count} creators, ${tm.flagged_or_moderate_count} flagged).`;
-
-      // Wave-2
-      const w2 = data.wave2_checkin;
-      document.getElementById("wave2-result").innerHTML =
-        `<span class="pill ${w2.action === 'Hold' ? 'ok' : 'warn'}">${w2.action}</span> <span class="muted">${w2.message}</span>`;
-
-      // Cards
-      document.getElementById("cards-section").classList.remove("hidden");
-      renderCards(d.selected_creators);
-
-      // Drawers
-      const cfMap = Object.fromEntries((data.counterfactuals || []).map(cf => [cf.creator_id, cf.recovery_path]));
-      document.getElementById("excluded-body").innerHTML = d.rejected_creators.map(c =>
-        `<div style="margin-bottom:6px;"><strong>${c.creator_id}</strong> (${fmtINR(c.cost)}): ${c.rejection_reason} <em>(${cfMap[c.creator_id] || ""})</em></div>`
-      ).join("") || "None excluded.";
-
-      const globalNotes = (data.disclaimers || []).join(" ");
-      document.getElementById("notes-body").innerHTML =
-        `<div><strong>Trend Scout (${data.trend_scout.status}):</strong> ${data.trend_scout.evidence.join(" ")}</div>` +
-        `<div style="margin-top:6px;"><strong>Limits:</strong> ${data.trend_scout.limitations.join(" ")} No post-age timestamps available.</div>` +
-        (globalNotes ? `<div style="margin-top:6px;"><strong>Simulation Notes:</strong> ${globalNotes}</div>` : "");
-
-      // Raw JSON
-      document.getElementById("raw-json").textContent = JSON.stringify(data, null, 2);
-    }
-
-    async function loadServerPool() {
-      const preset = document.getElementById("price-preset").value;
-      const res = await fetch(`/api/sample-pool?price_preset=${encodeURIComponent(preset)}`);
-      const data = await res.json();
-      document.getElementById("override-json").value = JSON.stringify(data.creators, null, 2);
-    }
-
-    function clearOverride() {
-      document.getElementById("override-json").value = "";
-      runGoalPlan();
-    }
-
-    runGoalPlan();
-  </script>
+  <script type="module" src="/src/js/pages/landing.js"></script>
 </body>
 </html>

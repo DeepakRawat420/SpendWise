@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology &amp; Data | SpendWise</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = "light";
+      try {
+        var s = localStorage.getItem("spendwise-theme");
+        t = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      d.setAttribute("data-theme", t);
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var kind = (nav && nav.type) || "navigate";
+        var flag = sessionStorage.getItem("sw-nav-transition");
+        if (flag && kind !== "reload") d.setAttribute("data-sw-entry", "page");
+        else if (kind !== "back_forward") d.setAttribute("data-sw-entry", "boot");
+      } catch (e) {}
+    })();
+  </script>
+  <style>html[data-sw-entry]::before{content:"";position:fixed;inset:0;z-index:99990;background:#132bce}html[data-theme="dark"][data-sw-entry]::before{background:#0b164d}</style>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/transitions.css" />
+  <link rel="stylesheet" href="/src/styles/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to methodology and data</a>
+
+  <div id="app-shell" class="app-shell">
+    <div class="app-main-col">
+      <main id="main-content" class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1>Methodology &amp; Data</h1>
+            <p>How SpendWise separates verified public profiles, sample planning records, forecasts, and estimated fees.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="prov-export-fees">Export Fee Guide CSV</button>
+            <a class="btn btn-primary btn-sm" href="/planner.html">Open Planner</a>
+          </div>
+        </div>
+
+        <section id="prov-live-counts" class="kpi-strip" aria-label="Current catalog summary"></section>
+
+        <div class="tab-bar" role="tablist" aria-label="Methodology sections">
+          <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Rules &amp; Checklist</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-pool" aria-controls="panel-pool" aria-selected="false">Reference Pool (Sample &amp; Verified)</button>
+        </div>
+
+        <!-- Tab 1: Overview, Fee Rules & Checklist -->
+        <div id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview">
+          <section class="section-grid-2">
+            <article class="bracket-frame" style="display:flex; flex-direction:column; gap:10px;">
+              <span class="tag tag-ok">Verified</span>
+              <h2 style="font-family:var(--font-serif); font-size:1.65rem; font-weight:400;">Public creator profiles</h2>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">Featured Indian YouTube creators include real public channel details, subscriber counts, and 5 recent videos with public view, like, and comment counts.</p>
+            </article>
+
+            <article class="bracket-frame" style="display:flex; flex-direction:column; gap:10px;">
+              <span class="tag tag-warn">Sample Data</span>
+              <h2 style="font-family:var(--font-serif); font-size:1.65rem; font-weight:400;">Instagram planning records</h2>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">Instagram recommendations currently run on clearly labeled sample profiles so you can test budgets, risk checks, and cross-platform allocations safely.</p>
+            </article>
+
+            <article class="bracket-frame" style="display:flex; flex-direction:column; gap:10px;">
+              <span class="tag tag-cobalt">Forecast</span>
+              <h2 style="font-family:var(--font-serif); font-size:1.65rem; font-weight:400;">Outcome predictions and ranges</h2>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">Expected likes, comments, YouTube views, and 80% uncertainty ranges are statistical forecasts based on historical patterns, not guaranteed results.</p>
+            </article>
+
+            <article class="bracket-frame" style="display:flex; flex-direction:column; gap:10px;">
+              <span class="tag">Estimate</span>
+              <h2 style="font-family:var(--font-serif); font-size:1.65rem; font-weight:400;">No estimated fees on named creators</h2>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">Named public creators never show invented or heuristic fees beside their name. Public profiles list <strong>Quote required</strong>, while Campaign Planner budgets run on anonymized tier slots until real quotes are confirmed.</p>
+            </article>
+          </section>
+
+          <section class="table-wrap" aria-label="Fee estimation overview">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>How Fees Are Estimated</th>
+                  <th>Starting Floor</th>
+                  <th>Planning Range</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Instagram</strong></td>
+                  <td>Blends audience size tier with recent engagement rate (sub-linear scaling).</td>
+                  <td class="num-cell">₹3,000</td>
+                  <td class="num-cell">-25% to +35%</td>
+                  <td><span class="tag tag-warn">Estimate</span></td>
+                </tr>
+                <tr>
+                  <td><strong>YouTube India</strong></td>
+                  <td>Scales conservatively from average recent video views across Indian channels.</td>
+                  <td class="num-cell">₹15,000</td>
+                  <td class="num-cell">-25% to +35%</td>
+                  <td><span class="tag tag-warn">Estimate</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="notice-banner">
+            <strong>Budget protection:</strong> Every campaign plan stays at or below your budget using midpoint fee estimates. When the upper end of the estimated fee range could push total spend past your budget, SpendWise flags the difference right under the budget bar so you can confirm quotes before booking.
+          </section>
+
+          <section class="checklist-panel" aria-label="Pre-booking approval checklist">
+            <div class="checklist-head">
+              <div>
+                <div class="field-label" style="margin-bottom:4px;">Approval Workflow</div>
+                <h2 style="font-family:var(--font-serif);font-size:1.65rem;font-weight:400;">Before you confirm creator bookings</h2>
+              </div>
+              <span class="tag tag-cobalt" id="prov-checklist-progress">0 / 5 checked</span>
+            </div>
+            <div id="prov-checklist-items" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </section>
+        </div>
+
+        <!-- Tab 2: Reference Pool (15 Verified YT + 15 Sample IG, tucked honestly inside Methodology) -->
+        <div id="panel-pool" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-pool">
+          <div class="notice-banner" id="directory-banner">
+            Real public YouTube channels list verified audience stats only (Quote required, no estimated rupee fees attached). Sample Instagram profiles are anonymized planning demos.
+          </div>
+
+          <div class="seg-bar">
+            <div class="seg-group" id="dir-seg-tabs" role="group" aria-label="Quick platform filter">
+              <button type="button" class="seg-btn" data-seg="all" aria-pressed="true">All</button>
+              <button type="button" class="seg-btn" data-seg="youtube_india" aria-pressed="false">YouTube India</button>
+              <button type="button" class="seg-btn" data-seg="instagram" aria-pressed="false">Instagram (Sample)</button>
+              <button type="button" class="seg-btn" data-seg="shortlisted" aria-pressed="false">Shortlisted</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div class="seg-group" id="dir-view-toggle" role="group" aria-label="Display layout">
+                <button type="button" class="seg-btn" data-view="table" aria-pressed="true">Table</button>
+                <button type="button" class="seg-btn" data-view="cards" aria-pressed="false">Cards</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="dir-export-btn">Export CSV</button>
+            </div>
+          </div>
+
+          <section class="filter-bar" aria-label="Filter reference pool" style="grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(150px, 1fr));">
+            <div>
+              <label class="field-label" for="dir-search">Search name, handle, or category</label>
+              <input id="dir-search" class="input" type="search" placeholder="Example: skincare, tech, food" />
+            </div>
+            <div>
+              <label class="field-label" for="dir-provenance">Profile Type</label>
+              <select id="dir-provenance" class="select">
+                <option value="all">All Profiles</option>
+                <option value="verified_public_metrics">Verified Profiles</option>
+                <option value="simulated_or_estimated">Sample Profiles</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="dir-sort">Sort By</label>
+              <select id="dir-sort" class="select">
+                <option value="followers_desc">Audience: High to Low</option>
+                <option value="followers_asc">Audience: Low to High</option>
+                <option value="fee_asc">Estimated Fee: Low to High</option>
+                <option value="views_desc">Avg Views: High to Low</option>
+              </select>
+            </div>
+          </section>
+
+          <div id="dir-count-line" class="pick-platform"></div>
+          <div id="dir-content"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="dir-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dir-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="dir-modal-title" class="modal-title">Creator Profile</h2>
+          <div id="dir-modal-sub" class="pick-platform" style="margin-top:4px;"></div>
+        </div>
+        <button type="button" class="btn btn-sm" id="dir-modal-close" aria-label="Close creator profile dialog">Close</button>
+      </div>
+      <div id="dir-modal-body" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/pages/provenance.js"></script>
+</body>
+</html>

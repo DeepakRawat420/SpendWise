@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign Planner | SpendWise</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = "light";
+      try {
+        var s = localStorage.getItem("spendwise-theme");
+        t = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      d.setAttribute("data-theme", t);
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var kind = (nav && nav.type) || "navigate";
+        var flag = sessionStorage.getItem("sw-nav-transition");
+        if (flag && kind !== "reload") d.setAttribute("data-sw-entry", "page");
+        else if (kind !== "back_forward") d.setAttribute("data-sw-entry", "boot");
+      } catch (e) {}
+    })();
+  </script>
+  <style>html[data-sw-entry]::before{content:"";position:fixed;inset:0;z-index:99990;background:#132bce}html[data-theme="dark"][data-sw-entry]::before{background:#0b164d}</style>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/transitions.css" />
+  <link rel="stylesheet" href="/src/styles/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to campaign planner</a>
+
+  <div id="app-shell" class="app-shell">
+    <div class="app-main-col">
+      <main id="main-content" class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1>Campaign Setup</h1>
+            <p id="page-intro-sub">Walk through four quick steps to configure your Indian creator campaign, budget guardrails, and platform mix.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-load-example">Load Skincare Example</button>
+            <button type="button" class="btn btn-sm hidden" id="btn-new-campaign">New Campaign</button>
+          </div>
+        </div>
+
+        <!-- 4-Step Product Onboarding Wizard -->
+        <section id="onboarding-wizard" class="onboarding-shell" aria-label="Campaign onboarding">
+          <div class="onboarding-rail" role="navigation" aria-label="Setup steps">
+            <button type="button" class="step-tab" data-step-go="1" aria-current="step">
+              <span class="step-num">1</span>
+              <span class="step-copy"><span class="step-k">Step 1</span><span class="step-label">Brand &amp; Goal</span></span>
+            </button>
+            <button type="button" class="step-tab" data-step-go="2">
+              <span class="step-num">2</span>
+              <span class="step-copy"><span class="step-k">Step 2</span><span class="step-label">Audience</span></span>
+            </button>
+            <button type="button" class="step-tab" data-step-go="3">
+              <span class="step-num">3</span>
+              <span class="step-copy"><span class="step-k">Step 3</span><span class="step-label">Platforms &amp; Budget</span></span>
+            </button>
+            <button type="button" class="step-tab" data-step-go="4">
+              <span class="step-num">4</span>
+              <span class="step-copy"><span class="step-k">Step 4</span><span class="step-label">Guardrails &amp; Review</span></span>
+            </button>
+          </div>
+
+          <div class="onboarding-body">
+            <!-- Step 1: Brand & Goal -->
+            <div class="step-pane" data-step-pane="1">
+              <div class="step-heading">
+                <h2>What are you launching?</h2>
+                <p>Name your campaign, pick the closest product category, and tell us whether you want broad reach or higher-intent engagement.</p>
+              </div>
+
+              <div style="max-width:480px;">
+                <label class="field-label" for="ob-name">Campaign Name (Optional)</label>
+                <input id="ob-name" class="input" type="text" placeholder="Example: Summer Sunscreen Launch" />
+              </div>
+
+              <div>
+                <span class="field-label">Product Category</span>
+                <div class="choice-grid" id="ob-categories" role="group" aria-label="Product category"></div>
+              </div>
+
+              <div>
+                <span class="field-label">Primary Objective</span>
+                <div class="choice-grid-2" id="ob-objectives" role="group" aria-label="Campaign objective">
+                  <button type="button" class="choice-card" data-obj="awareness" aria-pressed="true">
+                    <span class="choice-title">Awareness &amp; Reach</span>
+                    <span class="choice-sub">Maximize video views and top-of-funnel impressions across platforms.</span>
+                  </button>
+                  <button type="button" class="choice-card" data-obj="conversions" aria-pressed="false">
+                    <span class="choice-title">Engagement &amp; Conversions</span>
+                    <span class="choice-sub">Prioritize deeper likes and comment quality for consideration and action.</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Audience & Market -->
+            <div class="step-pane hidden" data-step-pane="2">
+              <div class="step-heading">
+                <h2>Who should see this campaign?</h2>
+                <p>Choose your core audience, age group, and preferred language focus across India.</p>
+              </div>
+
+              <div>
+                <span class="field-label">Core Audience</span>
+                <div class="chip-row" id="ob-audiences" role="group" aria-label="Core audience"></div>
+                <div style="max-width:420px;margin-top:12px;">
+                  <label class="field-label" for="ob-audience-custom">Or describe a custom audience (Optional)</label>
+                  <input id="ob-audience-custom" class="input" type="text" placeholder="Example: hostel students in metro cities" />
+                </div>
+              </div>
+
+              <div class="section-grid-2">
+                <div>
+                  <span class="field-label">Age Group</span>
+                  <div class="chip-row" id="ob-ages" role="group" aria-label="Age group"></div>
+                </div>
+                <div>
+                  <span class="field-label">Content Language</span>
+                  <div class="chip-row" id="ob-languages" role="group" aria-label="Content language"></div>
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">Target Region</span>
+                <div class="chip-row" id="ob-regions" role="group" aria-label="Target region"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Platforms & Budget -->
+            <div class="step-pane hidden" data-step-pane="3">
+              <div class="step-heading">
+                <h2>Where will this run, and what is your budget?</h2>
+                <p>Pick one or both Indian creator platforms, set a hard budget cap, and choose how much to hold back for Wave-2 follow-ups.</p>
+              </div>
+
+              <div>
+                <span class="field-label">Platforms (Select one or both)</span>
+                <div class="choice-grid-2" id="ob-platforms" role="group" aria-label="Platforms">
+                  <button type="button" class="choice-card" data-plat="instagram" aria-pressed="true">
+                    <span style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:8px;">
+                      <span class="choice-title">Instagram</span>
+                      <span class="tag tag-warn">Sample Profiles</span>
+                    </span>
+                    <span class="choice-sub">Reels and sponsored post planning using clearly labeled sample profiles.</span>
+                  </button>
+                  <button type="button" class="choice-card" data-plat="youtube_india" aria-pressed="true">
+                    <span style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:8px;">
+                      <span class="choice-title">YouTube India</span>
+                      <span class="tag tag-ok">15 Verified</span>
+                    </span>
+                    <span class="choice-sub">Long-form and Shorts creators with real public Indian channel statistics.</span>
+                  </button>
+                </div>
+                <div id="ob-plat-error"></div>
+              </div>
+
+              <div class="budget-input-group">
+                <div class="budget-top-row">
+                  <div>
+                    <span class="field-label" style="margin-bottom:2px;">Total Campaign Budget</span>
+                    <div class="budget-readout" id="ob-budget-readout">₹10,00,000</div>
+                  </div>
+                  <div style="width:190px;">
+                    <label class="field-label" for="ob-budget-number">Exact INR</label>
+                    <input id="ob-budget-number" class="input" type="number" min="50000" max="10000000" step="25000" value="1000000" />
+                  </div>
+                </div>
+                <label class="sr-only" for="ob-budget-slider">Campaign budget slider</label>
+                <input id="ob-budget-slider" class="range-slider" type="range" min="100000" max="5000000" step="50000" value="1000000" />
+                <div class="chip-row" id="ob-budget-presets">
+                  <button type="button" class="select-chip" data-budget="200000">₹2L</button>
+                  <button type="button" class="select-chip" data-budget="500000">₹5L</button>
+                  <button type="button" class="select-chip" data-budget="1000000">₹10L</button>
+                  <button type="button" class="select-chip" data-budget="2000000">₹20L</button>
+                  <button type="button" class="select-chip" data-budget="3500000">₹35L</button>
+                </div>
+              </div>
+
+              <div class="budget-input-group">
+                <div class="budget-top-row">
+                  <div>
+                    <span class="field-label" style="margin-bottom:2px;">Wave-2 Reserve Target</span>
+                    <div style="font-size:0.9rem;color:var(--ink-muted);" id="ob-reserve-readout">Hold at least 0% (no minimum floor)</div>
+                  </div>
+                  <strong class="num-cell" style="font-size:1.15rem;" id="ob-reserve-pct-label">0%</strong>
+                </div>
+                <label class="sr-only" for="ob-reserve-slider">Wave-2 reserve percentage slider</label>
+                <input id="ob-reserve-slider" class="range-slider" type="range" min="0" max="40" step="5" value="0" />
+              </div>
+            </div>
+
+            <!-- Step 4: Guardrails & Review -->
+            <div class="step-pane hidden" data-step-pane="4">
+              <div class="step-heading">
+                <h2>Set guardrails and review your brief</h2>
+                <p>Fine-tune risk tolerance, creator size mix, and rate assumptions before generating your budget split.</p>
+              </div>
+
+              <div>
+                <span class="field-label">Risk Screening</span>
+                <div class="choice-grid-3" id="ob-risk" role="group" aria-label="Risk screening">
+                  <button type="button" class="choice-card" data-risk="balanced" aria-pressed="true">
+                    <span class="choice-title">Balanced</span>
+                    <span class="choice-sub">Exclude elevated flags; apply a cautious penalty to moderate ones.</span>
+                  </button>
+                  <button type="button" class="choice-card" data-risk="low_only" aria-pressed="false">
+                    <span class="choice-title">Strict (Low-Risk Only)</span>
+                    <span class="choice-sub">Allow only low-risk profiles with clean tier engagement patterns.</span>
+                  </button>
+                  <button type="button" class="choice-card" data-risk="micro_safe" aria-pressed="false">
+                    <span class="choice-title">Micro &amp; Safe</span>
+                    <span class="choice-sub">Focus on smaller creators (up to 100K) with clean quality checks.</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="section-grid-2">
+                <div>
+                  <label class="field-label" for="ob-model-version">Forecasting Model</label>
+                  <select id="ob-model-version" class="select">
+                    <option value="influencer-intel-v4">Standard (Recommended)</option>
+                    <option value="influencer-intel-v5-exp">Experimental (New Creator Focus)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="ob-price-preset">Rate Assumption</label>
+                  <select id="ob-price-preset" class="select">
+                    <option value="standard">Standard Rates</option>
+                    <option value="lean">Lower Rates (-25%)</option>
+                    <option value="premium">Peak Season (+30%)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">Brief Summary</span>
+                <div class="review-summary" id="ob-review-summary"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="onboarding-footer">
+            <button type="button" class="btn btn-ghost" id="ob-back-btn">Back</button>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="pick-platform" id="ob-step-indicator">Step 1 of 4</span>
+              <button type="button" class="btn btn-primary" id="ob-next-btn">Continue</button>
+              <button type="button" class="split-cta hidden" id="ob-generate-btn">
+                <span class="split-cta-label">Generate Campaign Plan</span>
+                <span class="split-cta-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h9M8.5 4.2L12.3 8l-3.8 3.8"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Brief Ribbon + Structured Controls (visible after plan generated) -->
+        <section id="active-brief-bar" class="active-brief-bar hidden" aria-label="Active campaign controls">
+          <div class="active-brief-top">
+            <div>
+              <div class="field-label" style="margin-bottom:4px;">Active Campaign Brief</div>
+              <h2 class="active-brief-title" id="active-campaign-title">Campaign Plan</h2>
+              <div class="pick-tags" id="active-brief-chips" style="margin-top:8px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-copy-plan">Copy Summary</button>
+              <button type="button" class="btn btn-sm" id="btn-export-plan">Export CSV</button>
+              <button type="button" class="btn btn-sm" id="btn-edit-brief">Edit Brief</button>
+            </div>
+          </div>
+
+          <div class="refine-bar">
+            <div class="quick-actions" aria-label="Quick structured adjustments">
+              <button type="button" class="select-chip" id="btn-cut-budget">Cut to ₹6L</button>
+              <button type="button" class="select-chip" id="btn-safe-only" aria-pressed="false">Low-risk only</button>
+              <button type="button" class="select-chip" id="btn-reserve-30" aria-pressed="false">Hold 30% reserve</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-why-not">Why not excluded?</button>
+            </div>
+            <div class="refine-inline-budget">
+              <label class="field-label" for="quick-preset-select" style="margin:0;">Rates</label>
+              <select id="quick-preset-select" class="select" style="width:auto;min-height:40px;padding:6px 32px 6px 10px;font-size:0.82rem;">
+                <option value="standard">Standard</option>
+                <option value="lean">Lower (-25%)</option>
+                <option value="premium">Peak (+30%)</option>
+              </select>
+            </div>
+          </div>
+
+          <details style="font-size:0.84rem;">
+            <summary style="color:var(--ink-muted);font-weight:500;">Add a custom adjustment note (optional)</summary>
+            <form id="pushback-form" class="composer-row" style="margin-top:10px;" novalidate>
+              <div class="composer-grow">
+                <label class="field-label" for="pushback-input">Custom Refinement</label>
+                <input id="pushback-input" class="input" type="text" placeholder="Example: Focus on Bengaluru creators under ₹8 lakh" />
+              </div>
+              <button type="submit" class="btn" id="pushback-submit-btn">Apply Adjustment</button>
+            </form>
+          </details>
+        </section>
+
+        <!-- Dynamic State & Results Container -->
+        <div id="planner-state"></div>
+
+        <div id="planner-results" class="hidden" style="display:flex; flex-direction:column; gap:24px;">
+          <section id="brief-section" class="bracket-frame brief-panel" aria-live="polite"></section>
+          <section id="budget-section" class="budget-panel" aria-label="Budget summary"></section>
+          <div id="diff-section" class="diff-banner hidden"></div>
+
+          <section aria-label="Plan details">
+            <div class="tab-bar" role="tablist" aria-label="Plan views">
+              <button type="button" class="tab-btn" role="tab" id="tab-picks" aria-controls="panel-picks" aria-selected="true">Recommended Creators</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-excluded" aria-controls="panel-excluded" aria-selected="false">Not Selected</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-tm" aria-controls="panel-tm" aria-selected="false">Compare vs. Top Followed</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-wave2" aria-controls="panel-wave2" aria-selected="false">Wave-2 Check</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-debug" aria-controls="panel-debug" aria-selected="false">Custom Creators</button>
+            </div>
+
+            <div id="panel-picks" class="tab-panel" role="tabpanel" aria-labelledby="tab-picks">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h2 style="font-family:var(--font-serif); font-size:1.7rem; font-weight:400;" id="picks-heading">Recommended Creators</h2>
+                <button type="button" class="btn btn-sm hidden" id="toggle-show-all-btn">Show all</button>
+              </div>
+              <div id="picks-grid" class="picks-grid"></div>
+            </div>
+
+            <div id="panel-excluded" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-excluded"></div>
+            <div id="panel-tm" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-tm"></div>
+
+            <div id="panel-wave2" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-wave2">
+              <div class="composer-panel">
+                <p style="font-size:0.9rem;color:var(--ink-muted);">Enter your actual Wave-1 likes to check whether your campaign is tracking inside its expected 80% range before releasing reserve budget.</p>
+                <div class="composer-row">
+                  <div style="max-width:260px; flex:1;">
+                    <label class="field-label" for="wave2-input">Observed Wave-1 Likes</label>
+                    <input id="wave2-input" class="input" type="number" min="0" placeholder="Enter actual likes" />
+                  </div>
+                  <button type="button" class="btn btn-primary" id="wave2-check-btn">Check Performance</button>
+                  <button type="button" class="btn btn-ghost" data-w2="low">Try Below Range</button>
+                  <button type="button" class="btn btn-ghost" data-w2="mid">Try Inside Range</button>
+                  <button type="button" class="btn btn-ghost" data-w2="high">Try Above Range</button>
+                </div>
+                <div id="wave2-result"></div>
+              </div>
+            </div>
+
+            <div id="panel-debug" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-debug">
+              <div class="composer-panel">
+                <label class="field-label" for="override-json">Upload Custom Creator List (JSON)</label>
+                <textarea id="override-json" class="textarea" placeholder="Optional: paste your own creator list to run a custom plan instead of the default SpendWise catalog."></textarea>
+                <div class="quick-actions">
+                  <button type="button" class="btn btn-sm" id="btn-load-pool">Load Sample Instagram List</button>
+                  <button type="button" class="btn btn-sm" id="btn-clear-override">Reset to Default Catalog</button>
+                </div>
+                <div id="override-feedback" style="font-size:0.84rem; color:var(--risk-text);"></div>
+              </div>
+              <div id="agent-notes-box" class="notice-banner"></div>
+              <details style="border:1px solid var(--border);background:var(--surface);padding:10px 14px;">
+                <summary style="font-size:0.86rem;font-weight:600;">View full response data</summary>
+                <pre id="raw-json-pre" class="raw-pre" style="margin-top:10px;"></pre>
+              </details>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Creator Detail Modal -->
+  <div id="creator-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="creator-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="creator-modal-title" class="modal-title">Creator Details</h2>
+          <div id="creator-modal-sub" class="pick-platform" style="margin-top:4px;"></div>
+        </div>
+        <button type="button" class="btn btn-sm" id="creator-modal-close" aria-label="Close creator details dialog">Close</button>
+      </div>
+      <div id="creator-modal-body" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/pages/planner.js"></script>
+</body>
+</html>

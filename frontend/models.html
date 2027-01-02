@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Benchmarks | SpendWise</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = "light";
+      try {
+        var s = localStorage.getItem("spendwise-theme");
+        t = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      d.setAttribute("data-theme", t);
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var kind = (nav && nav.type) || "navigate";
+        var flag = sessionStorage.getItem("sw-nav-transition");
+        if (flag && kind !== "reload") d.setAttribute("data-sw-entry", "page");
+        else if (kind !== "back_forward") d.setAttribute("data-sw-entry", "boot");
+      } catch (e) {}
+    })();
+  </script>
+  <style>html[data-sw-entry]::before{content:"";position:fixed;inset:0;z-index:99990;background:#132bce}html[data-theme="dark"][data-sw-entry]::before{background:#0b164d}</style>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/transitions.css" />
+  <link rel="stylesheet" href="/src/styles/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to model benchmarks</a>
+
+  <div id="app-shell" class="app-shell">
+    <div class="app-main-col">
+      <main id="main-content" class="app-content">
+        <div class="page-intro">
+          <div>
+            <h1>Model Benchmarks</h1>
+            <p>Measured out-of-sample accuracy across SpendWise's forecasting, trend, and quality-review models compared against simple baselines.</p>
+          </div>
+          <a class="btn btn-sm" href="/planner.html">Try in Planner</a>
+        </div>
+
+        <div id="models-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/pages/models.js"></script>
+</body>
+</html>
