@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spendwise.local/schemas/indian_creators_curated.schema.json",
+  "title": "SpendWise Curated Indian Creator Dataset",
+  "description": "Strict schema for current, verifiable demo creator records (Instagram and YouTube India only; zero TikTok). Kept completely separate from historical ML training datasets and NEVER auto-ingested into model training.",
+  "type": "object",
+  "required": ["schema_version", "purpose", "updated_at_utc", "creators"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "purpose": { "type": "string", "const": "curated_demo_creator_pool_only_not_for_training" },
+    "updated_at_utc": { "type": ["string", "null"], "format": "date-time" },
+    "creators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "creator_name",
+          "platform",
+          "verified_handle",
+          "profile_url",
+          "category",
+          "language",
+          "country_evidence",
+          "followers_or_subscribers",
+          "recent_content",
+          "metrics",
+          "data_source",
+          "observation_timestamp"
+        ],
+        "properties": {
+          "creator_id": { "type": "string", "minLength": 1 },
+          "creator_name": { "type": "string", "minLength": 1 },
+          "platform": { "type": "string", "enum": ["instagram", "youtube_india"] },
+          "verified_handle": { "type": "string", "minLength": 2 },
+          "profile_url": { "type": "string", "pattern": "^https://" },
+          "category": { "type": "string", "minLength": 2 },
+          "category_id": { "type": ["integer", "null"] },
+          "language": { "type": "string", "minLength": 2 },
+          "country_evidence": { "type": "string", "minLength": 5 },
+          "followers_or_subscribers": { "type": ["integer", "null"], "minimum": 0 },
+          "recent_content": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["content_url", "published_at_utc"],
+              "properties": {
+                "content_url": { "type": "string", "pattern": "^https://" },
+                "title_or_caption": { "type": ["string", "null"] },
+                "published_at_utc": { "type": "string", "format": "date-time" },
+                "views": { "type": ["integer", "null"], "minimum": 0 },
+                "likes": { "type": ["integer", "null"], "minimum": 0 },
+                "comments": { "type": ["integer", "null"], "minimum": 0 }
+              }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "avg_views": { "type": ["number", "null"], "minimum": 0 },
+              "avg_likes": { "type": ["number", "null"], "minimum": 0 },
+              "avg_comments": { "type": ["number", "null"], "minimum": 0 },
+              "sample_post_count": { "type": ["integer", "null"], "minimum": 0 }
+            }
+          },
+          "data_source": { "type": "string", "minLength": 3 },
+          "observation_timestamp": { "type": "string", "format": "date-time" },
+          "metrics_classification": {
+            "type": "string",
+            "enum": ["verified_public_metrics", "historical_dataset_observation", "simulated_or_estimated"]
+          },
+          "pricing": {
+            "type": "object",
+            "properties": {
+              "estimated_fee_inr": { "type": "number", "minimum": 0 },
+              "fee_min_inr": { "type": "number", "minimum": 0 },
+              "fee_max_inr": { "type": "number", "minimum": 0 },
+              "fee_type": {
+                "type": "string",
+                "enum": ["verified_creator_quote", "licensed_third_party_pricing", "internal_heuristic_estimate"]
+              },
+              "fee_source": { "type": "string", "minLength": 3 },
+              "fee_confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
